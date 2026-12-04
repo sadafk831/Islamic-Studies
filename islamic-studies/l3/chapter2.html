@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>What Allah Is and Is Not</title>
+</head><body>
+<a href="../../index.html#l3-study" style="display:inline-block;margin:10px 16px 0;padding:6px 16px;border-radius:999px;background:#3b2147;color:#fff;font:700 16px system-ui,sans-serif;text-decoration:none">&larr; IslamicStudies home</a>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's picture book, warm and gentle
+   IDEA the green chapter book itself turned into a talking storybook, then a sticker quiz
+   PICTURE one big animated scene per page (stars, sun, butterflies, nature) with calligraphy only, no people
+   COLOUR fresh book green, sunny yellow, sky blue, berry pink accent on white
+   TYPE Baloo 2 for everything, Amiri for Arabic
+   LAYOUT one screen: tabs and dots on top, scene ~55%, big words, huge Back/Next; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d0d);--ink:light-dark(#2b1220,#fbecec);--soft:light-dark(#fdeeee,#2a1414);--line:light-dark(#f5cfcc,#4d2422);--green:light-dark(#c0392b,#ff6b5b);--deep:light-dark(#8e1f15,#ffb3a8);--sun:#ffb703;--sky:#3a86d6;--berry:light-dark(#d6336c,#ff7aa8);--ok:light-dark(#e3f6d3,#24452a);--no:light-dark(#ffe3ec,#4a2232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.app{min-height:100%;display:grid;grid-template-rows:auto 1fr;max-width:1100px;margin:0 auto;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) 14px max(4vw,16px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-bottom:10px}
+.badge{background:var(--green);color:#fff;font-weight:800;border-radius:14px 14px 14px 4px;padding:4px 14px;font-size:16px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em;flex:1 1 220px}
+.tabs{display:flex;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{font:inherit;font-weight:700;font-size:17px;border:0;background:none;color:var(--ink);padding:6px 18px;border-radius:999px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+main{display:grid;grid-template-rows:minmax(200px,1fr) auto auto;gap:12px;min-height:0;height:calc(100svh - 90px)}
+.stage{position:relative;height:100%;aspect-ratio:16/9;max-width:100%;justify-self:center;border-radius:28px;overflow:hidden;background:var(--soft);border:3px solid var(--line);min-height:0}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.words{font-size:clamp(20px,2.6vw,27px);line-height:1.35;font-weight:600;min-height:3.2em;text-wrap:pretty}
+.words b{color:var(--berry)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.big{font:inherit;font-weight:800;font-size:20px;border:0;border-radius:18px;padding:10px 26px;min-height:54px;cursor:pointer;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--deep)}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.big.ghost{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.big:disabled{opacity:.4;cursor:default}
+.say{background:var(--sun);color:#3a2600;box-shadow:0 4px 0 #c98a00}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--green);transform:scale(1.25)}
+.arab{font-family:Amiri,serif}
+.chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center;padding:20px}
+.chips span{background:var(--bg);border:3px solid var(--green);border-radius:999px;padding:6px 18px;font-weight:800;font-size:clamp(18px,2.4vw,24px);animation:pop .5s backwards}
+/* quiz */
+.qwrap{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-height:0}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:10px;flex-wrap:wrap}
+.stars{color:var(--sun);font-size:24px;letter-spacing:2px;white-space:nowrap}
+.q{font-size:clamp(23px,3.2vw,32px);font-weight:800;line-height:1.2;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-content:start}
+.opt{font:inherit;font-weight:700;font-size:clamp(20px,2.4vw,24px);text-align:left;display:flex;align-items:center;gap:14px;background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:22px;padding:12px 16px;min-height:72px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.opt svg{width:56px;height:56px;flex:none}
+.opt .l{width:40px;height:40px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800}
+.optw{display:flex;gap:8px;align-items:stretch}.optw .opt{flex:1}.spk{flex:none;width:58px;border:3px solid var(--line);border-radius:18px;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 var(--line)}.spk svg{width:28px;height:28px}.spk:active{transform:translateY(3px);box-shadow:none}
+.opt.ok{background:var(--ok);border-color:var(--green)}
+.opt.no{background:var(--no);border-color:var(--berry);animation:shake .4s}
+.fb{font-size:clamp(19px,2.3vw,24px);font-weight:700;min-height:2.6em;border-radius:18px;padding:10px 16px}
+.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.done{text-align:center;display:grid;place-items:center;gap:10px;align-content:center;height:100%}
+.done .stars{font-size:clamp(34px,6vw,52px)}
+.qbody{display:grid;gap:14px;align-content:start}
+.tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:0 10px;font-size:14px;margin-right:6px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--ink);text-align:center;margin:0 4px;line-height:1.1}
+.blank.filled{color:var(--green);border-color:var(--green)}
+.wordbox{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border:3px solid var(--line);border-radius:22px;background:var(--soft)}
+.chip{font:inherit;font-weight:700;font-size:clamp(18px,2.2vw,22px);background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:6px 18px;min-height:48px;cursor:pointer}
+.chip.used{opacity:.45;text-decoration:line-through}
+.chip.no,.mr.no,.opt.no{background:var(--no);border-color:var(--berry);animation:shake .4s}
+.chip.ok{background:var(--ok);border-color:var(--green)}
+.chip[aria-pressed=true]{background:var(--ok);border-color:var(--green);box-shadow:0 0 0 3px var(--green) inset}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.mgrid .chip{border-radius:18px;text-align:left}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{margin:0;font-size:18px;font-weight:600;background:var(--soft);border:2px dashed var(--line);border-radius:16px;padding:8px 14px}
+.hint p{margin:2px 0}
+.pad{position:relative;border-radius:18px;background:#fffdf7;border:3px solid var(--line);touch-action:none;overflow:hidden}
+.pad canvas{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 4px var(--ink)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi,.mr{font:inherit;font-weight:700;font-size:clamp(16px,2vw,20px);text-align:left;background:var(--bg);color:#1d2a17;border:3px solid var(--line);border-radius:16px;padding:10px 12px;min-height:56px;cursor:pointer}
+.mi,.mr{color:var(--ink)}.mi.done,.mr.done{color:#1d2a17;border-color:transparent}
+.mi.sel{border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
+.tiles,.slots{display:flex;gap:10px;flex-wrap:wrap}
+.tile{font:inherit;font-weight:800;font-size:30px;width:60px;height:60px;border-radius:14px;border:3px solid var(--line);background:var(--sun);color:#3a2600;cursor:pointer;box-shadow:0 4px 0 #c98a00}
+.tile:disabled{opacity:.3}
+.slot{width:60px;height:60px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;font-weight:800;font-size:30px}
+.slot.ok{background:var(--ok);border-color:var(--green);border-style:solid}.slot.no{background:var(--no);border-color:var(--berry)}
+.ws{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+.wsg{display:grid;gap:4px}
+.wc{font:inherit;font-weight:800;font-size:clamp(16px,2.6vw,24px);aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.wc.sel{background:var(--sun);color:#3a2600}.wc.found{color:#1d2a17}
+.wsl{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+@media(max-width:700px){.ws{grid-template-columns:1fr}.match{gap:8px}.tools .big{padding:8px 14px;font-size:17px;min-height:46px}}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes tw{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes flap{50%{transform:scaleX(.25)}}
+@keyframes glow{50%{transform:scale(1.06)}}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(900px)}}
+@keyframes swim{50%{transform:translateX(40px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+.spin{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}
+.bob{animation:bob 3s ease-in-out infinite}
+.flap{animation:flap .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.glow{animation:glow 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.drift{animation:drift 14s linear infinite}
+.swim{animation:swim 3.5s ease-in-out infinite}
+.rise{animation:rise .8s backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:700px){main{height:auto;grid-template-rows:auto auto auto}.stage{height:auto;width:100%}.qwrap{grid-template-rows:auto auto auto}.big{padding:10px 16px;font-size:18px}.dots i{width:9px;height:9px}}
+</style>
+
+<div class="app">
+  <header>
+    <span class="badge">Level 3 · Chapter 2</span>
+    <h1>What Allah (swt) Is and Is Not</h1>
+    <div class="tabs" role="tablist">
+      <button id="tStory" role="tab" aria-selected="true">Story</button>
+      <button id="tQuiz" role="tab" aria-selected="false">Quiz</button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const sky=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/>`;
+const star8=(cx,cy,r,fill,stroke)=>`<g transform="translate(${cx} ${cy})"><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.18}" fill="${fill}" stroke="${stroke}" stroke-width="6"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.18}" fill="${fill}" stroke="${stroke}" stroke-width="6" transform="rotate(45)"/><rect x="${-r+8}" y="${-r+8}" width="${2*r-16}" height="${2*r-16}" rx="${r*.14}" fill="${fill}"/><rect x="${-r+8}" y="${-r+8}" width="${2*r-16}" height="${2*r-16}" rx="${r*.14}" fill="${fill}" transform="rotate(45)"/></g>`;
+const twinkles=(n,y0,y1)=>{seed=11;let s='';for(let i=0;i<n;i++){const x=rnd()*800,y=y0+rnd()*(y1-y0),r=1+rnd()*2.6;s+=`<circle class="tw" style="animation-delay:${(rnd()*2.4).toFixed(2)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff"/>`}return s};
+const sun=(x,y,r)=>`<g transform="translate(${x} ${y})"><g class="spin">${Array.from({length:12},(_,i)=>`<rect x="-5" y="${-r-34}" width="10" height="24" rx="5" fill="#ffd166" transform="rotate(${i*30})"/>`).join('')}</g><circle r="${r}" fill="#ffb703"/><circle r="${r*.72}" fill="#ffd166"/></g>`;
+const fly=(x,y,c1,c2,d=0)=>`<g transform="translate(${x} ${y})"><g class="bob" style="animation-delay:${d}s"><g class="flap" style="animation-delay:${d}s"><ellipse cx="-16" cy="-8" rx="18" ry="22" fill="${c1}"/><ellipse cx="16" cy="-8" rx="18" ry="22" fill="${c1}"/><ellipse cx="-12" cy="16" rx="12" ry="14" fill="${c2}"/><ellipse cx="12" cy="16" rx="12" ry="14" fill="${c2}"/></g><rect x="-3" y="-20" width="6" height="44" rx="3" fill="#2b2b2b"/><path d="M-2-20q-8-14-14-16M2-20q8-14 14-16" stroke="#2b2b2b" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>`;
+const bird=(x,y,c)=>`<path transform="translate(${x} ${y})" d="M-22 0q11-14 22 0q11-14 22 0" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const fish=(x,y,c,d=0)=>`<g transform="translate(${x} ${y})"><g class="swim" style="animation-delay:${d}s"><ellipse rx="30" ry="16" fill="${c}"/><path d="M26 0l22-15v30z" fill="${c}"/><circle cx="-14" cy="-4" r="4" fill="#fff"/><circle cx="-14" cy="-4" r="2" fill="#222"/></g></g>`;
+const flower=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-3" y="0" width="6" height="60" fill="#3d8b2f"/><g class="glow">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-16" rx="10" ry="16" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="9" fill="#ffd166"/></g></g>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-12" y="-20" width="24" height="90" rx="6" fill="#8a5a2b"/><circle cx="0" cy="-60" r="58" fill="#4f9d2d"/><circle cx="-34" cy="-30" r="38" fill="#5fb336"/><circle cx="36" cy="-34" r="40" fill="#5fb336"/><circle cx="18" cy="-70" r="8" fill="#e63946"/><circle cx="-26" cy="-48" r="8" fill="#e63946"/><circle cx="40" cy="-20" r="8" fill="#e63946"/></g>`;
+const hills=(c1,c2)=>`<path d="M0 360q200-90 400-10t400-20v120H0z" fill="${c1}"/><path d="M0 400q260-60 520 0t280-10v60H0z" fill="${c2}"/>`;
+const T=(x,y,t,size=34,fill='#1d2a17',cls='')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${size}" fill="${fill}">${t}</text>`;
+
+const put=(n,x,y,s,extra='')=>icon[n].replace('<svg ',`<svg x="${x}" y="${y}" width="${s}" height="${s}" ${extra} `);
+const rainCloud=(x,y,s=1,d=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="animation-delay:${d}s"><ellipse cx="0" cy="0" rx="70" ry="34" fill="#fff"/><circle cx="-30" cy="-18" r="30" fill="#fff"/><circle cx="20" cy="-26" r="38" fill="#fff"/>${[-40,-15,10,35].map((dx,i)=>`<path class="tw" style="animation-delay:${i*.3}s" d="M${dx} 50q-8 14 0 18q8-4 0-18z" fill="#3a86d6"/>`).join('')}</g></g>`;
+const mountain=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-200 0L-40-230 40-140 90-190 220 0z" fill="#8d7b68"/><path d="M-40-230L40-140 10-150-20-120-60-170z" fill="#fff"/><path d="M90-190l40 58-28-10-16 14-22-26z" fill="#fff"/><path d="M-40-230L-200 0h70z" fill="#a39382"/></g>`;
+
+const iconRow=(bg,names,title,sub,tc='#1f2a17',sc='#d6336c')=>{const n=names.length,w=Math.min(190,720/n),x0=400-n*w/2;return `<rect width="800" height="450" fill="${bg}"/>${title?T(400,78,title,40,tc):''}${names.map((nm,i)=>`<g class="rise" style="animation-delay:${i*.25}s"><g class="bob" style="animation-delay:${i*.4}s">${put(nm,x0+i*w+6,(title?120:90),w-12)}</g></g>`).join('')}${sub?T(400,410,sub,32,sc):''}`};
+const starName=(arab,label,g1,g2,ink,size=88)=>`${sky(g1,g2)}${twinkles(40,0,450)}<g class="glow" style="transform-origin:400px 225px">${star8(400,225,140,'#fffdf2','#ffb703')}</g><text x="400" y="250" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="${size}" fill="${ink}">${arab}</text>${T(400,320,label,30,'#d6336c')}`;
+const ayah=(arab,translit,g1,g2,size=60)=>`${sky(g1,g2)}${twinkles(30,0,450)}<rect class="rise" x="40" y="70" width="720" height="310" rx="34" fill="#fffdf2" stroke="#ffb703" stroke-width="6"/><text class="rise" x="400" y="210" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="${size}" fill="#1f2a17">${arab}</text>${T(400,300,translit,30,'#d6336c','rise')}`;
+const panels=(arr,title,tc='#1f2a17')=>{const n=arr.length,gap=14,w=(760-gap*(n-1))/n,top=title?100:30,h=title?320:390;return `<rect width="800" height="450" fill="#fff"/>${title?T(400,66,title,36,tc):''}${arr.map(([l,c,ic,lc],i)=>{const x=20+i*(w+gap);return `<g class="rise" style="animation-delay:${i*.25}s"><rect x="${x}" y="${top}" width="${w}" height="${h}" rx="24" fill="${c}"/>${icon[ic]?`<g class="bob" style="animation-delay:${i*.4}s">${put(ic,x+w*.12,top+30,w*.76)}</g>`:`<g transform="translate(${x+w/2} ${top+h*.42})">${ic}</g>`}${T(x+w/2,top+h-30,l,Math.min(30,w/5),lc||'#fff')}</g>`}).join('')}`};
+const wrapT=(x,y,text,size=30,fill='#2b1220',max=34,lh=1.25,cls='')=>{const w=text.split(' '),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>max){L.push(c.trim());c=x}else c+=' '+x}if(c.trim())L.push(c.trim());return L.map((l,i)=>T(x,y+i*size*lh,l,size,fill,cls)).join('')};
+const AR=(x,y,t,size=60,fill='#2b1220',cls='')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="middle" direction="rtl" font-family="Amiri,serif" font-weight="700" font-size="${size}" fill="${fill}">${t}</text>`;
+const card=(x,y,w,h,fill='#fffdf7',stroke='#c0392b',cls='rise')=>`<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="28" fill="${fill}" stroke="${stroke}" stroke-width="6"/>`;
+const ayahE=(arab,eng,ref,g1='#3b2147',g2='#6b2f4f',asz=54)=>`${sky(g1,g2)}${twinkles(40,0,450)}${card(30,40,740,370)}${AR(400,150,arab,asz,'#8e1f15','rise')}<g class="rise" style="animation-delay:.5s">${wrapT(400,235,eng,28,'#2b1220',46)}</g>${T(400,385,ref,24,'#c0392b','rise')}`;
+const quoteE=(eng,ref,g1='#fde3d0',g2='#f8b9a6',head='')=>`${sky(g1,g2)}${card(40,40,720,370,'#fffdf7','#3b2147')}${head?T(400,105,head,34,'#c0392b','rise'):''}<g class="rise" style="animation-delay:.3s">${wrapT(400,head?175:140,eng,30,'#2b1220',42)}</g>${ref?T(400,380,ref,24,'#6b2f4f','rise'):''}`;
+const twoNames=(a1,l1,a2,l2,g1='#3b2147',g2='#7a2e3b')=>`${sky(g1,g2)}${twinkles(40,0,450)}${[[200,a1,l1],[600,a2,l2]].map(([x,a,l],i)=>`<g class="rise" style="animation-delay:${i*.4}s"><g class="glow" style="transform-origin:${x}px 200px">${star8(x,200,110,'#fffdf2','#ffb703')}</g>${AR(x,222,a,64,'#8e1f15')}${T(x,380,l,30,'#fff')}</g>`).join('')}`;
+const chips=(words,title='')=>`<div class="chips">${title?`<div style="flex-basis:100%;text-align:center;font-weight:800;font-size:clamp(22px,3vw,30px)">${title}</div>`:''}${words.map((w,i)=>`<span style="animation-delay:${i*.12}s">${w}</span>`).join('')}</div>`;
+const xmark=(x,y,s=60)=>`<g transform="translate(${x} ${y})" class="rise" style="animation-delay:.8s"><circle r="${s}" fill="none" stroke="#e03131" stroke-width="10"/><path d="M${-s*.7} ${s*.7}L${s*.7} ${-s*.7}" stroke="#e03131" stroke-width="10" stroke-linecap="round"/></g>`;
+const heart=(x,y,s=1,c='#e8590c')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="glow"><path d="M0 30C-60-10-50-70 0-40 50-70 60-10 0 30z" fill="${c}"/></g></g>`;
+const starS=(x,y,r=18,c='#ffb703',d=0)=>`<path class="tw" style="animation-delay:${d}s" transform="translate(${x} ${y})" d="M0 ${-r}L${r*.29} ${-r*.4} ${r*.95} ${-r*.31} ${r*.47} ${r*.15} ${r*.59} ${r*.81} 0 ${r*.5} ${-r*.59} ${r*.81} ${-r*.47} ${r*.15} ${-r*.95} ${-r*.31} ${-r*.29} ${-r*.4}z" fill="${c}"/>`;
+const moneyBag=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20-60h40l-10 18q50 20 50 70 0 32-40 32h-40q-40 0-40-32 0-50 50-70z" fill="#c9a227"/><path d="M-22-44h44" stroke="#8a6d10" stroke-width="6"/>${T(0,32,'$',46,'#5c4708')}</g>`;
+const house=(x,y,s=1,c='#e8590c')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-40" width="120" height="100" rx="6" fill="#fff4e6" stroke="#8a5a2b" stroke-width="4"/><path d="M-80-36L0-100 80-36z" fill="${c}"/><rect x="-16" y="10" width="32" height="50" fill="#8a5a2b"/><rect x="-46" y="-20" width="24" height="24" fill="#a5d8ff"/><rect x="22" y="-20" width="24" height="24" fill="#a5d8ff"/></g>`;
+const planetRing=()=>{const P=[[70,8,'#adb5bd',9],[100,12,'#f4a261',12],[135,13,'#3a86d6',15],[170,10,'#e76f51',18],[210,26,'#e9c46a',24],[250,22,'#d4a373',30]];return `${P.map(([r])=>`<ellipse cx="400" cy="225" rx="${r*1.4}" ry="${r*.6}" fill="none" stroke="#ffffff33" stroke-width="2"/>`).join('')}${sun(400,225,34)}${P.map(([r,pr,c,sp],i)=>`<g style="transform-origin:400px 225px;animation:spin ${sp}s linear infinite"><circle cx="${400+r*1.4}" cy="225" r="${pr}" fill="${c}"/></g>`).join('')}`};
+const leaves=(n=14)=>{seed=5;let s='<style>@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(460px) rotate(300deg)}}</style>';for(let i=0;i<n;i++){const x=40+rnd()*720,d=(rnd()*6).toFixed(1),dur=(5+rnd()*4).toFixed(1),c=['#e8590c','#f59f00','#c92a2a','#d9480f'][i%4];s+=`<g style="animation:fall ${dur}s linear ${d}s infinite backwards"><ellipse cx="${x.toFixed(0)}" cy="0" rx="12" ry="7" fill="${c}"/></g>`}return s};
+const steps=(items,title)=>`<rect width="800" height="450" fill="#fff8f0"/>${T(400,62,title,34,'#3b2147')}${items.map(([n,l,c],i)=>{const x=60+i*240,h=120+i*70;return `<g class="rise" style="animation-delay:${i*.35}s"><rect x="${x}" y="${420-h}" width="200" height="${h}" rx="18" fill="${c}"/>${T(x+100,420-h+56,n,48,'#fff')}${wrapT(x+100,420-h+100,l,24,'#fff',14)}</g>`}).join('')}`;
+const nameCard=(arab,label,g1='#3b2147',g2='#8e1f15',asz=72,sub='')=>`${sky(g1,g2)}${twinkles(50,0,450)}<g class="glow" style="transform-origin:400px 190px">${card(60,70,680,240,'#fffdf2','#ffb703','')}</g>${AR(400,215,arab,asz,'#8e1f15','rise')}<g class="rise" style="animation-delay:.5s">${wrapT(400,370,label,30,'#fff',44)}</g>${sub?T(400,425,sub,24,'#ffd8a8'):''}`;
+const table=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="150" ry="36" fill="#a0522d"/><ellipse cx="0" cy="-8" rx="150" ry="36" fill="#c0703a"/>${[-110,-40,40,110].map(dx=>`<rect x="${dx-8}" y="10" width="16" height="${dx%110?90:140}" fill="#8b4513"/>`).join('')}</g>`;
+const galaxy=()=>{seed=9;let s='';for(let i=0;i<420;i++){const a=rnd()*Math.PI*2,arm=i%2,t=rnd()*5,r=12+t*48,ang=t*1.25+arm*Math.PI+(rnd()-.5)*.5;s+=`<circle cx="${(400+Math.cos(ang)*r*1.3).toFixed(0)}" cy="${(225+Math.sin(ang)*r*.55).toFixed(0)}" r="${(rnd()*2+.6).toFixed(1)}" fill="${['#fff','#ffe8a3','#b5d4ff'][i%3]}"/>`}return `${sky('#05060f','#141a3a')}${twinkles(60,0,450)}<g style="transform-origin:400px 225px;animation:spin 60s linear infinite">${s}<circle cx="400" cy="225" r="26" fill="#fff4c2" opacity=".85"/></g>`};
+const scenes=[
+{t:`The most important point of Islam is the <b>oneness</b> of Allah (swt). Allah tells us He is the One and Only. There is no god but Him, and He has <b>no partners</b>.`,
+ say:`The most important point of Islam is teaching the oneness of Allah. As Muslims, we have no doubt about it, because Allah Himself tells us that He is the One and the Only. There is no god but Him. He does not have partners. Allah says: And your God is the One God; there is no god but Him, the most Gracious, the most Rewarding.`,
+ svg:()=>ayahE('وَإِلَٰهُكُمْ إِلَٰهٌ وَٰحِدٌ ۖ لَّآ إِلَٰهَ إِلَّا هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ','"And your God is the One God; there is no god but Him, the most Gracious, the most Rewarding."','Surah Al-Baqarah 2:163','#3b2147','#6b2f4f',40)},
+{t:`Sometimes we <b>wonder</b> what Allah is like, because we cannot see Him. That is okay! It is a very important question to think about.`,
+ say:`Sometimes we might wonder what Allah is, and what He is not. We wonder because we cannot see Him. There is nothing strange or silly about wondering about Him. Actually, it is a very important idea. If everyone in the world fully understood what Allah is and what He is not, then everyone would probably become Muslim.`,
+ svg:()=>`${sky('#e7f5ff','#a5d8ff')}<g class="bob"><ellipse cx="400" cy="200" rx="250" ry="120" fill="#fff"/><circle cx="250" cy="150" r="80" fill="#fff"/><circle cx="530" cy="140" r="90" fill="#fff"/></g>${['?','?','?'].map((q,i)=>T(280+i*120,240,q,110,['#c0392b','#3b2147','#e8590c'][i],'rise')).join('')}${T(400,420,'It is good to ask and learn!',32,'#3b2147')}`},
+{t:`Some people have <b>wrong ideas</b> about God. Some imagine God looks like a man with a beard, or has many hands, or looks like an animal. <b>All of these ideas are wrong.</b>`,
+ say:`A large number of people in the world do not know much about Allah, or God. They have different ideas about Him. Some imagine that God has a beard and looks like a man. Some think He has many hands and three eyes. Some think God is like an animal, like a cow, a dragon, an eagle, an elephant, an owl, or a snake. All of these ideas are wrong.`,
+ svg:()=>`<rect width="800" height="450" fill="#fff8f0"/>${['elephant','bird','fish','cat'].map((n,i)=>`<g class="rise" style="animation-delay:${i*.2}s">${put(n,40+i*190,90,150)}${xmark(115+i*190,165,85)}</g>`).join('')}${T(400,350,'Allah is not like any animal',34,'#3b2147')}${T(400,400,'or like anything we can imagine',28,'#c0392b')}`},
+{t:`We do not need to <b>imagine</b> Allah. We learn about Him from the <b>Qur'an</b>. Allah has not allowed us to make His picture or to worship <b>idols</b>.`,
+ say:`It is not easy to know what Allah is and what He is not. We do not need to imagine anything about Allah. We simply learn about Him from what He tells us in the Qur'an. In the past, people made images of God and worshipped them. They thought they were worshipping God. Even today, many people worship images or idols. Allah has not given us permission to make His image or to worship idols. Idols are false gods.`,
+ svg:()=>`${sky('#fde3d0','#f8b9a6')}<g class="glow" style="transform-origin:230px 200px">${put('quran',90,60,280)}</g><g class="rise" style="animation-delay:.4s"><rect x="470" y="80" width="230" height="200" rx="12" fill="#fff" stroke="#8a5a2b" stroke-width="14"/>${T(585,215,'?',100,'#adb5bd')}</g>${xmark(585,180,95)}${T(230,400,'Learn from the Qur\'an',28,'#3b2147')}${T(585,400,'No idols, no pictures',28,'#c0392b')}`},
+{t:`Allah has <b>no body</b>, no shape and no size. He cannot be divided into parts. He is not like a cow, an owl, a dragon or anything else.`,
+ say:`Whether God has a picture or a body has puzzled people for hundreds of years. Allah does not have a body. He does not have a shape or a size that we can measure. He cannot be divided into parts. He cannot be shown in a body or a form, like a cow, an owl, an elephant, a dragon, or any other thing.`,
+ svg:()=>nameCard('لَيْسَ كَمِثْلِهِۦ شَىْءٌ','Nothing is like Him','#3b2147','#8e1f15',96,'Surah Ash-Shura 42:11')},
+{t:`Allah says "<b>He</b>" to talk to us clearly. It does not mean He is a man. If Allah said "it", He would sound like a <b>thing</b>, like a table. A table cannot create, forgive or judge!`,
+ say:`In the Qur'an, Allah mentions His hand and His grip. He sees and hears. He uses the words He, Him and His. But Allah is not a male or a female. If Allah called Himself it, that would mean He is a thing, like a table. A table has no mercy, kindness or knowledge. A table cannot create, provide, judge or forgive. Allah uses He simply to talk to us. Words like hand and grip show His power. On the Day of Judgment, the heavens will be rolled up in His right hand.`,
+ svg:()=>`<rect width="800" height="450" fill="#fff8f0"/><g class="rise">${table(230,230)}</g>${T(230,140,'"It" = a thing',32,'#3b2147')}<g class="rise" style="animation-delay:.4s">${card(440,80,320,290,'#fff','#c0392b','')}${wrapT(600,140,'A table cannot create, forgive or judge',28,'#2b1220',16)}${T(600,330,'Allah can!',34,'#c0392b')}</g>`},
+{t:`<b>Allah is Sovereign.</b> That means the supreme ruler. He is <b>al-Malik</b>, the King, and <b>Malik-ul-Mulk</b>, the Master of all worlds.`,
+ say:`The word sovereign means a supreme ruler, or one who has the highest power. Allah says He is al Malik, meaning the King, or the Sovereign. He is also Malik ul Mulk, meaning the Master of all worlds, here and anywhere in the universe, worlds we know and worlds we do not know. He rules everything in the universe all by Himself, without the help of any partner.`,
+ svg:()=>twoNames('ٱلْمَلِكُ','al-Malik: the King','مَٰلِكَ ٱلْمُلْكِ','Malik-ul-Mulk: Master of all',)},
+{t:`How big is the universe? Our earth is like a <b>tiny dot</b>. Our galaxy, the <b>Milky Way</b>, has 100 to 400 billion stars. There are at least <b>100 billion galaxies</b>!`,
+ say:`How big is the universe? We cannot even understand its size. Earth is like a tiny dot compared to the size of the universe. Our solar system is part of our galaxy, the Milky Way Galaxy. It has about 100 to 400 billion stars, like our sun. Scientists say there are at least 100 billion galaxies. Now think about Allah. He is the Sovereign of all the galaxies, the ones we can see and the ones we cannot see!`,
+ svg:()=>`${galaxy()}${T(400,420,'The Milky Way: billions of stars',30,'#fff')}`},
+{t:`<b>Allah is the Forgiver.</b> People sometimes make mistakes. Whoever asks Allah for <b>forgiveness</b> will be forgiven. Never lose hope!`,
+ say:`Allah created people with weakness in them. Because of these weaknesses, sometimes people make mistakes and do wrong things. Allah knows this. So He has made a path to forgiveness. Whoever asks for Allah's forgiveness will be forgiven. He is the Forgiver. He says: Do not lose hope of the mercy of Allah. Surely Allah forgives the sins altogether. He, surely He, is the most Forgiving, most Rewarding.`,
+ svg:()=>quoteE('"...Do not lose hope of the mercy of Allah. Surely Allah forgives the sins altogether. He, surely He, is the most Forgiving, most Rewarding."','Surah Az-Zumar 39:53','#fde3d0','#f8b9a6','Allah is the Forgiver')},
+{t:`<b>Allah is close to everyone.</b> You cannot meet a president anytime. But you need <b>no appointment</b> and <b>no middleman</b> to talk to Allah. In salat and du'a, He is close to you.`,
+ say:`You cannot meet your governor or president anytime you like. You need an appointment. They will probably not come to your birthday party. They are too busy. But Allah is close to everyone. You do not need a middleman or an agent to reach Allah. He is there for everyone, at every moment. During every salat and du'a, you are close to Him, and He is close to you. Allah says: And when My servants ask you about Me, I am near indeed. I respond to the call of the caller when he calls Me.`,
+ svg:()=>`${sky('#3b2147','#8e1f15')}${twinkles(60,0,450)}<g class="glow" style="transform-origin:400px 170px">${put('hands',290,50,220)}</g>${wrapT(400,330,'"...I am near indeed. I respond to the call of the caller when he calls Me..."',26,'#fff',48)}${T(400,425,'Surah Al-Baqarah 2:186',22,'#ffd8a8')}`},
+{t:`<b>Allah is free of all needs.</b> We need food, family, air and school. Allah does not even need our money. When we give <b>zakat</b> or charity, it helps <b>us</b>, not Allah.`,
+ say:`As human beings, we need many things in life. We need food, parents and family. We need air, water, rain and sunlight. We need education. The list is long. But Allah is free of all needs. He does not need anything that people need. Most importantly, Allah does not need our money. When we spend money for Allah, like giving zakat, giving to charity, or giving to our masjid, the money does not benefit Allah. It benefits us.`,
+ svg:()=>`<rect width="800" height="450" fill="#fff8f0"/><g class="rise">${moneyBag(200,220,1.6)}</g>${T(200,400,'Zakat helps people',30,'#3b2147')}<g class="rise" style="animation-delay:.4s">${heart(590,200,2)}</g>${T(590,400,'and is good for us',30,'#c0392b')}`},
+{t:`<b>Allah is not an Arab God.</b> He is the God of the <b>whole universe</b> and of all people: Hindus, Christians, Jews and everyone. "Allah" is an Arabic word meaning "<b>the God</b>."`,
+ say:`The Qur'an was sent in Arabic and Rasulullah, sallallahu alayhi wa sallam, was an Arab. But this does not mean Allah is an Arab God. Allah is the God of the entire universe and of all living things. He is the God of Hindus, Christians, Jews and every group of people. Whether people believe in Him or not, He is still everybody's God. The word Allah is an Arabic word meaning the God. Arab Christians also call God Allah. He is Rabbil Alamin, the Rabb of all the worlds.`,
+ svg:()=>`${sky('#e7f5ff','#a5d8ff')}<g class="bob">${put('globe',270,50,260)}</g>${T(400,380,'Allah means "the God"',34,'#3b2147')}${T(400,425,'Everybody\'s God',28,'#c0392b')}`},
+{t:`<b>Allah is not vengeful.</b> Revenge means hurting someone to get even. Allah <b>never</b> tries to get even with people. He is merciful and ready to forgive.`,
+ say:`To take revenge means to hurt someone to get even with them. When a person takes revenge, they act without good sense. Allah does not take revenge like that. His punishment is not the same as taking revenge. He never tries to get even with people. He is merciful. He is willing to forgive people for their sins.`,
+ svg:()=>`${sky('#fff4e6','#ffd8a8')}${heart(400,190,2.6,'#e8590c')}${T(400,390,'Merciful and forgiving',36,'#3b2147')}`},
+{t:`<b>Allah is not cruel.</b> He does not hurt anyone without reason. When someone makes a mistake, He does not punish them right away. He gives them a <b>chance</b> to fix it.`,
+ say:`Cruelty means causing pain to others without caring how it hurts them. Some people are cruel to other people or to animals. Some rulers in history were very cruel. But Allah is never cruel to His creations. He is extremely merciful and kind. Even if someone does something wrong, Allah does not punish the person right away. He gives the person a chance to correct the mistake. He is ever forgiving.`,
+ svg:()=>`${sky('#ffe8cc','#fff9db')}${sun(400,170,70)}${hills('#69db7c','#40c057')}${flower(150,330,'#f06595')}${flower(650,330,'#cc5de8')}${T(400,330,'A second chance',34,'#3b2147')}`},
+{t:`<b>Allah is not unfair</b> or partial. People sometimes like one person more for no reason. Allah treats <b>everybody equally</b>, Muslims and people of other faiths.`,
+ say:`As human beings, sometimes we are unfair to our friends or family. Sometimes we favor one person and dislike someone else for no good reason. Allah is not unjust, unfair, or partial to anybody. We might think that Allah likes Muslims and is unfair to people of other faiths, but He is not. He treats everybody equally.`,
+ svg:()=>`<rect width="800" height="450" fill="#fff8f0"/><g class="glow" style="transform-origin:400px 200px">${put('scale',250,40,300)}</g>${T(400,400,'Fair to everybody',36,'#3b2147')}`},
+{t:`Nabi Muhammad ﷺ said: "Every child of Adam makes mistakes, and the <b>best</b> of those who make mistakes are those who <b>repent</b>." To repent means to say sorry and stop.`,
+ say:`Anas ibn Malik reported that Nabi Muhammad, sallallahu alayhi wa sallam, said: Every son of Adam commits sin, and the best of those who sin are those who repent. To repent means to be truly sorry, ask Allah to forgive you, and try not to do it again.`,
+ svg:()=>quoteE('"Every son of Adam commits sin, and the best of those who sin are those who repent."','Hadith reported by Anas ibn Malik','#e6fcf5','#c3fae8','From Hadith')},
+{t:`MashaAllah! Learning what Allah <b>is</b> and what He <b>is not</b> helps us worship Him with respect. Tap <b>Start quiz</b>!`,
+ say:`MashaAllah! To truly understand Allah, it is good to learn what Allah is not. Knowing Allah better helps us worship our Creator with respect and honor. Words we learned today: Sovereign. Al Malik. Malik ul Mulk. Milky Way. Forgiver. Idol. Vengeful. Cruel. Partial. Now tap Start quiz!`,
+ html:()=>chips(['One, no partners','No body','Not male or female','Sovereign','al-Malik','Malik-ul-Mulk','Milky Way','The Forgiver','Close to everyone','Free of all needs','Everybody\'s God','Not vengeful','Not cruel','Fair to all'],'Words we learned')}
+];
+const icon={
+ tree:`<svg viewBox="-60 -130 120 210">${tree(0,0,1)}</svg>`,
+ sun:`<svg viewBox="-90 -90 180 180">${sun(0,0,44)}</svg>`,
+ rain:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="40" rx="44" ry="24" fill="#9fb3c8"/><path d="M36 76l-6 16M60 76l-6 16M84 76l-6 16" stroke="#3a86d6" stroke-width="7" stroke-linecap="round"/></svg>`,
+ car:`<svg viewBox="0 0 120 120"><rect x="10" y="56" width="100" height="30" rx="10" fill="#d6336c"/><path d="M30 56l14-22h34l14 22z" fill="#ff7aa8"/><circle cx="34" cy="88" r="12" fill="#333"/><circle cx="86" cy="88" r="12" fill="#333"/></svg>`,
+ pencil:`<svg viewBox="0 0 120 120"><g transform="rotate(45 60 60)"><rect x="50" y="10" width="20" height="76" rx="3" fill="#ffb703"/><path d="M50 86h20l-10 22z" fill="#f2d3a0"/><path d="M57 101h6l-3 7z" fill="#222"/></g></svg>`,
+ house:`<svg viewBox="0 0 120 120"><path d="M14 58L60 18l46 40z" fill="#d6336c"/><rect x="24" y="56" width="72" height="50" fill="#ffd166"/><rect x="52" y="74" width="18" height="32" fill="#8a5a2b"/></svg>`,
+ horse:`<svg viewBox="0 0 120 120"><ellipse cx="58" cy="62" rx="34" ry="18" fill="#a0723f"/><path d="M84 56l14-30 10 6-6 30z" fill="#a0723f"/><rect x="34" y="72" width="8" height="34" fill="#8a5a2b"/><rect x="74" y="72" width="8" height="34" fill="#8a5a2b"/></svg>`,
+ book:`<svg viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="80" rx="6" fill="#3a86d6"/><rect x="30" y="30" width="60" height="64" rx="3" fill="#fff"/><path d="M38 46h44M38 60h44M38 74h30" stroke="#9fb3c8" stroke-width="5" stroke-linecap="round"/></svg>`
+};
+
+Object.assign(icon,{
+ toy:`<svg viewBox="0 0 120 120">${['#d6336c','#ff8c42','#ffd166','#5fb336','#3a86d6'].map((c,i)=>`<rect x="${14+i*4}" y="${26+i*16}" width="${92-i*8}" height="12" rx="6" fill="${c}"/>`).join('')}<path d="M20 20l80 90M100 20L20 110" stroke="#8a5a2b" stroke-width="4" opacity=".0"/><circle cx="104" cy="22" r="8" fill="#ffd166" stroke="#8a5a2b" stroke-width="3"/><path d="M104 30l-20 30" stroke="#8a5a2b" stroke-width="4"/></svg>`,
+ ship:`<svg viewBox="0 0 120 120"><path d="M8 70h104l-16 26H24z" fill="#2b2b3a"/><rect x="30" y="48" width="56" height="22" fill="#ffd166"/><rect x="40" y="30" width="12" height="18" fill="#d6336c"/><rect x="60" y="30" width="12" height="18" fill="#d6336c"/><path d="M0 100q15-8 30 0t30 0 30 0 30 0" stroke="#3a86d6" stroke-width="5" fill="none"/></svg>`,
+ cloud:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="66" rx="48" ry="24" fill="#cfe3f5"/><circle cx="42" cy="54" r="22" fill="#cfe3f5"/><circle cx="70" cy="48" r="26" fill="#cfe3f5"/></svg>`,
+ mountain:`<svg viewBox="0 0 120 120"><path d="M6 104L48 30l20 30 12-14 34 58z" fill="#8d7b68"/><path d="M48 30l-12 22 12-6 10 8z" fill="#fff"/></svg>`,
+ apple:`<svg viewBox="0 0 120 120"><path d="M60 38c-30-14-50 10-44 38 6 30 26 38 44 30 18 8 38 0 44-30 6-28-14-52-44-38z" fill="#e63946"/><path d="M60 38q-2-16 8-26" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="78" cy="22" rx="14" ry="7" fill="#5fb336" transform="rotate(-25 78 22)"/><ellipse cx="38" cy="58" rx="7" ry="12" fill="#fff" opacity=".5"/></svg>`,
+ rose:`<svg viewBox="0 0 120 120"><path d="M60 64v52" stroke="#3d8b2f" stroke-width="6"/><ellipse cx="44" cy="92" rx="14" ry="7" fill="#5fb336" transform="rotate(-30 44 92)"/><circle cx="60" cy="44" r="30" fill="#d6336c"/><path d="M60 22c14 6 16 26 0 30-14-4-12-22 0-30zM40 40c8 16 28 18 40 4" stroke="#a61e4d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ fish:`<svg viewBox="0 0 120 120"><ellipse cx="54" cy="60" rx="40" ry="24" fill="#ff8c42"/><path d="M90 60l26-22v44z" fill="#ff8c42"/><path d="M40 40q10 20 0 40M58 38q10 22 0 44" stroke="#e8590c" stroke-width="4" fill="none"/><circle cx="30" cy="54" r="6" fill="#fff"/><circle cx="30" cy="54" r="3" fill="#222"/></svg>`,
+ elephant:`<svg viewBox="0 0 120 120"><ellipse cx="62" cy="62" rx="40" ry="28" fill="#9aa5b8"/><rect x="34" y="78" width="14" height="30" rx="5" fill="#8590a3"/><rect x="74" y="78" width="14" height="30" rx="5" fill="#8590a3"/><circle cx="28" cy="50" r="22" fill="#9aa5b8"/><ellipse cx="38" cy="46" rx="14" ry="18" fill="#b6bfcf"/><path d="M12 56q-8 24 4 40" stroke="#9aa5b8" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="22" cy="44" r="3" fill="#222"/><path d="M100 60q10 4 8 16" stroke="#8590a3" stroke-width="4" fill="none"/></svg>`,
+ mosquito:`<svg viewBox="0 0 120 120"><g class="flap"><ellipse cx="44" cy="40" rx="22" ry="12" fill="#cfe3f5" transform="rotate(-30 44 40)"/><ellipse cx="76" cy="40" rx="22" ry="12" fill="#cfe3f5" transform="rotate(30 76 40)"/></g><ellipse cx="60" cy="64" rx="10" ry="26" fill="#333"/><circle cx="60" cy="34" r="9" fill="#333"/><path d="M60 26l-4-16M50 70l-24 20M70 70l24 20M52 80l-14 28M68 80l14 28" stroke="#333" stroke-width="3"/></svg>`,
+ shoe:`<svg viewBox="0 0 120 120"><path d="M10 74q0-20 10-30l30 6q20 18 46 20 18 2 18 18v6H10z" fill="#5fb336"/><path d="M10 88h104v10H10z" fill="#fff" stroke="#ccc"/><path d="M40 50l6 14M50 50l6 14M60 54l6 14" stroke="#fff" stroke-width="4"/></svg>`,
+ cup:`<svg viewBox="0 0 120 120"><path d="M24 22h60l-6 86H30z" fill="#dbe9f6" stroke="#9fb3c8" stroke-width="3"/><path d="M84 40q24 4 18 30-4 14-20 14" stroke="#9fb3c8" stroke-width="6" fill="none"/><path d="M30 34h22M30 48h14M30 62h22M30 76h14M30 90h22" stroke="#d6336c" stroke-width="3"/><path d="M27 66h54l-3 42H30z" fill="#3a86d6" opacity=".5"/></svg>`,
+ rooster:`<svg viewBox="0 0 120 120"><path d="M88 40q30 10 24 50-10-26-24-30z" fill="#2a9d8f"/><path d="M92 46q22 6 16 34" stroke="#264653" stroke-width="5" fill="none"/><ellipse cx="62" cy="70" rx="32" ry="24" fill="#c0582b"/><circle cx="40" cy="40" r="16" fill="#e07a3f"/><path d="M30 26q4-12 10-4 4-10 10-2 6-6 6 6z" fill="#e63946"/><path d="M24 40l-12 4 12 4z" fill="#ffb703"/><path d="M34 50q-2 10 4 12q4-6 0-12z" fill="#e63946"/><circle cx="38" cy="38" r="3" fill="#222"/><path d="M54 92v16M70 92v16" stroke="#ffb703" stroke-width="5"/></svg>`,
+ hen:`<svg viewBox="0 0 120 120"><path d="M88 54q18 2 16 22-8-10-16-8z" fill="#d9b48f"/><ellipse cx="62" cy="72" rx="32" ry="24" fill="#f0d9bd"/><circle cx="40" cy="44" r="15" fill="#f0d9bd"/><path d="M34 32q4-6 8-1 4-4 6 2z" fill="#e63946"/><path d="M25 44l-11 4 11 4z" fill="#ffb703"/><circle cx="38" cy="42" r="3" fill="#222"/><path d="M54 94v14M70 94v14" stroke="#ffb703" stroke-width="5"/></svg>`
+});
+
+Object.assign(icon,{
+ eye:`<svg viewBox="0 0 120 120"><path d="M8 60q52-50 104 0-52 50-104 0z" fill="#fff" stroke="#33415c" stroke-width="5"/><circle cx="60" cy="60" r="20" fill="#3a86d6"/><circle cx="60" cy="60" r="9" fill="#1d1d1d"/><circle cx="66" cy="54" r="4" fill="#fff"/></svg>`,
+ ear:`<svg viewBox="0 0 120 120"><path d="M40 70c-14-40 10-60 32-58 26 2 34 30 22 50-8 14-18 12-20 30-2 14-16 18-24 10" fill="#f2c39b" stroke="#c98a5e" stroke-width="5"/><path d="M58 44c10-8 22 0 18 12-3 8-12 8-12 16" stroke="#c98a5e" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+ nose:`<svg viewBox="0 0 120 120"><path d="M64 14q-6 40-24 66q-8 14 6 18q8-8 18-2q10 6 18 0q12-4 2-18q-12-20-14-64z" fill="#f2c39b" stroke="#c98a5e" stroke-width="5" stroke-linejoin="round"/></svg>`,
+ hand:`<svg viewBox="0 0 120 120"><path d="M38 110V60l-14-22q-4-10 6-10l14 18V16q0-8 8-8t8 8v34V10q0-8 8-8t8 8v40V16q0-8 8-8t8 8v38V30q0-8 8-8t6 8v50q0 30-30 30z" fill="#f2c39b" stroke="#c98a5e" stroke-width="4" stroke-linejoin="round"/></svg>`,
+ brain:`<svg viewBox="0 0 120 120"><path d="M30 86c-18-4-22-26-10-36-6-18 10-32 24-26 6-14 30-14 36 0 16-4 28 10 22 26 12 10 6 32-10 36-4 12-20 14-28 6-8 8-30 8-34-6z" fill="#ffafcc" stroke="#d6336c" stroke-width="4"/><path d="M60 24v70M40 46q10 6 20 0M64 60q12-6 22 2M38 70q12 8 22 0" stroke="#d6336c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ bird:`<svg viewBox="0 0 120 120"><ellipse cx="58" cy="66" rx="34" ry="24" fill="#3a86d6"/><circle cx="88" cy="46" r="16" fill="#3a86d6"/><path d="M102 44l14 4-14 6z" fill="#ffb703"/><circle cx="92" cy="42" r="3" fill="#fff"/><path class="flap" d="M30 60q20-40 40-6z" fill="#7cc6e6"/><path d="M24 70L4 62l8 16z" fill="#1f5fa0"/><path d="M54 90v14M66 90v14" stroke="#ffb703" stroke-width="4"/></svg>`,
+ quran:`<svg viewBox="0 0 120 120"><path d="M20 108l80-50M100 108L20 58" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><path d="M14 40q22-10 46 6q24-16 46-6v40q-22-10-46 6q-24-16-46-6z" fill="#2a9d8f" stroke="#1b6b61" stroke-width="3"/><path d="M60 46v40" stroke="#ffd166" stroke-width="3"/><path d="M24 50q16-4 30 4M66 54q14-8 30-4" stroke="#ffd166" stroke-width="3" fill="none"/></svg>`,
+ crown:`<svg viewBox="0 0 120 120"><path d="M14 92L8 34l28 24 24-36 24 36 28-24-6 58z" fill="#ffb703" stroke="#c98a00" stroke-width="4" stroke-linejoin="round"/><rect x="14" y="88" width="92" height="14" rx="4" fill="#e09b00"/><circle cx="60" cy="66" r="8" fill="#d6336c"/><circle cx="34" cy="72" r="6" fill="#3a86d6"/><circle cx="86" cy="72" r="6" fill="#5fb336"/></svg>`,
+ scale:`<svg viewBox="0 0 120 120"><path d="M60 14v86M30 106h60M18 32h84" stroke="#c98a00" stroke-width="6" stroke-linecap="round"/><path d="M18 32L6 64h24zM102 32L90 64h24z" fill="none" stroke="#c98a00" stroke-width="3"/><path d="M4 64a14 8 0 0 0 28 0zM88 64a14 8 0 0 0 28 0z" fill="#ffd166" stroke="#c98a00" stroke-width="3"/><circle cx="60" cy="14" r="6" fill="#ffb703"/></svg>`,
+ chest:`<svg viewBox="0 0 120 120"><rect x="14" y="54" width="92" height="52" rx="6" fill="#a0723f" stroke="#6b4423" stroke-width="4"/><path d="M14 54q0-34 46-34t46 34z" fill="#c98a4a" stroke="#6b4423" stroke-width="4"/><rect x="52" y="48" width="16" height="22" rx="3" fill="#ffd166"/>${[[30,40],[50,30],[72,34],[88,44],[62,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffd166" stroke="#c98a00" stroke-width="3"/>`).join('')}</svg>`,
+ globe:`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#3a86d6"/><path d="M30 30q20 4 22 20t-14 22q-8 10 2 24-20-10-24-34 2-20 14-32zM70 16q14 10 10 22t10 22q14 4 10 22-10-10-22-6t-10-20q-4-14 4-26z" fill="#5fb336"/></svg>`,
+ plate:`<svg viewBox="0 0 120 120"><ellipse cx="54" cy="80" rx="46" ry="18" fill="#fff" stroke="#9fb3c8" stroke-width="4"/><circle cx="40" cy="70" r="14" fill="#e63946"/><path d="M60 72q14-20 28 0z" fill="#ffb703"/><rect x="92" y="20" width="22" height="70" rx="4" fill="#bde8ff" stroke="#3a86d6" stroke-width="3"/><rect x="94" y="46" width="18" height="42" fill="#3a86d6" opacity=".5"/></svg>`,
+ cat:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="84" rx="46" ry="22" fill="#b6bfcf"/><circle cx="34" cy="72" r="20" fill="#c8d0dc"/><path d="M18 60l4-18 12 12zM40 54l10-14 4 18z" fill="#c8d0dc"/><path d="M26 74q4 4 8 0M38 74q4 4 8 0" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M104 84q14-20-6-30" stroke="#b6bfcf" stroke-width="10" fill="none" stroke-linecap="round"/></svg>`,
+ books6:`<svg viewBox="0 0 120 120">${['#3a86d6','#5fb336','#ffb703','#d6336c','#9b5de5','#2a9d8f'].map((c,i)=>`<rect x="${8+i*18}" y="${24+(i%2)*8}" width="16" height="${80-(i%2)*8}" rx="3" fill="${c}"/><rect x="${10+i*18}" y="40" width="12" height="4" fill="#fff" opacity=".7"/>`).join('')}<rect x="4" y="104" width="112" height="6" rx="3" fill="#8a5a2b"/></svg>`,
+ hands:`<svg viewBox="0 0 120 120"><path d="M58 104c-20 0-36-12-40-36l-6-30q-2-8 6-8t10 8l6 22V20q0-6 6-6t6 6v40V12q0-6 6-6t6 6v84z" fill="#f2c39b" stroke="#c98a5e" stroke-width="3" stroke-linejoin="round"/><path d="M62 104c20 0 36-12 40-36l6-30q2-8-6-8t-10 8l-6 22V20q0-6-6-6t-6 6v40V12q0-6-6-6t-6 6v84z" fill="#f7d1ae" stroke="#c98a5e" stroke-width="3" stroke-linejoin="round"/></svg>`
+});
+const quiz=[
+{
+"t": "write",
+"q": "Write something that Allah (swt) does NOT have.",
+"opts": [
+"power",
+"a family",
+"beautiful names"
+],
+"c": 1,
+"trace": [
+"a family"
+],
+"tag": "Classwork"
+},
+{
+"t": "write",
+"q": "Write something that human beings need, but Allah (swt) does not need.",
+"opts": [
+"sleep",
+"mercy",
+"nothing"
+],
+"c": 0,
+"trace": [
+"sleep"
+],
+"tag": "Classwork",
+"ans": "sleep (or food, water, air)"
+},
+{
+"t": "write",
+"q": "Allah (swt) is sovereign. What is the meaning of the word sovereign?",
+"opts": [
+"A small helper",
+"A supreme ruler",
+"A kind of star"
+],
+"c": 1,
+"trace": [
+"a supreme ruler"
+],
+"tag": "Homework"
+},
+{
+"q": "Which of the following statements is true?",
+"a": [
+"Some people know what Allah (swt) looks like.",
+"In the past, Allah (swt) told people to worship idols.",
+"Allah (swt) is not a male or a female.",
+"When we give zakat, it benefits Allah (swt)."
+],
+"c": 2,
+"why": "There is no maleness or femaleness with Allah.",
+"tag": "Homework"
+},
+{
+"t": "tf",
+"q": "Allah (swt) is an Arab God.",
+"ans": false,
+"why": "Allah is the God of the whole universe and everyone in it.",
+"tag": "Homework"
+},
+{
+"t": "tf",
+"q": "Allah (swt) does not need anything except us.",
+"ans": false,
+"why": "Allah needs nothing at all, not even us.",
+"tag": "Homework"
+},
+{
+"t": "tf",
+"q": "Human beings have weaknesses in their nature.",
+"ans": true,
+"why": "Because of our weaknesses, we sometimes make mistakes.",
+"tag": "Homework"
+},
+{
+"t": "tf",
+"q": "Allah (swt) is close only to Muslims, not to others.",
+"ans": false,
+"why": "Allah is close to everyone.",
+"tag": "Homework"
+},
+{
+"t": "scramble",
+"q": "Unscramble the letters to make a meaningful word: E N E D S",
+"letters": "ENEDS",
+"ans": "NEEDS",
+"why": "E N E D S spells NEEDS. Allah is free of all needs.",
+"tag": "Homework"
+},
+{
+"t": "scramble",
+"q": "Unscramble the letters to make a meaningful word: L C S O E",
+"letters": "LCSOE",
+"ans": "CLOSE",
+"why": "L C S O E spells CLOSE. Allah is close to everyone.",
+"tag": "Homework"
+},
+{
+"q": "How many galaxies are there in the universe?",
+"a": [
+"About 50 million.",
+"About 100 million.",
+"About 1,000 million.",
+"About 100 billion."
+],
+"c": 3,
+"why": "Scientists say there are at least 100 billion galaxies.",
+"tag": "Homework"
+},
+{
+"q": "In order to reach Allah (swt), which of the following is NOT needed?",
+"a": [
+"A prayer.",
+"Salat.",
+"A du'a.",
+"A middleman."
+],
+"c": 3,
+"why": "We need no middleman. Allah is close in every salat and du'a.",
+"tag": "Homework"
+},
+{
+"q": "Which of the following sentences is true?",
+"a": [
+"Allah (swt) refers to Himself as \"He\" because He is male.",
+"Idols are false gods.",
+"The Heavens will not roll up in Allah (swt)'s grip.",
+"Malik-ul-Mulk means master of one planet."
+],
+"c": 1,
+"why": "Idols are false gods. Only Allah is God.",
+"tag": "Homework"
+}
+];
+
+
+const main=document.getElementById('main');
+const tS=document.getElementById('tStory'),tQ=document.getElementById('tQuiz');
+let st=window.claude?.hot?.data??{};
+st={mode:st.mode||'story',scene:st.scene||0,qi:st.qi||0,stars:st.stars||0,tries:0,order:st.order||null};
+window.claude?.hot?.snapshot?.(()=>({mode:st.mode,scene:st.scene,qi:st.qi,stars:st.stars,order:st.order}));
+let stop=null;try{st.auto=localStorage.getItem('autoRead')!=='0'}catch(e){st.auto=true}
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const voice=()=>{try{const v=speechSynthesis.getVoices();return v.find(x=>/en[-_](GB|US)/i.test(x.lang)&&/female|samantha|google/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))}catch(e){}};
+const tts=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(swt\)/g,'subhanahu wa ta-ala'));u.rate=.85;u.pitch=1.1;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+const VA={};
+let _pl=null;const _stop=()=>{if(_pl){_pl.dead=true;try{_pl.a.pause()}catch(e){}_pl=null}};
+const _segs=t=>{if(VA[t])return[t];for(const p of['Great job! ','Yes! '])if(t.startsWith(p)){const r=_segs(t.slice(p.length));return r&&[p.trim(),...r]}
+const m=t.match(/^(.*?) (You got \d+ out of \d+\.)$/);if(m&&VA[m[1]]&&VA[m[2]])return[m[1],m[2]];
+if(t.endsWith('?')&&t.includes('. Or, ')){const ps=t.slice(0,-1).split('. Or, '),f=ps[0];for(let i=f.lastIndexOf(' ');i>0;i=f.lastIndexOf(' ',i-1)){const q=f.slice(0,i),o=f.slice(i+1);if(VA[q]&&VA[o]){const out=[q,o];for(const p of ps.slice(1)){if(!VA[p])return null;out.push('Or,',p)}return out}}}return null};
+const speak=t=>{_stop();try{speechSynthesis.cancel()}catch(e){}const s=_segs(t);if(!s||typeof Audio==='undefined'){tts(t);return}
+const pl={dead:false,a:new Audio()};_pl=pl;let i=0;const fail=()=>{if(pl.dead)return;pl.dead=true;tts(s.slice(Math.max(0,i-1)).join(' '))};
+const next=()=>{if(pl.dead)return;if(i>=s.length){if(_pl===pl)_pl=null;return}pl.a.src='audio/'+VA[s[i++]]+'.mp3';const r=pl.a.play();if(r&&r.catch)r.catch(fail)};
+pl.a.onended=next;pl.a.onerror=fail;next()};
+const hush=()=>{_stop();try{speechSynthesis.cancel()}catch(e){}};
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+
+function story(){
+ const s=scenes[st.scene];stop&&stop();stop=null;
+ main.className='';
+ main.innerHTML=`<div class="stage" id="stage">${s.html?s.html():`<svg xmlns="${NS}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.svg()}</svg>`}</div>
+ <div class="words">${s.t}</div>
+ <div class="bar"><button class="big ghost" id="bk" ${st.scene?'':'disabled'}>Back</button><button class="big say" id="rd">Read to me</button><div class="dots">${scenes.map((_,i)=>`<i class="${i===st.scene?'on':''}"></i>`).join('')}</div><button class="big" id="nx">${st.scene===scenes.length-1?'Start quiz':'Next'}</button></div>`;
+ if(s.on)stop=s.on(main);
+ document.getElementById('rd').onclick=()=>speak(s.say);
+ document.getElementById('bk').onclick=()=>{hush();st.scene--;story()};
+ document.getElementById('nx').onclick=()=>{hush();if(st.scene<scenes.length-1){st.scene++;story()}else setMode('quiz')};
+}
+
+const sayText=q=>{const s=q.q.replace(/___/g,'blank'),t=q.t||'mcq';
+ if(t==='mcq')return s+' '+q.a.join('. Or, ')+'?';
+ if(t==='tf')return s+(q.yn?' Yes, or no?':' True, or false?');
+ if(t==='fill')return s+' Choose from: '+q.box.join(', ')+'.';
+ if(t==='match')return s+' '+q.pairs.map(p=>p[0]).join('. ')+'.';
+ if(t==='multi')return s+' '+q.opts.join(', ')+'.';
+ if(t==='write'&&q.opts)return s+' '+q.opts.join('. Or, ')+'?';
+ if(t==='scramble')return s+' The letters are: '+q.letters.split('').join(', ')+'.';
+ if(t==='search')return s+' Find: '+q.words.join(', ')+'.';
+ return s};
+function makePad(el,o){
+ const c=document.createElement('canvas');el.appendChild(c);const ctx=c.getContext('2d');
+ let strokes=[],cur=null,tr=false,col=o.color||'#1d2a5a',W=0,H=0;const dpr=Math.min(2,window.devicePixelRatio||1);
+ const guides=()=>{if(!o.lines)return;const n=o.lines,rh=H/n;
+  for(let i=0;i<n;i++){const top=i*rh+rh*.2,base=i*rh+rh*.8,mid=(top+base)/2;
+   ctx.lineWidth=2;ctx.setLineDash([]);ctx.strokeStyle='#6c8ebf';ctx.beginPath();ctx.moveTo(10,top);ctx.lineTo(W-10,top);ctx.stroke();
+   ctx.strokeStyle='#e05d5d';ctx.beginPath();ctx.moveTo(10,base);ctx.lineTo(W-10,base);ctx.stroke();
+   ctx.lineWidth=1.5;ctx.setLineDash([8,8]);ctx.strokeStyle='#9fb3c8';ctx.beginPath();ctx.moveTo(10,mid);ctx.lineTo(W-10,mid);ctx.stroke();ctx.setLineDash([]);
+   const txt=(o.trace||[])[i];if(tr&&txt){let fs=(base-top)*.78;ctx.font=`600 ${fs}px "Baloo 2",sans-serif`;const mw=ctx.measureText(txt).width;if(mw>W-40){fs*=(W-40)/mw;ctx.font=`600 ${fs}px "Baloo 2",sans-serif`}
+    ctx.fillStyle='rgba(120,130,150,.35)';ctx.textBaseline='alphabetic';ctx.fillText(txt,20,base-2)}}};
+ const redraw=()=>{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);guides();ctx.lineCap='round';ctx.lineJoin='round';
+  for(const s of strokes){ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.beginPath();s.p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(s.p.length===1)ctx.lineTo(s.p[0][0]+.1,s.p[0][1]);ctx.stroke()}};
+ const size=()=>{const r=el.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';redraw()};
+ const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}cur={c:col,w:o.lines?4:7,p:[pos(e)]};strokes.push(cur);redraw()});
+ c.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pos(e));redraw()});
+ const end=()=>{cur=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ const ro=new ResizeObserver(size);ro.observe(el);size();
+ return{clear(){strokes=[];redraw()},undo(){strokes.pop();redraw()},trace(v){tr=v;redraw()},color(v){col=v},has(){return strokes.length>0}}}
+const RENDER={
+ mcq(q,w,h){const C=[].concat(q.c??0);
+  w.innerHTML=`<div class="opts">${q.a.map((a,k)=>`<div class="optw"><button class="opt" data-k="${k}">${q.ic?icon[q.ic[k]]:`<span class="l">${'ABCD'[k]}</span>`}<span>${a}</span></button><button class="spk" data-s="${k}" aria-label="Read this answer">${SPK}</button></div>`).join('')}</div>`;
+  w.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(q.a[+b.dataset.s]));
+  w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(h.isDone())return;const k=+b.dataset.k;if(C.includes(k)){b.classList.add('ok');h.win()}else{b.classList.add('no');b.disabled=true;h.miss()}})},
+ tf(q,w,h){RENDER.mcq({...q,a:q.yn?['Yes','No']:['True','False'],c:q.ans?0:1},w,h)},
+ fill(q,w,h){const ans=[].concat(q.ans);let i=0;const bl=main.querySelectorAll('.q .blank');
+  w.innerHTML=`<div class="wordbox">${q.box.map((b,k)=>`<button class="chip" data-k="${k}">${b}</button>`).join('')}</div>`;
+  w.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(h.isDone())return;const word=q.box[+b.dataset.k];
+   if(word===ans[i]){bl[i].textContent=word;bl[i].classList.add('filled');b.classList.add('used');i++;if(i===ans.length)h.win()}
+   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');h.miss()}})},
+ match(q,w,h){const n=q.pairs.length,pre=q.pre||0,R=shuffle(q.pairs.map((_,j)=>j).filter(j=>j>=pre));const cols=['#ffe08a','#bde8ff','#c8f0d0','#ffc9de','#e3d3f2','#ffd8b0'];let sel=null,got=pre;
+  w.innerHTML=`<p class="hint">Tap a box on the left, then the box on the right that finishes it.</p><div class="match"><div class="mcol">${q.pairs.map((p,i)=>`<button class="mi" data-i="${i}">${p[0]}</button>`).join('')}</div><div class="mcol">${q.pairs.slice(0,pre).map((p,j)=>`<button class="mr" data-j="${j}">${p[1]}</button>`).join('')}${R.map(j=>`<button class="mr" data-j="${j}">${q.pairs[j][1]}</button>`).join('')}</div></div>`;
+  const L=[...w.querySelectorAll('.mi')],Rb=[...w.querySelectorAll('.mr')];
+  const lock=(i)=>{const l=L[i],r=Rb.find(b=>+b.dataset.j===i);[l,r].forEach(b=>{b.classList.add('done');b.style.background=cols[i%cols.length];b.disabled=true})};
+  for(let i=0;i<pre;i++)lock(i);
+  L.forEach(b=>b.onclick=()=>{L.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i;speak(q.pairs[sel][0])});
+  Rb.forEach(b=>b.onclick=()=>{if(sel===null){h.soft('First tap a box on the left.');return}const j=+b.dataset.j;
+   if(j===sel){lock(j);sel=null;got++;if(got===n)h.win();else h.good()}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');h.miss()}})},
+ multi(q,w,h){const ok=new Set(q.ok);
+  w.innerHTML=`<div class="mgrid">${q.opts.map(o=>`<button class="chip mc" aria-pressed="false">${o}</button>`).join('')}</div><div class="tools"><button class="big" id="chk">Check</button></div>`;
+  const B=[...w.querySelectorAll('.mc')];B.forEach(b=>b.onclick=()=>{if(h.isDone())return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+  w.querySelector('#chk').onclick=()=>{if(h.isDone())return;const on=B.filter(b=>b.getAttribute('aria-pressed')==='true');const wrong=on.filter(b=>!ok.has(b.textContent));const missing=[...ok].filter(o=>!on.some(b=>b.textContent===o)).length;
+   if(!wrong.length&&!missing){on.forEach(b=>b.classList.add('ok'));h.win()}
+   else{wrong.forEach(b=>{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),900)});h.miss(wrong.length?'Not quite. The red ones are not right. Look again!':'Good so far! There are more to circle.')}}},
+ scramble(q,w,h){let got='';
+  w.innerHTML=`<div class="tiles">${q.letters.split('').map((l,k)=>`<button class="tile" data-k="${k}">${l}</button>`).join('')}</div><div class="slots">${q.ans.split('').map(()=>`<span class="slot"></span>`).join('')}</div><div class="tools"><button class="big ghost" id="clr">Start again</button></div>`;
+  const T_=[...w.querySelectorAll('.tile')],S=[...w.querySelectorAll('.slot')];
+  const reset=()=>{got='';T_.forEach(b=>b.disabled=false);S.forEach(s=>{s.textContent='';s.className='slot'})};
+  w.querySelector('#clr').onclick=()=>{if(!h.isDone())reset()};
+  T_.forEach(b=>b.onclick=()=>{if(h.isDone())return;S[got.length].textContent=b.textContent;got+=b.textContent;b.disabled=true;speak(b.textContent);
+   if(got.length===q.ans.length){if(got===q.ans){S.forEach(s=>s.classList.add('ok'));h.win()}else{S.forEach(s=>s.classList.add('no'));h.miss('Not quite. Try a different order!');setTimeout(reset,900)}}})},
+ search(q,w,h){const G=q.grid,N=G.length,M=G[0].length,found=new Set();let start=null;const cols=['#ffe08a','#bde8ff','#c8f0d0','#ffc9de','#e3d3f2','#ffd8b0','#d4f0f0'];
+  w.innerHTML=`<p class="hint">Tap the first letter of a word, then its last letter.</p><div class="ws"><div class="wsg" style="grid-template-columns:repeat(${M},1fr)">${G.map((r,i)=>r.split('').map((l,j)=>`<button class="wc" data-r="${i}" data-c="${j}">${l}</button>`).join('')).join('')}</div><div class="wsl">${q.words.map(x=>`<span class="chip" data-w="${x}">${x}</span>`).join('')}</div></div>`;
+  const cell=(r,c)=>w.querySelector(`.wc[data-r="${r}"][data-c="${c}"]`);
+  w.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{if(h.isDone())return;const r=+b.dataset.r,c=+b.dataset.c;
+   if(!start){start=[r,c];b.classList.add('sel');return}
+   const [r0,c0]=start;cell(r0,c0).classList.remove('sel');start=null;const dr=Math.sign(r-r0),dc=Math.sign(c-c0),len=Math.max(Math.abs(r-r0),Math.abs(c-c0))+1;
+   if(!(r===r0||c===c0||Math.abs(r-r0)===Math.abs(c-c0))||len<2){start=[r,c];b.classList.add('sel');return}
+   const cells=Array.from({length:len},(_,k)=>[r0+dr*k,c0+dc*k]);const word=cells.map(([a,d])=>G[a][d]).join('');const rev=[...word].reverse().join('');
+   const hit=q.words.find(x=>(x===word||x===rev)&&!found.has(x));
+   if(hit){found.add(hit);const col=cols[(found.size-1)%cols.length];cells.forEach(([a,d])=>{const e=cell(a,d);e.classList.add('found');e.style.background=col});const chip=w.querySelector(`.chip[data-w="${hit}"]`);chip.classList.add('used');chip.style.background=col;
+    if(found.size===q.words.length)h.win();else h.good('You found '+hit+'!')}
+   else h.soft('That is not one of the words. Try again!')})},
+ write(q,w,h){const trace=[].concat(q.trace||[]),lines=q.lines||trace.length||1,ans=q.ans||trace.join(' ');
+  const padHTML=`<div id="wr" hidden><p class="hint">Now write the answer on the lines.</p><div class="tools"><button class="big say" id="tr">Show letters to trace</button><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><span style="flex:1"></span><button class="big" id="dn">I'm done</button></div><div class="pad" style="height:${lines*140}px"></div></div>`;
+  if(q.opts){const C=q.c??0;
+   w.innerHTML=`<div class="opts" id="wo">${q.opts.map((a,k)=>`<div class="optw"><button class="opt" data-k="${k}"><span class="l">${'ABCD'[k]}</span><span>${a}</span></button><button class="spk" data-s="${k}" aria-label="Read this answer">${SPK}</button></div>`).join('')}</div>${padHTML}`;
+   w.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(q.opts[+b.dataset.s]));
+   w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(h.isDone()||!w.querySelector('#wr').hidden)return;const k=+b.dataset.k;
+    if(k===C){b.classList.add('ok');w.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.disabled=true});h.good('Yes! Now write it on the lines.');openPad()}else{b.classList.add('no');b.disabled=true;h.miss()}});
+  }else{w.innerHTML=padHTML;setTimeout(openPad,0)}
+  function openPad(){const wr=w.querySelector('#wr');wr.hidden=false;const pad=makePad(wr.querySelector('.pad'),{lines,trace});const tb=wr.querySelector('#tr');
+   tb.onclick=()=>{pad.trace(true);tb.disabled=true;speak('Trace the grey letters on the lines.')};if(!trace.length)tb.hidden=true;
+   wr.querySelector('#undo').onclick=()=>pad.undo();wr.querySelector('#clr').onclick=()=>pad.clear();
+   wr.querySelector('#dn').onclick=()=>{if(h.isDone())return;if(!pad.has()){h.soft('Write your answer on the lines first.');return}h.win('You wrote: '+ans+'.')};
+   wr.scrollIntoView({behavior:'smooth',block:'nearest'})}},
+ draw(q,w,h){const P=['#1d2a5a','#e63946','#ff8c42','#ffd166','#5fb336','#3a86d6','#9b5de5','#8a5a2b'];
+  w.innerHTML=`<div class="tools">${P.map((c,i)=>`<button class="sw${i?'':' on'}" data-c="${c}" style="background:${c}" aria-label="colour"></button>`).join('')}<span style="flex:1"></span><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><button class="big" id="dn">I'm done</button></div><div class="pad" style="height:320px"></div>`;
+  const pad=makePad(w.querySelector('.pad'),{lines:0});
+  w.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{w.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');pad.color(b.dataset.c)});
+  w.querySelector('#undo').onclick=()=>pad.undo();w.querySelector('#clr').onclick=()=>pad.clear();
+  w.querySelector('#dn').onclick=()=>{if(h.isDone())return;if(!pad.has()){h.soft('Draw your picture in the box first.');return}h.win('What a lovely picture! Allah (swt) created it.')}}
+};
+function quizView(){
+ stop&&stop();stop=null;
+ if(st.qi>=quiz.length)return finish();
+ const q=quiz[st.qi],t=q.t||'mcq';st.tries=0;let done=false;
+ main.innerHTML=`<div class="qwrap"><div class="qtop"><span>${q.tag?`<b class="tag">${q.tag}</b> `:''}Question ${st.qi+1} of ${quiz.length}</span><span class="stars" aria-label="${st.stars} stars">${'★'.repeat(st.stars)||'☆'}</span></div>
+ <div class="qbody"><p class="q">${q.q.replace(/___/g,'<span class="blank">&nbsp;</span>')}</p><div id="w"></div><div class="fb" id="fb"></div></div>
+ <div class="bar"><button class="big say" id="rd">Read question</button><button class="big ghost" id="auto">Auto read: ${st.auto?'On':'Off'}</button><span style="flex:1"></span><button class="big" id="nx" hidden>${st.qi===quiz.length-1?'See my stars':'Next'}</button></div></div>`;
+ const w=document.getElementById('w'),fb=document.getElementById('fb'),nx=document.getElementById('nx');
+ const readQ=()=>speak(sayText(q));
+ const h={isDone:()=>done,
+  win(extra){if(done)return;done=true;const first=st.tries===0;if(first)st.stars++;fb.className='fb ok';const m=(first?'Great job! ':'Yes, that\'s right! ')+(extra||q.why||'');fb.textContent=m.replace('Great job! ','Great job! You got a star. ');speak(m);main.querySelector('.stars').textContent='★'.repeat(st.stars)||'☆';nx.hidden=false;nx.focus()},
+  miss(msg){st.tries++;fb.className='fb no';fb.textContent=msg||'Nice try! Have another go.';speak(fb.textContent)},
+  soft(msg){fb.className='fb no';fb.textContent=msg;speak(msg)},
+  good(msg){fb.className='fb ok';fb.textContent=msg||'Yes! Keep going.';speak(fb.textContent)}};
+ RENDER[t](q,w,h);
+ document.getElementById('rd').onclick=readQ;
+ const au=document.getElementById('auto');au.onclick=()=>{st.auto=!st.auto;try{localStorage.setItem('autoRead',st.auto?'1':'0')}catch(e){}au.textContent='Auto read: '+(st.auto?'On':'Off');if(st.auto)readQ();else hush()};
+ if(st.auto)setTimeout(readQ,250);
+ nx.onclick=()=>{hush();st.qi++;quizView()};
+}
+
+function finish(){
+ const n=st.stars,tot=quiz.length,msg=n===tot?'MashaAllah! A perfect score!':n>=tot*.7?'MashaAllah! Super work!':'Good effort! Watch the story again and try once more.';
+ main.innerHTML=`<div class="stage" style="aspect-ratio:auto;width:100%"><div class="done"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(tot-n)}</div><p class="q">${msg}</p><p style="margin:0;font-size:22px;font-weight:700">You got ${n} of ${tot} right on the first try.</p><div class="bar" style="justify-content:center"><button class="big ghost" id="story">Watch the story</button><button class="big" id="again">Play again</button></div></div></div>`;
+ speak(msg+' You got '+n+' out of '+tot+'.');
+ document.getElementById('again').onclick=()=>{hush();st.qi=0;st.stars=0;quizView()};
+ document.getElementById('story').onclick=()=>{hush();st.scene=0;setMode('story')};
+}
+
+function setMode(m){hush();st.mode=m;tS.setAttribute('aria-selected',m==='story');tQ.setAttribute('aria-selected',m==='quiz');m==='story'?story():quizView()}
+tS.onclick=()=>setMode('story');tQ.onclick=()=>setMode('quiz');
+document.addEventListener('keydown',e=>{if(st.mode!=='story')return;if(e.key==='ArrowRight')document.getElementById('nx')?.click();if(e.key==='ArrowLeft')document.getElementById('bk')?.click()});
+const start=()=>setMode(st.mode);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+</script>
+
+</body></html>
