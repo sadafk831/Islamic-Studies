@@ -1,11 +1,11 @@
 name: Deploy to AWS Amplify
 
-# Every push to main publishes the site to AWS Amplify Hosting.
-# Uses the IAM role IslamicStudiesGitHubDeploy (GitHub OIDC, main branch only,
+# Every push to master publishes the site to AWS Amplify Hosting.
+# Uses the IAM role IslamicStudiesGitHubDeploy (GitHub OIDC, master branch only,
 # limited to deploying this one Amplify app). Repo variables of the same names override these.
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
     env:
       AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
       APP_ID: ${{ vars.AMPLIFY_APP_ID || 'd2jzz0b71811c9' }}
-      BRANCH: main
+      BRANCH: master
     steps:
       - uses: actions/checkout@v4
 
