@@ -1,0 +1,55 @@
+name: Deploy to AWS Amplify
+
+# Every push to main publishes the site to AWS Amplify Hosting.
+# Setup (once): in Settings > Secrets and variables > Actions > Variables, add
+#   AWS_ROLE_ARN    IAM role that trusts GitHub OIDC for this repo and may call amplify:CreateDeployment/StartDeployment
+#   AMPLIFY_APP_ID  the Amplify app id (a manual-deploy app with a "main" branch)
+#   AWS_REGION      optional, defaults to us-east-1
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.AWS_ROLE_ARN != '' && vars.AMPLIFY_APP_ID != '' }}
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      APP_ID: ${{ vars.AMPLIFY_APP_ID }}
+      BRANCH: main
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Zip the site
+        run: zip -qr site.zip . -x '.git/*' '.github/*' 'README.md'
+
+      - name: Upload and start the Amplify deployment
+        run: |
+          set -euo pipefail
+          out=$(aws amplify create-deployment --app-id "$APP_ID" --branch-name "$BRANCH")
+          job=$(echo "$out" | jq -r .jobId)
+          url=$(echo "$out" | jq -r .zipUploadUrl)
+          curl -sSf -X PUT -H "Content-Type: application/zip" --upload-file site.zip "$url"
+          aws amplify start-deployment --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$job"
+          for i in $(seq 1 60); do
+            status=$(aws amplify get-job --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$job" --query job.summary.status --output text)
+            echo "Deployment status: $status"
+            case "$status" in SUCCEED) break ;; FAILED|CANCELLED) exit 1 ;; esac
+            sleep 5
+          done
+          domain=$(aws amplify get-app --app-id "$APP_ID" --query app.defaultDomain --output text)
+          echo "Live at https://$BRANCH.$domain" | tee -a "$GITHUB_STEP_SUMMARY"
