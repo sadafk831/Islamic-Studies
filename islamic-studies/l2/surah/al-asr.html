@@ -232,7 +232,7 @@ button:hover{background:var(--sky1)}
 .kq{text-align:left;max-width:600px;margin:0 auto}
 .kq .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--sur);font-size:16px;margin-bottom:6px}
 .kq .say{width:auto;height:auto;padding:4px 14px;font-size:15px;border-color:var(--sur);color:var(--sur)}
-.kq .say:hover{background:var(--sur);color:#fff}
+.kq .top>span:first-child{white-space:nowrap;margin-right:8px}.kq .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.kq .say.off{border-color:var(--muted);color:var(--muted)}.kq .say:hover{background:var(--sur);color:#fff}
 .kq .qtext{font-size:23px;font-weight:800;line-height:1.3;margin:4px 0 14px;color:var(--ink)}
 .kq .opt{display:flex;align-items:center;gap:12px;width:100%;height:auto;text-align:left;border:3px solid var(--edge);border-radius:20px;background:#fff;color:var(--ink);padding:12px 14px;margin:0 0 10px;font-size:19px;font-weight:700}
 .kq .opt .l{flex:none;width:34px;height:34px;border-radius:12px;background:var(--sky1);color:#fff;display:grid;place-items:center;font-size:17px}
@@ -488,13 +488,14 @@ render();
 var KQ = {"qs": [{"q": "What is the meaning of Al-Asr?", "o": ["The passing time", "The night", "The sun"], "a": "The passing time"}, {"q": "According to this surah, who are the people who are not in loss?", "o": ["Those who believe, do good, encourage the truth and are patient", "Those who have lots of money", "Those who play all day"], "a": "Those who believe in Allah, do good deeds, encourage others to the truth, and are patient."}]};
 (function(){
   var qi = 0, tries = 0, order = [];
-  var syn = window.speechSynthesis;
-  function speak(t){ try { if (!syn) return; syn.cancel(); t = t.replace(/\(SAW\)/g, ', peace be upon him,'); var u = new SpeechSynthesisUtterance(t); u.rate = 0.9; u.lang = 'en-US'; syn.speak(u); } catch(e){} }
+  var syn = window.speechSynthesis, mute = false;
+  try { mute = localStorage.getItem('kqMute') === '1'; } catch(e){}
+  function speak(t, force){ try { if (!syn || (mute && !force)) return; syn.cancel(); t = t.replace(/\(SAW\)/g, ', peace be upon him,'); var u = new SpeechSynthesisUtterance(t); u.rate = 0.9; u.lang = 'en-US'; syn.speak(u); } catch(e){} }
   function hush(){ try { syn && syn.cancel(); } catch(e){} }
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function shuffle(n){ var a = []; for (var k = 0; k < n; k++) a.push(k); for (var k = n - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function prog(){ var h = '<div class="prog">'; for (var k = 0; k < KQ.qs.length; k++) h += '<i class="' + (k < qi ? 'd' : k === qi ? 'on' : '') + '"></i>'; return h + '</div>'; }
-  function readQ(){ var q = KQ.qs[qi], t = q.q + ' '; order.forEach(function(o, k){ t += 'ABC'[k] + '. ' + q.o[o] + '. '; }); speak(t); }
+  function readQ(force){ var q = KQ.qs[qi], t = q.q + ' '; order.forEach(function(o, k){ t += 'ABC'[k] + '. ' + q.o[o] + '. '; }); speak(t, force); }
   function show(){
     var box = document.getElementById('kq'); if (!box) return;
     if (qi >= KQ.qs.length) {
@@ -506,12 +507,15 @@ var KQ = {"qs": [{"q": "What is the meaning of Al-Asr?", "o": ["The passing time
       return;
     }
     var q = KQ.qs[qi]; tries = 0; order = shuffle(q.o.length);
-    var h = '<div class="kq"><div class="top"><span>Question ' + (qi + 1) + ' of ' + KQ.qs.length + '</span><button class="say" id="kqsay">&#128266; Read again</button></div>' +
+    var h = '<div class="kq"><div class="top"><span>Question ' + (qi + 1) + ' of ' + KQ.qs.length + '</span><span class="btns"><button class="say" id="kqmute"></button><button class="say" id="kqsay">&#8635; Read again</button></span></div>' +
       '<div class="qtext">' + esc(q.q) + '</div>';
     order.forEach(function(o, k){ h += '<button class="opt" data-o="' + o + '"><span class="l">' + 'ABC'[k] + '</span><span>' + esc(q.o[o]) + '</span></button>'; });
     h += '<div id="kqfb"></div>' + prog() + '</div>';
     box.innerHTML = h;
-    document.getElementById('kqsay').onclick = readQ;
+    document.getElementById('kqsay').onclick = function(){ readQ(true); };
+    var mb = document.getElementById('kqmute');
+    function ml(){ mb.innerHTML = mute ? '&#128263; Sound off' : '&#128266; Sound on'; mb.className = 'say' + (mute ? ' off' : ''); }
+    ml(); mb.onclick = function(){ mute = !mute; try { localStorage.setItem('kqMute', mute ? '1' : '0'); } catch(e){} ml(); if (mute) hush(); else readQ(); };
     box.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ pick(b); }; });
     readQ();
   }
