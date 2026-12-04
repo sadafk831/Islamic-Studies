@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>What Does Allah Want Us to Do?</title>
+</head><body>
+<a href="../../index.html#l3-study" style="display:inline-block;margin:10px 16px 0;padding:6px 16px;border-radius:999px;background:#3b2147;color:#fff;font:700 16px system-ui,sans-serif;text-decoration:none">&larr; IslamicStudies home</a>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's picture book, warm and gentle
+   IDEA the green chapter book itself turned into a talking storybook, then a sticker quiz
+   PICTURE one big animated scene per page (stars, sun, butterflies, nature) with calligraphy only, no people
+   COLOUR fresh book green, sunny yellow, sky blue, berry pink accent on white
+   TYPE Baloo 2 for everything, Amiri for Arabic
+   LAYOUT one screen: tabs and dots on top, scene ~55%, big words, huge Back/Next; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d0d);--ink:light-dark(#2b1220,#fbecec);--soft:light-dark(#fdeeee,#2a1414);--line:light-dark(#f5cfcc,#4d2422);--green:light-dark(#c0392b,#ff6b5b);--deep:light-dark(#8e1f15,#ffb3a8);--sun:#ffb703;--sky:#3a86d6;--berry:light-dark(#d6336c,#ff7aa8);--ok:light-dark(#e3f6d3,#24452a);--no:light-dark(#ffe3ec,#4a2232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.app{min-height:100%;display:grid;grid-template-rows:auto 1fr;max-width:1100px;margin:0 auto;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) 14px max(4vw,16px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-bottom:10px}
+.badge{background:var(--green);color:#fff;font-weight:800;border-radius:14px 14px 14px 4px;padding:4px 14px;font-size:16px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em;flex:1 1 220px}
+.tabs{display:flex;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{font:inherit;font-weight:700;font-size:17px;border:0;background:none;color:var(--ink);padding:6px 18px;border-radius:999px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+main{display:grid;grid-template-rows:minmax(200px,1fr) auto auto;gap:12px;min-height:0;height:calc(100svh - 90px)}
+.stage{position:relative;height:100%;aspect-ratio:16/9;max-width:100%;justify-self:center;border-radius:28px;overflow:hidden;background:var(--soft);border:3px solid var(--line);min-height:0}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.words{font-size:clamp(20px,2.6vw,27px);line-height:1.35;font-weight:600;min-height:3.2em;text-wrap:pretty}
+.words b{color:var(--berry)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.big{font:inherit;font-weight:800;font-size:20px;border:0;border-radius:18px;padding:10px 26px;min-height:54px;cursor:pointer;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--deep)}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.big.ghost{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.big:disabled{opacity:.4;cursor:default}
+.say{background:var(--sun);color:#3a2600;box-shadow:0 4px 0 #c98a00}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--green);transform:scale(1.25)}
+.arab{font-family:Amiri,serif}
+.chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center;padding:20px}
+.chips span{background:var(--bg);border:3px solid var(--green);border-radius:999px;padding:6px 18px;font-weight:800;font-size:clamp(18px,2.4vw,24px);animation:pop .5s backwards}
+/* quiz */
+.qwrap{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-height:0}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:10px;flex-wrap:wrap}
+.stars{color:var(--sun);font-size:24px;letter-spacing:2px;white-space:nowrap}
+.q{font-size:clamp(23px,3.2vw,32px);font-weight:800;line-height:1.2;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-content:start}
+.opt{font:inherit;font-weight:700;font-size:clamp(20px,2.4vw,24px);text-align:left;display:flex;align-items:center;gap:14px;background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:22px;padding:12px 16px;min-height:72px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.opt svg{width:56px;height:56px;flex:none}
+.opt .l{width:40px;height:40px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800}
+.optw{display:flex;gap:8px;align-items:stretch}.optw .opt{flex:1}.spk{flex:none;width:58px;border:3px solid var(--line);border-radius:18px;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 var(--line)}.spk svg{width:28px;height:28px}.spk:active{transform:translateY(3px);box-shadow:none}
+.opt.ok{background:var(--ok);border-color:var(--green)}
+.opt.no{background:var(--no);border-color:var(--berry);animation:shake .4s}
+.fb{font-size:clamp(19px,2.3vw,24px);font-weight:700;min-height:2.6em;border-radius:18px;padding:10px 16px}
+.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.done{text-align:center;display:grid;place-items:center;gap:10px;align-content:center;height:100%}
+.done .stars{font-size:clamp(34px,6vw,52px)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes tw{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes flap{50%{transform:scaleX(.25)}}
+@keyframes glow{50%{transform:scale(1.06)}}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(900px)}}
+@keyframes swim{50%{transform:translateX(40px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+.spin{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}
+.bob{animation:bob 3s ease-in-out infinite}
+.flap{animation:flap .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.glow{animation:glow 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.drift{animation:drift 14s linear infinite}
+.swim{animation:swim 3.5s ease-in-out infinite}
+.rise{animation:rise .8s backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:700px){main{height:auto;grid-template-rows:auto auto auto}.stage{height:auto;width:100%}.qwrap{grid-template-rows:auto auto auto}.big{padding:10px 16px;font-size:18px}.dots i{width:9px;height:9px}}
+</style>
+
+<div class="app">
+  <header>
+    <span class="badge">Level 3 · Chapter 5</span>
+    <h1>What Does Allah (swt) Want Us to Do?</h1>
+    <div class="tabs" role="tablist">
+      <button id="tStory" role="tab" aria-selected="true">Story</button>
+      <button id="tQuiz" role="tab" aria-selected="false">Quiz</button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const sky=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/>`;
+const star8=(cx,cy,r,fill,stroke)=>`<g transform="translate(${cx} ${cy})"><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.18}" fill="${fill}" stroke="${stroke}" stroke-width="6"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.18}" fill="${fill}" stroke="${stroke}" stroke-width="6" transform="rotate(45)"/><rect x="${-r+8}" y="${-r+8}" width="${2*r-16}" height="${2*r-16}" rx="${r*.14}" fill="${fill}"/><rect x="${-r+8}" y="${-r+8}" width="${2*r-16}" height="${2*r-16}" rx="${r*.14}" fill="${fill}" transform="rotate(45)"/></g>`;
+const twinkles=(n,y0,y1)=>{seed=11;let s='';for(let i=0;i<n;i++){const x=rnd()*800,y=y0+rnd()*(y1-y0),r=1+rnd()*2.6;s+=`<circle class="tw" style="animation-delay:${(rnd()*2.4).toFixed(2)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff"/>`}return s};
+const sun=(x,y,r)=>`<g transform="translate(${x} ${y})"><g class="spin">${Array.from({length:12},(_,i)=>`<rect x="-5" y="${-r-34}" width="10" height="24" rx="5" fill="#ffd166" transform="rotate(${i*30})"/>`).join('')}</g><circle r="${r}" fill="#ffb703"/><circle r="${r*.72}" fill="#ffd166"/></g>`;
+const fly=(x,y,c1,c2,d=0)=>`<g transform="translate(${x} ${y})"><g class="bob" style="animation-delay:${d}s"><g class="flap" style="animation-delay:${d}s"><ellipse cx="-16" cy="-8" rx="18" ry="22" fill="${c1}"/><ellipse cx="16" cy="-8" rx="18" ry="22" fill="${c1}"/><ellipse cx="-12" cy="16" rx="12" ry="14" fill="${c2}"/><ellipse cx="12" cy="16" rx="12" ry="14" fill="${c2}"/></g><rect x="-3" y="-20" width="6" height="44" rx="3" fill="#2b2b2b"/><path d="M-2-20q-8-14-14-16M2-20q8-14 14-16" stroke="#2b2b2b" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>`;
+const bird=(x,y,c)=>`<path transform="translate(${x} ${y})" d="M-22 0q11-14 22 0q11-14 22 0" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const fish=(x,y,c,d=0)=>`<g transform="translate(${x} ${y})"><g class="swim" style="animation-delay:${d}s"><ellipse rx="30" ry="16" fill="${c}"/><path d="M26 0l22-15v30z" fill="${c}"/><circle cx="-14" cy="-4" r="4" fill="#fff"/><circle cx="-14" cy="-4" r="2" fill="#222"/></g></g>`;
+const flower=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-3" y="0" width="6" height="60" fill="#3d8b2f"/><g class="glow">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-16" rx="10" ry="16" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="9" fill="#ffd166"/></g></g>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-12" y="-20" width="24" height="90" rx="6" fill="#8a5a2b"/><circle cx="0" cy="-60" r="58" fill="#4f9d2d"/><circle cx="-34" cy="-30" r="38" fill="#5fb336"/><circle cx="36" cy="-34" r="40" fill="#5fb336"/><circle cx="18" cy="-70" r="8" fill="#e63946"/><circle cx="-26" cy="-48" r="8" fill="#e63946"/><circle cx="40" cy="-20" r="8" fill="#e63946"/></g>`;
+const hills=(c1,c2)=>`<path d="M0 360q200-90 400-10t400-20v120H0z" fill="${c1}"/><path d="M0 400q260-60 520 0t280-10v60H0z" fill="${c2}"/>`;
+const T=(x,y,t,size=34,fill='#1d2a17',cls='')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${size}" fill="${fill}">${t}</text>`;
+
+const put=(n,x,y,s,extra='')=>icon[n].replace('<svg ',`<svg x="${x}" y="${y}" width="${s}" height="${s}" ${extra} `);
+const rainCloud=(x,y,s=1,d=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="animation-delay:${d}s"><ellipse cx="0" cy="0" rx="70" ry="34" fill="#fff"/><circle cx="-30" cy="-18" r="30" fill="#fff"/><circle cx="20" cy="-26" r="38" fill="#fff"/>${[-40,-15,10,35].map((dx,i)=>`<path class="tw" style="animation-delay:${i*.3}s" d="M${dx} 50q-8 14 0 18q8-4 0-18z" fill="#3a86d6"/>`).join('')}</g></g>`;
+const mountain=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-200 0L-40-230 40-140 90-190 220 0z" fill="#8d7b68"/><path d="M-40-230L40-140 10-150-20-120-60-170z" fill="#fff"/><path d="M90-190l40 58-28-10-16 14-22-26z" fill="#fff"/><path d="M-40-230L-200 0h70z" fill="#a39382"/></g>`;
+
+const iconRow=(bg,names,title,sub,tc='#1f2a17',sc='#d6336c')=>{const n=names.length,w=Math.min(190,720/n),x0=400-n*w/2;return `<rect width="800" height="450" fill="${bg}"/>${title?T(400,78,title,40,tc):''}${names.map((nm,i)=>`<g class="rise" style="animation-delay:${i*.25}s"><g class="bob" style="animation-delay:${i*.4}s">${put(nm,x0+i*w+6,(title?120:90),w-12)}</g></g>`).join('')}${sub?T(400,410,sub,32,sc):''}`};
+const starName=(arab,label,g1,g2,ink,size=88)=>`${sky(g1,g2)}${twinkles(40,0,450)}<g class="glow" style="transform-origin:400px 225px">${star8(400,225,140,'#fffdf2','#ffb703')}</g><text x="400" y="250" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="${size}" fill="${ink}">${arab}</text>${T(400,320,label,30,'#d6336c')}`;
+const ayah=(arab,translit,g1,g2,size=60)=>`${sky(g1,g2)}${twinkles(30,0,450)}<rect class="rise" x="40" y="70" width="720" height="310" rx="34" fill="#fffdf2" stroke="#ffb703" stroke-width="6"/><text class="rise" x="400" y="210" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="${size}" fill="#1f2a17">${arab}</text>${T(400,300,translit,30,'#d6336c','rise')}`;
+const panels=(arr,title,tc='#1f2a17')=>{const n=arr.length,gap=14,w=(760-gap*(n-1))/n,top=title?100:30,h=title?320:390;return `<rect width="800" height="450" fill="#fff"/>${title?T(400,66,title,36,tc):''}${arr.map(([l,c,ic,lc],i)=>{const x=20+i*(w+gap);return `<g class="rise" style="animation-delay:${i*.25}s"><rect x="${x}" y="${top}" width="${w}" height="${h}" rx="24" fill="${c}"/>${icon[ic]?`<g class="bob" style="animation-delay:${i*.4}s">${put(ic,x+w*.12,top+30,w*.76)}</g>`:`<g transform="translate(${x+w/2} ${top+h*.42})">${ic}</g>`}${T(x+w/2,top+h-30,l,Math.min(30,w/5),lc||'#fff')}</g>`}).join('')}`};
+const wrapT=(x,y,text,size=30,fill='#2b1220',max=34,lh=1.25,cls='')=>{const w=text.split(' '),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>max){L.push(c.trim());c=x}else c+=' '+x}if(c.trim())L.push(c.trim());return L.map((l,i)=>T(x,y+i*size*lh,l,size,fill,cls)).join('')};
+const AR=(x,y,t,size=60,fill='#2b1220',cls='')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="middle" direction="rtl" font-family="Amiri,serif" font-weight="700" font-size="${size}" fill="${fill}">${t}</text>`;
+const card=(x,y,w,h,fill='#fffdf7',stroke='#c0392b',cls='rise')=>`<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="28" fill="${fill}" stroke="${stroke}" stroke-width="6"/>`;
+const ayahE=(arab,eng,ref,g1='#3b2147',g2='#6b2f4f',asz=54)=>`${sky(g1,g2)}${twinkles(40,0,450)}${card(30,40,740,370)}${AR(400,150,arab,asz,'#8e1f15','rise')}<g class="rise" style="animation-delay:.5s">${wrapT(400,235,eng,28,'#2b1220',46)}</g>${T(400,385,ref,24,'#c0392b','rise')}`;
+const quoteE=(eng,ref,g1='#fde3d0',g2='#f8b9a6',head='')=>`${sky(g1,g2)}${card(40,40,720,370,'#fffdf7','#3b2147')}${head?T(400,105,head,34,'#c0392b','rise'):''}<g class="rise" style="animation-delay:.3s">${wrapT(400,head?175:140,eng,30,'#2b1220',42)}</g>${ref?T(400,380,ref,24,'#6b2f4f','rise'):''}`;
+const twoNames=(a1,l1,a2,l2,g1='#3b2147',g2='#7a2e3b')=>`${sky(g1,g2)}${twinkles(40,0,450)}${[[200,a1,l1],[600,a2,l2]].map(([x,a,l],i)=>`<g class="rise" style="animation-delay:${i*.4}s"><g class="glow" style="transform-origin:${x}px 200px">${star8(x,200,110,'#fffdf2','#ffb703')}</g>${AR(x,222,a,64,'#8e1f15')}${T(x,380,l,30,'#fff')}</g>`).join('')}`;
+const chips=(words,title='')=>`<div class="chips">${title?`<div style="flex-basis:100%;text-align:center;font-weight:800;font-size:clamp(22px,3vw,30px)">${title}</div>`:''}${words.map((w,i)=>`<span style="animation-delay:${i*.12}s">${w}</span>`).join('')}</div>`;
+const xmark=(x,y,s=60)=>`<g transform="translate(${x} ${y})" class="rise" style="animation-delay:.8s"><circle r="${s}" fill="none" stroke="#e03131" stroke-width="10"/><path d="M${-s*.7} ${s*.7}L${s*.7} ${-s*.7}" stroke="#e03131" stroke-width="10" stroke-linecap="round"/></g>`;
+const heart=(x,y,s=1,c='#e8590c')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="glow"><path d="M0 30C-60-10-50-70 0-40 50-70 60-10 0 30z" fill="${c}"/></g></g>`;
+const starS=(x,y,r=18,c='#ffb703',d=0)=>`<path class="tw" style="animation-delay:${d}s" transform="translate(${x} ${y})" d="M0 ${-r}L${r*.29} ${-r*.4} ${r*.95} ${-r*.31} ${r*.47} ${r*.15} ${r*.59} ${r*.81} 0 ${r*.5} ${-r*.59} ${r*.81} ${-r*.47} ${r*.15} ${-r*.95} ${-r*.31} ${-r*.29} ${-r*.4}z" fill="${c}"/>`;
+const moneyBag=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20-60h40l-10 18q50 20 50 70 0 32-40 32h-40q-40 0-40-32 0-50 50-70z" fill="#c9a227"/><path d="M-22-44h44" stroke="#8a6d10" stroke-width="6"/>${T(0,32,'$',46,'#5c4708')}</g>`;
+const house=(x,y,s=1,c='#e8590c')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-40" width="120" height="100" rx="6" fill="#fff4e6" stroke="#8a5a2b" stroke-width="4"/><path d="M-80-36L0-100 80-36z" fill="${c}"/><rect x="-16" y="10" width="32" height="50" fill="#8a5a2b"/><rect x="-46" y="-20" width="24" height="24" fill="#a5d8ff"/><rect x="22" y="-20" width="24" height="24" fill="#a5d8ff"/></g>`;
+const planetRing=()=>{const P=[[70,8,'#adb5bd',9],[100,12,'#f4a261',12],[135,13,'#3a86d6',15],[170,10,'#e76f51',18],[210,26,'#e9c46a',24],[250,22,'#d4a373',30]];return `${P.map(([r])=>`<ellipse cx="400" cy="225" rx="${r*1.4}" ry="${r*.6}" fill="none" stroke="#ffffff33" stroke-width="2"/>`).join('')}${sun(400,225,34)}${P.map(([r,pr,c,sp],i)=>`<g style="transform-origin:400px 225px;animation:spin ${sp}s linear infinite"><circle cx="${400+r*1.4}" cy="225" r="${pr}" fill="${c}"/></g>`).join('')}`};
+const leaves=(n=14)=>{seed=5;let s='<style>@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(460px) rotate(300deg)}}</style>';for(let i=0;i<n;i++){const x=40+rnd()*720,d=(rnd()*6).toFixed(1),dur=(5+rnd()*4).toFixed(1),c=['#e8590c','#f59f00','#c92a2a','#d9480f'][i%4];s+=`<g style="animation:fall ${dur}s linear ${d}s infinite backwards"><ellipse cx="${x.toFixed(0)}" cy="0" rx="12" ry="7" fill="${c}"/></g>`}return s};
+const steps=(items,title)=>`<rect width="800" height="450" fill="#fff8f0"/>${T(400,62,title,34,'#3b2147')}${items.map(([n,l,c],i)=>{const x=60+i*240,h=120+i*70;return `<g class="rise" style="animation-delay:${i*.35}s"><rect x="${x}" y="${420-h}" width="200" height="${h}" rx="18" fill="${c}"/>${T(x+100,420-h+56,n,48,'#fff')}${wrapT(x+100,420-h+100,l,24,'#fff',14)}</g>`}).join('')}`;
+const nameCard=(arab,label,g1='#3b2147',g2='#8e1f15',asz=72,sub='')=>`${sky(g1,g2)}${twinkles(50,0,450)}<g class="glow" style="transform-origin:400px 190px">${card(60,70,680,240,'#fffdf2','#ffb703','')}</g>${AR(400,215,arab,asz,'#8e1f15','rise')}<g class="rise" style="animation-delay:.5s">${wrapT(400,370,label,30,'#fff',44)}</g>${sub?T(400,425,sub,24,'#ffd8a8'):''}`;
+const pillars=()=>{const L=['Shahadah','Salat','Zakat','Sawm','Hajj'],C=['#3b2147','#c0392b','#e8590c','#2f9e44','#1971c2'];return `<rect width="800" height="450" fill="#fff8f0"/><path d="M80 120L400 40 720 120z" fill="#8e1f15"/><rect x="70" y="120" width="660" height="20" fill="#6b2f4f"/>${L.map((l,i)=>`<g class="rise" style="animation-delay:${i*.2}s"><rect x="${100+i*125}" y="140" width="100" height="220" fill="${C[i]}"/>${T(150+i*125,400,l,24,'#3b2147')}</g>`).join('')}<rect x="60" y="360" width="680" height="16" fill="#6b2f4f"/>`};
+const nest=()=>`${sky('#d0ebff','#e7f5ff')}<path d="M180 330q220 90 440 0" stroke="#8a5a2b" stroke-width="40" fill="none" stroke-linecap="round"/>${[320,400,480].map((x,i)=>`<g class="bob" style="animation-delay:${i*.3}s"><circle cx="${x}" cy="300" r="34" fill="#ffd43b"/><circle cx="${x-10}" cy="292" r="5" fill="#222"/><path d="M${x+12} 296l20 6-20 6z" fill="#f76707"/></g>`).join('')}<g class="bob"><path d="M150 210q250-150 500 0q-60-20-120 10-60-60-130-60-70 0-130 60-60-30-120-10z" fill="#fff" stroke="#adb5bd" stroke-width="4"/><circle cx="400" cy="170" r="30" fill="#fff" stroke="#adb5bd" stroke-width="4"/><circle cx="410" cy="164" r="5" fill="#222"/><path d="M428 172l22 6-22 6z" fill="#f76707"/></g>`;
+const bubbles=()=>`${sky('#fff4e6','#ffe8cc')}${[[150,300,40,'1 lie'],[300,250,60,'2 lies'],[480,200,85,'3 lies'],[660,150,110,'?!']].map(([x,y,r,l],i)=>`<g class="rise" style="animation-delay:${i*.35}s"><circle cx="${x}" cy="${y}" r="${r}" fill="#ffc9c9" stroke="#c0392b" stroke-width="5"/>${T(x,y+10,l,Math.min(30,r*.6),'#8e1f15')}</g>`).join('')}${T(400,420,'One lie needs more lies to cover it',30,'#3b2147')}`;
+const talk=(x,y,w,txt,c,ar,flip)=>`<g class="rise"><rect x="${x}" y="${y}" width="${w}" height="110" rx="30" fill="${c}"/><path d="M${flip?x+w-70:x+60} ${y+108}l${flip?30:-10} 40 ${flip?-10:40}-40z" fill="${c}"/>${AR(x+w/2,y+50,ar,34,'#fff')}${T(x+w/2,y+92,txt,22,'#fff')}</g>`;
+const scenes=[
+{t:`Some duties are <b>compulsory</b> for us: salat, zakat, fasting in Ramadan, and Hajj once in our lifetime. These are part of the <b>Five Pillars of Islam</b>.`,
+ say:`In Islam, some duties are compulsory for us. That means we must do them. These duties are performing salat, giving zakat, fasting in the month of Ramadan, and performing Hajj at least once in our lifetime. These duties are part of the Five Pillars of Islam that we learned in earlier grades. If a person does all these duties regularly, Allah will be happy and reward them.`,
+ svg:()=>pillars()},
+{t:`Allah also tells us many other things we <b>should</b> do and <b>should not</b> do. The list is long, but the actions are <b>not hard</b>. With practice, we can all do them!`,
+ say:`Besides these compulsory duties, Allah tells us many other actions that we should do, and should not do. Let us learn some of the actions that Allah recommends for us. The list is long, but the actions are not complicated. With a little practice, we can all do them when we get the chance.`,
+ svg:()=>`<rect width="800" height="450" fill="#fff8f0"/>${card(170,40,460,370,'#fff','#3b2147','')}${['Believe in one Allah','Respect parents','Be truthful','Be kind','Do not waste'].map((l,i)=>`<g class="rise" style="animation-delay:${i*.3}s"><rect x="210" y="${80+i*64}" width="40" height="40" rx="8" fill="#2f9e44"/><path d="M218 ${100+i*64}l9 10 16-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><text x="270" y="${110+i*64}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#2b1220">${l}</text></g>`).join('')}`},
+{t:`<b>Believe in one Allah.</b> The best thing we can do is to worship <b>none but Allah</b>. All the nabis and rasuls taught this same message.`,
+ say:`The most important message of Islam is to believe and say that there is no god but Allah. In the Qur'an, Allah asks us to worship only Him. Allah says: And your Rabb has commanded that you do not worship anyone except Him alone. The best action we can take is to worship none but Allah. The Qur'an teaches this again and again. Our Nabi Muhammad, sallallahu alayhi wa sallam, taught it many times. All the nabis and rasuls taught the same message. For thousands of years, this has been the most important message for people.`,
+ svg:()=>ayahE('وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ','"And your Rabb has commanded that you do not worship anyone except Him alone..."','Surah Al-Isra 17:23','#3b2147','#6b2f4f',52)},
+{t:`<b>Respect your parents.</b> After worshipping Allah, the next most important thing is to be good to our parents. Never hurt them with <b>words</b> or <b>actions</b>.`,
+ say:`After worshipping Allah, the next important thing is to be good to our parents. Being good to our parents means not hurting them with our actions or words. Sometimes we do not agree with our parents, and we do not want to listen to their advice. Sometimes we think we know better, or that our parents do not understand us. No matter what we think, the Qur'an reminds us not to be harsh to our parents. We should always respect them.`,
+ svg:()=>`${sky('#fff0f6','#fcc2d7')}${heart(400,170,2.4,'#e64980')}${house(400,330,.9,'#c0392b')}${T(400,430,'Be kind to Mom and Dad',30,'#3b2147')}`},
+{t:`The Qur'an says to treat our parents gently, like a <b>mother bird</b> covers her babies with her wings. When they are old, never even say "<b>Ugh</b>" to them.`,
+ say:`The Qur'an tells us to treat our parents the way a mother bird treats her babies. It says we should lower our wings of mercy and kindness to our parents. When our parents become old, we should not speak to them in a rude way. Allah says: And do good to the parents. If one of them or both of them reach old age with you, do not say to them, Ugh, and do not scold them, and speak to them with kind words.`,
+ svg:()=>nest()},
+{t:`<b>Be truthful.</b> Do not be afraid of the truth. Lies cause <b>more</b> trouble: to cover one lie, people tell more lies. People love and respect a truthful person.`,
+ say:`Allah loves the truth, because the truth is what is real. Allah teaches us to be truthful in our words and actions. We should not be afraid of the truth. Sometimes we think speaking the truth will cause trouble, so we lie. But lies cause more trouble. To cover up one lie, we often have to lie several times. In the end, lies will come out. But the truth is always appreciated. People love and respect a truthful person.`,
+ svg:()=>bubbles()},
+{t:`<b>Be good to relatives.</b> Islam wants strong families. If our relatives need help, we help them <b>first</b>. Our order is: Allah, then parents, then relatives.`,
+ say:`Islam encourages us to have strong family relationships. The Qur'an teaches us to be nice to our relatives. If our relatives have money problems, we should help them before we help others. As we learned, worshipping Allah is our first duty. After that, we do our duties to our parents. After that, our duty is to help our relatives.`,
+ svg:()=>steps([['1','Worship Allah','#3b2147'],['2','Respect parents','#c0392b'],['3','Help relatives','#e8590c']],'Our duties in order')},
+{t:`<b>Be good to neighbors.</b> Rasulullah ﷺ said: "None of you has faith until you love for your neighbor what you love for <b>yourself</b>."`,
+ say:`People like to be with others. We spend time with friends, family and neighbors. The Qur'an and the teachings of Rasulullah, sallallahu alayhi wa sallam, tell us to be nice to our neighbors. Our neighbors may not agree with us on everything, but we should be patient, forgiving and kind to them. Rasulullah said: None of you has faith until you love for your neighbor what you love for yourself. In another hadith he said: He is not a believer who eats his fill while his neighbor has nothing.`,
+ svg:()=>`${sky('#e7f5ff','#d0ebff')}${house(190,280,1.3,'#c0392b')}${house(610,280,1.3,'#3b2147')}<g class="bob">${put('plate',345,180,110)}</g>${heart(400,140,.7,'#e64980')}<rect y="360" width="800" height="90" fill="#8ce99a"/>${T(400,420,'Share with your neighbors',32,'#3b2147')}`},
+{t:`<b>Be good-hearted.</b> Be kind, caring and generous. Do not argue, grumble, or speak badly about others. Ask yourself: "<b>What would Allah want me to do?</b>"`,
+ say:`To be a good-hearted person means to behave in a kind, caring, generous and well-behaved way. You can be good-hearted if your mind is pure and you are sincere. A good-hearted person respects others. They will not argue, grumble, or speak badly of others. They will not try to get even, and they will not be cruel to people or animals. Whenever you feel like being rude or getting even, ask yourself: What would Allah want me to do in this situation? You will find your answer. Allah wants you to be a kind-hearted person.`,
+ svg:()=>`${sky('#fff4e6','#ffd8a8')}${heart(400,180,2.8,'#e8590c')}${T(400,390,'"What would Allah want me to do?"',32,'#3b2147')}`},
+{t:`<b>Be honest.</b> Honesty means doing the <b>right thing</b> even when <b>nobody is watching</b>. Half-truths are lies. Even a small "white lie" is still a <b>lie</b>.`,
+ say:`The Qur'an teaches us to be truthful in our words and actions. When you are truthful in your actions, you are being honest. Honesty means doing the right thing even if nobody is watching. We should remember that half-truths are lies. Even a white lie, a small lie told so someone's feelings are not hurt, is still a lie. If you are truthful and honest, then you are a trustworthy person. Trustworthy means people can count on you.`,
+ svg:()=>`<rect width="800" height="450" fill="#f3f0ff"/><g class="glow" style="transform-origin:400px 190px"><path d="M400 50l150 50v90q0 120-150 170-150-50-150-170v-90z" fill="#5f3dc4"/><path d="M340 200l40 40 80-90" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>${T(400,410,'Honest and trustworthy',34,'#3b2147')}`},
+{t:`<b>The best greetings.</b> When someone says "<b>Assalamu Alaikum</b>," we reply "<b>Wa Alaikum Salam</b>," or even better: "Wa Alaikum Salam wa Rahmatullahi wa Barakatuh."`,
+ say:`Allah tells us to greet each other with the best greeting, the greeting of peace. When someone greets us by saying Assalamu Alaikum, we should answer with a better greeting, or at least the same one. The same greeting would be: Wa Alaikum Salam. A better greeting would be: Wa Alaikum Salam, wa Rahmatullahi wa Barakatuh.`,
+ svg:()=>`${sky('#e6fcf5','#c3fae8')}${talk(40,50,420,'Assalamu Alaikum','#1971c2','ٱلسَّلَامُ عَلَيْكُمْ',false)}${talk(250,250,510,'Wa Alaikum Salam wa Rahmatullah...','#2f9e44','وَعَلَيْكُمُ ٱلسَّلَامُ وَرَحْمَةُ ٱللَّهِ',true)}`},
+{t:`<b>Do not laugh at others</b> to make fun of them, or bully anyone. <b>Every person</b> has something good and special. They might even be better than us.`,
+ say:`Sometimes people laugh at someone to make fun of them, or to make them feel small. They do this to feel better than the other person. Sometimes people bully someone just because that person annoys them. Allah tells us we should not laugh at others, because every person has something good and special about them. The person people laugh at might even be better than them.`,
+ svg:()=>`${sky('#fff9db','#e7f5ff')}${hills('#8ce99a','#69db7c')}${['#f06595','#ffd43b','#cc5de8','#ff922b','#4dabf7','#e64980'].map((c,i)=>flower(100+i*120,300+(i%2)*25,c)).join('')}${T(400,100,'Every flower is different,',34,'#3b2147')}${T(400,150,'and every one is special',34,'#c0392b')}`},
+{t:`<b>Do not use insulting names.</b> Making fun of how someone looks, their weight, clothes or behavior is not good. Allah says: "Do not call one another by <b>nicknames</b>."`,
+ say:`Sometimes people use mean or insulting nicknames for a person. Maybe they do it for fun, or to make the person feel small. Making fun of a person's looks, weight, clothing or behavior is not good. Allah does not like it if we call people insulting names. Everybody should be treated with respect. Allah tells us: And do not defame your own people, nor call one another by nicknames.`,
+ svg:()=>quoteE('"...and do not defame your own people nor call one another by nicknames..."','Surah Al-Hujurat 49:11','#fff0f6','#fcc2d7','Use kind names only')},
+{t:`<b>Do not cheat.</b> People cheat to get an unfair win, in a game or a test. When we trade with someone, it must be <b>fair</b>: not paying less and taking more.`,
+ say:`People cheat to get an unfair advantage. Sometimes people cheat in a game or during a test. Sometimes people cheat their government to get money. The Qur'an forbids us to cheat others. When we exchange something with someone, we should do it in a fair way. We should not pay more and get less, and we should not pay less and get more without the other person knowing.`,
+ svg:()=>`<rect width="800" height="450" fill="#fff8f0"/>${moneyBag(200,200,1.4)}${T(400,230,'=',110,'#2f9e44')}${moneyBag(600,200,1.4)}${T(400,400,'Fair trade: equal and honest',32,'#3b2147')}`},
+{t:`<b>Do not listen to Shaitan.</b> Allah says Shaitan is our <b>worst enemy</b>. He pretends to be a friend and puts bad ideas in our minds. He is an "<b>open enemy</b>."`,
+ say:`Allah tells us that Shaitan is our worst enemy. Shaitan wants us to leave our religion and get into trouble. Shaitan pretends to be a friend and puts tempting ideas in our minds. If we listen to him, we will have problems. Allah says Shaitan is an open enemy, because he openly tempts us to do bad things. Allah says: Surely Shaitan is an open enemy to mankind.`,
+ svg:()=>ayahE('إِنَّ ٱلشَّيْطَٰنَ لِلْإِنسَٰنِ عَدُوٌّ مُّبِينٌ','"Surely Shaitan is an open enemy to mankind."','Surah Yusuf 12:5','#212529','#3b2147',58)},
+{t:`<b>Do not waste.</b> Everything we have is a gift from Allah: food, water, clothes. Allah says: "Eat and drink, and <b>do not waste</b>."`,
+ say:`Everything we have is a gift from Allah. Some gifts do not cost much. Even if they cost a lot, we might not realize it. Allah tells us not to waste anything, whether it is food, water, clothes or something else. Before eating, drinking or bathing, we should remind ourselves not to waste. Allah says: Eat and drink, and do not waste. Surely He does not love those who waste.`,
+ svg:()=>`${sky('#e7f5ff','#d0ebff')}<g class="rise">${put('plate',90,90,200)}</g><g class="rise" style="animation-delay:.3s">${put('cup',300,90,200)}</g><g class="rise" style="animation-delay:.6s">${put('shoe',510,90,200)}</g>${wrapT(400,350,'"Eat and drink, and do not waste."',32,'#3b2147',40)}${T(400,420,'Surah Al-A\'raf 7:31',22,'#8e1f15')}`},
+{t:`MashaAllah! These are just a few things Allah wants us to do. Our lives are much better when we follow the <b>Qur'an</b>. Tap <b>Start quiz</b>!`,
+ say:`MashaAllah! These are just a few of the actions that Allah wants us to do, or not do. Our lives will be much better if we follow these teachings. The teachings in the Qur'an show us the right way to live. They are excellent and true. Now tap Start quiz!`,
+ html:()=>chips(['Worship only Allah','Respect parents','Be truthful','Help relatives','Love your neighbor','Be good-hearted','Be honest','Best greetings','Do not laugh at others','No mean names','Do not cheat','Do not listen to Shaitan','Do not waste'],'Things Allah wants us to do')}
+];
+const icon={
+ tree:`<svg viewBox="-60 -130 120 210">${tree(0,0,1)}</svg>`,
+ sun:`<svg viewBox="-90 -90 180 180">${sun(0,0,44)}</svg>`,
+ rain:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="40" rx="44" ry="24" fill="#9fb3c8"/><path d="M36 76l-6 16M60 76l-6 16M84 76l-6 16" stroke="#3a86d6" stroke-width="7" stroke-linecap="round"/></svg>`,
+ car:`<svg viewBox="0 0 120 120"><rect x="10" y="56" width="100" height="30" rx="10" fill="#d6336c"/><path d="M30 56l14-22h34l14 22z" fill="#ff7aa8"/><circle cx="34" cy="88" r="12" fill="#333"/><circle cx="86" cy="88" r="12" fill="#333"/></svg>`,
+ pencil:`<svg viewBox="0 0 120 120"><g transform="rotate(45 60 60)"><rect x="50" y="10" width="20" height="76" rx="3" fill="#ffb703"/><path d="M50 86h20l-10 22z" fill="#f2d3a0"/><path d="M57 101h6l-3 7z" fill="#222"/></g></svg>`,
+ house:`<svg viewBox="0 0 120 120"><path d="M14 58L60 18l46 40z" fill="#d6336c"/><rect x="24" y="56" width="72" height="50" fill="#ffd166"/><rect x="52" y="74" width="18" height="32" fill="#8a5a2b"/></svg>`,
+ horse:`<svg viewBox="0 0 120 120"><ellipse cx="58" cy="62" rx="34" ry="18" fill="#a0723f"/><path d="M84 56l14-30 10 6-6 30z" fill="#a0723f"/><rect x="34" y="72" width="8" height="34" fill="#8a5a2b"/><rect x="74" y="72" width="8" height="34" fill="#8a5a2b"/></svg>`,
+ book:`<svg viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="80" rx="6" fill="#3a86d6"/><rect x="30" y="30" width="60" height="64" rx="3" fill="#fff"/><path d="M38 46h44M38 60h44M38 74h30" stroke="#9fb3c8" stroke-width="5" stroke-linecap="round"/></svg>`
+};
+
+Object.assign(icon,{
+ toy:`<svg viewBox="0 0 120 120">${['#d6336c','#ff8c42','#ffd166','#5fb336','#3a86d6'].map((c,i)=>`<rect x="${14+i*4}" y="${26+i*16}" width="${92-i*8}" height="12" rx="6" fill="${c}"/>`).join('')}<path d="M20 20l80 90M100 20L20 110" stroke="#8a5a2b" stroke-width="4" opacity=".0"/><circle cx="104" cy="22" r="8" fill="#ffd166" stroke="#8a5a2b" stroke-width="3"/><path d="M104 30l-20 30" stroke="#8a5a2b" stroke-width="4"/></svg>`,
+ ship:`<svg viewBox="0 0 120 120"><path d="M8 70h104l-16 26H24z" fill="#2b2b3a"/><rect x="30" y="48" width="56" height="22" fill="#ffd166"/><rect x="40" y="30" width="12" height="18" fill="#d6336c"/><rect x="60" y="30" width="12" height="18" fill="#d6336c"/><path d="M0 100q15-8 30 0t30 0 30 0 30 0" stroke="#3a86d6" stroke-width="5" fill="none"/></svg>`,
+ cloud:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="66" rx="48" ry="24" fill="#cfe3f5"/><circle cx="42" cy="54" r="22" fill="#cfe3f5"/><circle cx="70" cy="48" r="26" fill="#cfe3f5"/></svg>`,
+ mountain:`<svg viewBox="0 0 120 120"><path d="M6 104L48 30l20 30 12-14 34 58z" fill="#8d7b68"/><path d="M48 30l-12 22 12-6 10 8z" fill="#fff"/></svg>`,
+ apple:`<svg viewBox="0 0 120 120"><path d="M60 38c-30-14-50 10-44 38 6 30 26 38 44 30 18 8 38 0 44-30 6-28-14-52-44-38z" fill="#e63946"/><path d="M60 38q-2-16 8-26" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="78" cy="22" rx="14" ry="7" fill="#5fb336" transform="rotate(-25 78 22)"/><ellipse cx="38" cy="58" rx="7" ry="12" fill="#fff" opacity=".5"/></svg>`,
+ rose:`<svg viewBox="0 0 120 120"><path d="M60 64v52" stroke="#3d8b2f" stroke-width="6"/><ellipse cx="44" cy="92" rx="14" ry="7" fill="#5fb336" transform="rotate(-30 44 92)"/><circle cx="60" cy="44" r="30" fill="#d6336c"/><path d="M60 22c14 6 16 26 0 30-14-4-12-22 0-30zM40 40c8 16 28 18 40 4" stroke="#a61e4d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ fish:`<svg viewBox="0 0 120 120"><ellipse cx="54" cy="60" rx="40" ry="24" fill="#ff8c42"/><path d="M90 60l26-22v44z" fill="#ff8c42"/><path d="M40 40q10 20 0 40M58 38q10 22 0 44" stroke="#e8590c" stroke-width="4" fill="none"/><circle cx="30" cy="54" r="6" fill="#fff"/><circle cx="30" cy="54" r="3" fill="#222"/></svg>`,
+ elephant:`<svg viewBox="0 0 120 120"><ellipse cx="62" cy="62" rx="40" ry="28" fill="#9aa5b8"/><rect x="34" y="78" width="14" height="30" rx="5" fill="#8590a3"/><rect x="74" y="78" width="14" height="30" rx="5" fill="#8590a3"/><circle cx="28" cy="50" r="22" fill="#9aa5b8"/><ellipse cx="38" cy="46" rx="14" ry="18" fill="#b6bfcf"/><path d="M12 56q-8 24 4 40" stroke="#9aa5b8" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="22" cy="44" r="3" fill="#222"/><path d="M100 60q10 4 8 16" stroke="#8590a3" stroke-width="4" fill="none"/></svg>`,
+ mosquito:`<svg viewBox="0 0 120 120"><g class="flap"><ellipse cx="44" cy="40" rx="22" ry="12" fill="#cfe3f5" transform="rotate(-30 44 40)"/><ellipse cx="76" cy="40" rx="22" ry="12" fill="#cfe3f5" transform="rotate(30 76 40)"/></g><ellipse cx="60" cy="64" rx="10" ry="26" fill="#333"/><circle cx="60" cy="34" r="9" fill="#333"/><path d="M60 26l-4-16M50 70l-24 20M70 70l24 20M52 80l-14 28M68 80l14 28" stroke="#333" stroke-width="3"/></svg>`,
+ shoe:`<svg viewBox="0 0 120 120"><path d="M10 74q0-20 10-30l30 6q20 18 46 20 18 2 18 18v6H10z" fill="#5fb336"/><path d="M10 88h104v10H10z" fill="#fff" stroke="#ccc"/><path d="M40 50l6 14M50 50l6 14M60 54l6 14" stroke="#fff" stroke-width="4"/></svg>`,
+ cup:`<svg viewBox="0 0 120 120"><path d="M24 22h60l-6 86H30z" fill="#dbe9f6" stroke="#9fb3c8" stroke-width="3"/><path d="M84 40q24 4 18 30-4 14-20 14" stroke="#9fb3c8" stroke-width="6" fill="none"/><path d="M30 34h22M30 48h14M30 62h22M30 76h14M30 90h22" stroke="#d6336c" stroke-width="3"/><path d="M27 66h54l-3 42H30z" fill="#3a86d6" opacity=".5"/></svg>`,
+ rooster:`<svg viewBox="0 0 120 120"><path d="M88 40q30 10 24 50-10-26-24-30z" fill="#2a9d8f"/><path d="M92 46q22 6 16 34" stroke="#264653" stroke-width="5" fill="none"/><ellipse cx="62" cy="70" rx="32" ry="24" fill="#c0582b"/><circle cx="40" cy="40" r="16" fill="#e07a3f"/><path d="M30 26q4-12 10-4 4-10 10-2 6-6 6 6z" fill="#e63946"/><path d="M24 40l-12 4 12 4z" fill="#ffb703"/><path d="M34 50q-2 10 4 12q4-6 0-12z" fill="#e63946"/><circle cx="38" cy="38" r="3" fill="#222"/><path d="M54 92v16M70 92v16" stroke="#ffb703" stroke-width="5"/></svg>`,
+ hen:`<svg viewBox="0 0 120 120"><path d="M88 54q18 2 16 22-8-10-16-8z" fill="#d9b48f"/><ellipse cx="62" cy="72" rx="32" ry="24" fill="#f0d9bd"/><circle cx="40" cy="44" r="15" fill="#f0d9bd"/><path d="M34 32q4-6 8-1 4-4 6 2z" fill="#e63946"/><path d="M25 44l-11 4 11 4z" fill="#ffb703"/><circle cx="38" cy="42" r="3" fill="#222"/><path d="M54 94v14M70 94v14" stroke="#ffb703" stroke-width="5"/></svg>`
+});
+
+Object.assign(icon,{
+ eye:`<svg viewBox="0 0 120 120"><path d="M8 60q52-50 104 0-52 50-104 0z" fill="#fff" stroke="#33415c" stroke-width="5"/><circle cx="60" cy="60" r="20" fill="#3a86d6"/><circle cx="60" cy="60" r="9" fill="#1d1d1d"/><circle cx="66" cy="54" r="4" fill="#fff"/></svg>`,
+ ear:`<svg viewBox="0 0 120 120"><path d="M40 70c-14-40 10-60 32-58 26 2 34 30 22 50-8 14-18 12-20 30-2 14-16 18-24 10" fill="#f2c39b" stroke="#c98a5e" stroke-width="5"/><path d="M58 44c10-8 22 0 18 12-3 8-12 8-12 16" stroke="#c98a5e" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+ nose:`<svg viewBox="0 0 120 120"><path d="M64 14q-6 40-24 66q-8 14 6 18q8-8 18-2q10 6 18 0q12-4 2-18q-12-20-14-64z" fill="#f2c39b" stroke="#c98a5e" stroke-width="5" stroke-linejoin="round"/></svg>`,
+ hand:`<svg viewBox="0 0 120 120"><path d="M38 110V60l-14-22q-4-10 6-10l14 18V16q0-8 8-8t8 8v34V10q0-8 8-8t8 8v40V16q0-8 8-8t8 8v38V30q0-8 8-8t6 8v50q0 30-30 30z" fill="#f2c39b" stroke="#c98a5e" stroke-width="4" stroke-linejoin="round"/></svg>`,
+ brain:`<svg viewBox="0 0 120 120"><path d="M30 86c-18-4-22-26-10-36-6-18 10-32 24-26 6-14 30-14 36 0 16-4 28 10 22 26 12 10 6 32-10 36-4 12-20 14-28 6-8 8-30 8-34-6z" fill="#ffafcc" stroke="#d6336c" stroke-width="4"/><path d="M60 24v70M40 46q10 6 20 0M64 60q12-6 22 2M38 70q12 8 22 0" stroke="#d6336c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ bird:`<svg viewBox="0 0 120 120"><ellipse cx="58" cy="66" rx="34" ry="24" fill="#3a86d6"/><circle cx="88" cy="46" r="16" fill="#3a86d6"/><path d="M102 44l14 4-14 6z" fill="#ffb703"/><circle cx="92" cy="42" r="3" fill="#fff"/><path class="flap" d="M30 60q20-40 40-6z" fill="#7cc6e6"/><path d="M24 70L4 62l8 16z" fill="#1f5fa0"/><path d="M54 90v14M66 90v14" stroke="#ffb703" stroke-width="4"/></svg>`,
+ quran:`<svg viewBox="0 0 120 120"><path d="M20 108l80-50M100 108L20 58" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><path d="M14 40q22-10 46 6q24-16 46-6v40q-22-10-46 6q-24-16-46-6z" fill="#2a9d8f" stroke="#1b6b61" stroke-width="3"/><path d="M60 46v40" stroke="#ffd166" stroke-width="3"/><path d="M24 50q16-4 30 4M66 54q14-8 30-4" stroke="#ffd166" stroke-width="3" fill="none"/></svg>`,
+ crown:`<svg viewBox="0 0 120 120"><path d="M14 92L8 34l28 24 24-36 24 36 28-24-6 58z" fill="#ffb703" stroke="#c98a00" stroke-width="4" stroke-linejoin="round"/><rect x="14" y="88" width="92" height="14" rx="4" fill="#e09b00"/><circle cx="60" cy="66" r="8" fill="#d6336c"/><circle cx="34" cy="72" r="6" fill="#3a86d6"/><circle cx="86" cy="72" r="6" fill="#5fb336"/></svg>`,
+ scale:`<svg viewBox="0 0 120 120"><path d="M60 14v86M30 106h60M18 32h84" stroke="#c98a00" stroke-width="6" stroke-linecap="round"/><path d="M18 32L6 64h24zM102 32L90 64h24z" fill="none" stroke="#c98a00" stroke-width="3"/><path d="M4 64a14 8 0 0 0 28 0zM88 64a14 8 0 0 0 28 0z" fill="#ffd166" stroke="#c98a00" stroke-width="3"/><circle cx="60" cy="14" r="6" fill="#ffb703"/></svg>`,
+ chest:`<svg viewBox="0 0 120 120"><rect x="14" y="54" width="92" height="52" rx="6" fill="#a0723f" stroke="#6b4423" stroke-width="4"/><path d="M14 54q0-34 46-34t46 34z" fill="#c98a4a" stroke="#6b4423" stroke-width="4"/><rect x="52" y="48" width="16" height="22" rx="3" fill="#ffd166"/>${[[30,40],[50,30],[72,34],[88,44],[62,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffd166" stroke="#c98a00" stroke-width="3"/>`).join('')}</svg>`,
+ globe:`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#3a86d6"/><path d="M30 30q20 4 22 20t-14 22q-8 10 2 24-20-10-24-34 2-20 14-32zM70 16q14 10 10 22t10 22q14 4 10 22-10-10-22-6t-10-20q-4-14 4-26z" fill="#5fb336"/></svg>`,
+ plate:`<svg viewBox="0 0 120 120"><ellipse cx="54" cy="80" rx="46" ry="18" fill="#fff" stroke="#9fb3c8" stroke-width="4"/><circle cx="40" cy="70" r="14" fill="#e63946"/><path d="M60 72q14-20 28 0z" fill="#ffb703"/><rect x="92" y="20" width="22" height="70" rx="4" fill="#bde8ff" stroke="#3a86d6" stroke-width="3"/><rect x="94" y="46" width="18" height="42" fill="#3a86d6" opacity=".5"/></svg>`,
+ cat:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="84" rx="46" ry="22" fill="#b6bfcf"/><circle cx="34" cy="72" r="20" fill="#c8d0dc"/><path d="M18 60l4-18 12 12zM40 54l10-14 4 18z" fill="#c8d0dc"/><path d="M26 74q4 4 8 0M38 74q4 4 8 0" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M104 84q14-20-6-30" stroke="#b6bfcf" stroke-width="10" fill="none" stroke-linecap="round"/></svg>`,
+ books6:`<svg viewBox="0 0 120 120">${['#3a86d6','#5fb336','#ffb703','#d6336c','#9b5de5','#2a9d8f'].map((c,i)=>`<rect x="${8+i*18}" y="${24+(i%2)*8}" width="16" height="${80-(i%2)*8}" rx="3" fill="${c}"/><rect x="${10+i*18}" y="40" width="12" height="4" fill="#fff" opacity=".7"/>`).join('')}<rect x="4" y="104" width="112" height="6" rx="3" fill="#8a5a2b"/></svg>`,
+ hands:`<svg viewBox="0 0 120 120"><path d="M58 104c-20 0-36-12-40-36l-6-30q-2-8 6-8t10 8l6 22V20q0-6 6-6t6 6v40V12q0-6 6-6t6 6v84z" fill="#f2c39b" stroke="#c98a5e" stroke-width="3" stroke-linejoin="round"/><path d="M62 104c20 0 36-12 40-36l6-30q2-8-6-8t-10 8l-6 22V20q0-6-6-6t-6 6v40V12q0-6-6-6t-6 6v84z" fill="#f7d1ae" stroke="#c98a5e" stroke-width="3" stroke-linejoin="round"/></svg>`
+});
+const quiz=[
+ {q:'What is the best action we can take?',a:['Worship only Allah','Play games all day','Stay up late'],why:'The best action is to worship none but Allah.'},
+ {q:'After worshipping Allah, what is the next most important thing?',a:['Being good to our parents','Buying new toys','Watching TV'],why:'After worshipping Allah, we must be good to our parents.'},
+ {q:'Allah wants us to respect our parents. True or not true?',a:['True','Not true'],why:'We should always respect our parents.'},
+ {q:'After worshipping Allah, we should worship our parents. True or not true?',a:['Not true','True'],why:'We worship only Allah. We respect and love our parents.'},
+ {q:'We do not need to be good to our relatives. True or not true?',a:['Not true','True'],why:'Islam wants strong families. We help our relatives.'},
+ {q:'Someone says "Assalamu Alaikum." What do we say?',a:['Wa Alaikum Salam','Goodbye','Nothing'],why:'We reply Wa Alaikum Salam, or even better, Wa Alaikum Salam wa Rahmatullahi wa Barakatuh.'},
+ {q:'Why should we not laugh at others?',a:['Everyone has something good and special','Laughing is too loud','It makes us tired'],why:'Every person has something good and special. They might be better than us.'},
+ {q:'Which sentence is true?',a:['Allah knows best what is in someone\'s mind','It is fine to tell half-truths','It is fine to waste food'],why:'Allah knows everything. Half-truths are lies, and we should not waste.'},
+ {q:'Which sentence about Shaitan is true?',a:['He is our worst enemy','He gives good advice','He is a secret friend'],why:'Shaitan is an open enemy. He pretends to be a friend.'},
+ {q:'A small "white lie" is still a lie. True or not true?',a:['True','Not true'],why:'Even a white lie is still a lie.'},
+ {q:'Being honest means ...',a:['Doing the right thing even when nobody is watching','Being good only when the teacher looks','Never talking'],why:'Honesty means doing the right thing even if nobody is watching.'},
+ {q:'What does Allah say about mean nicknames?',a:['Do not call one another by mean nicknames','They are funny','Use them only on weekends'],why:'Allah does not like it when we call people insulting names.'},
+ {q:'Cheating in a game is okay if you win. True or not true?',a:['Not true','True'],why:'The Qur\'an forbids cheating. We must be fair.'},
+ {q:'"Eat and drink, and do not ..."',a:['waste','share','smile'],why:'Allah says: Eat and drink, and do not waste.'},
+ {q:'The Qur\'an says to treat our parents gently, like a ...',a:['mother bird with her babies','lion with its food','fish in the sea'],why:'We lower our wings of mercy to our parents, like a mother bird.'},
+ {q:'Which one does Allah want us to do?',a:['Be truthful','Tell lies','Waste water'],why:'Allah loves the truth and wants us to be truthful.'},
+ {q:'"None of you has faith until you love for your neighbor what you ..."',a:['love for yourself','throw away','hide'],why:'We should want good things for our neighbors, like we want for ourselves.'}
+];
+
+const main=document.getElementById('main');
+const tS=document.getElementById('tStory'),tQ=document.getElementById('tQuiz');
+let st=window.claude?.hot?.data??{};
+st={mode:st.mode||'story',scene:st.scene||0,qi:st.qi||0,stars:st.stars||0,tries:0,order:st.order||null};
+window.claude?.hot?.snapshot?.(()=>({mode:st.mode,scene:st.scene,qi:st.qi,stars:st.stars,order:st.order}));
+let stop=null;try{st.auto=localStorage.getItem('autoRead')!=='0'}catch(e){st.auto=true}
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const voice=()=>{try{const v=speechSynthesis.getVoices();return v.find(x=>/en[-_](GB|US)/i.test(x.lang)&&/female|samantha|google/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))}catch(e){}};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(swt\)/g,'subhanahu wa ta-ala').replace(/ﷺ/g,'sallallahu alayhi wa sallam').replace(/\(A\)/g,'alayhis salaam'));u.rate=.85;u.pitch=1.1;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+
+function story(){
+ const s=scenes[st.scene];stop&&stop();stop=null;
+ main.className='';
+ main.innerHTML=`<div class="stage" id="stage">${s.html?s.html():`<svg xmlns="${NS}" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.svg()}</svg>`}</div>
+ <div class="words">${s.t}</div>
+ <div class="bar"><button class="big ghost" id="bk" ${st.scene?'':'disabled'}>Back</button><button class="big say" id="rd">Read to me</button><div class="dots">${scenes.map((_,i)=>`<i class="${i===st.scene?'on':''}"></i>`).join('')}</div><button class="big" id="nx">${st.scene===scenes.length-1?'Start quiz':'Next'}</button></div>`;
+ if(s.on)stop=s.on(main);
+ document.getElementById('rd').onclick=()=>speak(s.say);
+ document.getElementById('bk').onclick=()=>{hush();st.scene--;story()};
+ document.getElementById('nx').onclick=()=>{hush();if(st.scene<scenes.length-1){st.scene++;story()}else setMode('quiz')};
+}
+
+function quizView(){
+ stop&&stop();stop=null;
+ if(!st.order)st.order=quiz.map((q,i)=>({i,o:shuffle(q.a.map((_,k)=>k))}));
+ if(st.qi>=quiz.length)return finish();
+ const it=st.order[st.qi],q=quiz[it.i];st.tries=0;
+ main.innerHTML=`<div class="qwrap"><div class="qtop"><span>Question ${st.qi+1} of ${quiz.length}</span><span class="stars" aria-label="${st.stars} stars">${'★'.repeat(st.stars)||'☆'}</span></div>
+ <div style="display:grid;gap:14px;align-content:start"><p class="q">${q.q}</p><div class="opts">${it.o.map((k,n)=>`<div class="optw"><button class="opt" data-k="${k}">${q.ic?icon[q.ic[k]]:`<span class="l">${'ABC'[n]}</span>`}<span>${q.a[k]}</span></button><button class="spk" data-s="${k}" aria-label="Read this answer">${SPK}</button></div>`).join('')}</div><div class="fb" id="fb"></div></div>
+ <div class="bar"><button class="big say" id="rd">Read question</button><button class="big ghost" id="auto">Auto read: ${st.auto?'On':'Off'}</button><span style="flex:1"></span><button class="big" id="nx" hidden>Next</button></div></div>`;
+ const fb=document.getElementById('fb'),nx=document.getElementById('nx');
+ const readQ=()=>speak(q.q.replace('...','blank')+' '+it.o.map(k=>q.a[k]).join('. Or, ')+'?');document.getElementById('rd').onclick=readQ;main.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(q.a[+b.dataset.s]));const au=document.getElementById('auto');au.onclick=()=>{st.auto=!st.auto;try{localStorage.setItem('autoRead',st.auto?'1':'0')}catch(e){}au.textContent='Auto read: '+(st.auto?'On':'Off');if(st.auto)readQ();else hush()};if(st.auto)setTimeout(readQ,250);
+ main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(!nx.hidden)return;const k=+b.dataset.k;
+  if(k===0){b.classList.add('ok');const first=st.tries===0;if(first)st.stars++;
+   fb.className='fb ok';fb.textContent=(first?'Great job! You got a star. ':'Yes, that\'s right! ')+q.why;speak((first?'Great job! ':'Yes! ')+q.why);
+   main.querySelector('.stars').textContent='★'.repeat(st.stars)||'☆';nx.hidden=false;nx.textContent=st.qi===quiz.length-1?'See my stars':'Next';nx.focus()}
+  else{st.tries++;b.classList.add('no');b.disabled=true;fb.className='fb no';fb.textContent='Nice try! Have another go.';speak('Nice try! Have another go.')}
+ });
+ nx.onclick=()=>{hush();st.qi++;quizView()};
+}
+
+function finish(){
+ const n=st.stars,tot=quiz.length,msg=n===tot?'MashaAllah! A perfect score!':n>=tot*.7?'MashaAllah! Super work!':'Good effort! Watch the story again and try once more.';
+ main.innerHTML=`<div class="stage" style="aspect-ratio:auto;width:100%"><div class="done"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(tot-n)}</div><p class="q">${msg}</p><p style="margin:0;font-size:22px;font-weight:700">You got ${n} of ${tot} right on the first try.</p><div class="bar" style="justify-content:center"><button class="big ghost" id="story">Watch the story</button><button class="big" id="again">Play again</button></div></div></div>`;
+ speak(msg+' You got '+n+' out of '+tot+'.');
+ document.getElementById('again').onclick=()=>{hush();st.qi=0;st.stars=0;st.order=null;quizView()};
+ document.getElementById('story').onclick=()=>{hush();st.scene=0;setMode('story')};
+}
+
+function setMode(m){hush();st.mode=m;tS.setAttribute('aria-selected',m==='story');tQ.setAttribute('aria-selected',m==='quiz');m==='story'?story():quizView()}
+tS.onclick=()=>setMode('story');tQ.onclick=()=>setMode('quiz');
+document.addEventListener('keydown',e=>{if(st.mode!=='story')return;if(e.key==='ArrowRight')document.getElementById('nx')?.click();if(e.key==='ArrowLeft')document.getElementById('bk')?.click()});
+const start=()=>setMode(st.mode);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+</script>
+
+</body></html>
