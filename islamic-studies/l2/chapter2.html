@@ -61,6 +61,41 @@ main{display:grid;grid-template-rows:minmax(200px,1fr) auto auto;gap:12px;min-he
 .fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
 .done{text-align:center;display:grid;place-items:center;gap:10px;align-content:center;height:100%}
 .done .stars{font-size:clamp(34px,6vw,52px)}
+.qbody{display:grid;gap:14px;align-content:start}
+.tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:0 10px;font-size:14px;margin-right:6px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--ink);text-align:center;margin:0 4px;line-height:1.1}
+.blank.filled{color:var(--green);border-color:var(--green)}
+.wordbox{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border:3px solid var(--line);border-radius:22px;background:var(--soft)}
+.chip{font:inherit;font-weight:700;font-size:clamp(18px,2.2vw,22px);background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:6px 18px;min-height:48px;cursor:pointer}
+.chip.used{opacity:.45;text-decoration:line-through}
+.chip.no,.mr.no,.opt.no{background:var(--no);border-color:var(--berry);animation:shake .4s}
+.chip.ok{background:var(--ok);border-color:var(--green)}
+.chip[aria-pressed=true]{background:var(--ok);border-color:var(--green);box-shadow:0 0 0 3px var(--green) inset}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.mgrid .chip{border-radius:18px;text-align:left}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{margin:0;font-size:18px;font-weight:600;background:var(--soft);border:2px dashed var(--line);border-radius:16px;padding:8px 14px}
+.hint p{margin:2px 0}
+.pad{position:relative;border-radius:18px;background:#fffdf7;border:3px solid var(--line);touch-action:none;overflow:hidden}
+.pad canvas{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 4px var(--ink)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi,.mr{font:inherit;font-weight:700;font-size:clamp(16px,2vw,20px);text-align:left;background:var(--bg);color:#1d2a17;border:3px solid var(--line);border-radius:16px;padding:10px 12px;min-height:56px;cursor:pointer}
+.mi,.mr{color:var(--ink)}.mi.done,.mr.done{color:#1d2a17;border-color:transparent}
+.mi.sel{border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
+.tiles,.slots{display:flex;gap:10px;flex-wrap:wrap}
+.tile{font:inherit;font-weight:800;font-size:30px;width:60px;height:60px;border-radius:14px;border:3px solid var(--line);background:var(--sun);color:#3a2600;cursor:pointer;box-shadow:0 4px 0 #c98a00}
+.tile:disabled{opacity:.3}
+.slot{width:60px;height:60px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;font-weight:800;font-size:30px}
+.slot.ok{background:var(--ok);border-color:var(--green);border-style:solid}.slot.no{background:var(--no);border-color:var(--berry)}
+.ws{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+.wsg{display:grid;gap:4px}
+.wc{font:inherit;font-weight:800;font-size:clamp(16px,2.6vw,24px);aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.wc.sel{background:var(--sun);color:#3a2600}.wc.found{color:#1d2a17}
+.wsl{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+@media(max-width:700px){.ws{grid-template-columns:1fr}.match{gap:8px}.tools .big{padding:8px 14px;font-size:17px;min-height:46px}}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes tw{50%{opacity:.25}}
@@ -187,25 +222,161 @@ Object.assign(icon,{
 });
 
 const quiz=[
- {q:'What does "al-Khaliq" mean?',a:['The Creator','The Protector','The Provider'],why:'Al-Khaliq is one of Allah\'s beautiful names. It means the Creator.'},
- {q:'Which one is true about Allah\'s creations?',a:['He creates in varieties','He creates with help from partners','He waits for someone to make the materials'],why:'Allah creates many, many kinds of everything, all on His own.'},
- {q:'Which one do people make?',a:['Car','Cloud','Mountain'],ic:['car','cloud','mountain'],why:'People make cars. Allah creates clouds and mountains.'},
- {q:'We cannot make anything if the ... materials are not there.',a:['basic','pretty','tiny'],why:'Plastic, wood and metal are basic materials.'},
- {q:'Allah needs basic materials to create. True or not true?',a:['Not true','True'],why:'Allah creates out of nothing.'},
- {q:'Allah creates everything in large varieties. True or not true?',a:['True','Not true'],why:'Like 7,500 kinds of apples and 15,000 kinds of fish!'},
- {q:'After making many things, Allah needs to rest. True or not true?',a:['Not true','True'],why:'Allah never gets tired. He does not need rest.'},
- {q:'When Allah says "Be", what happens?',a:['It becomes','Nothing happens','It waits a little'],why:'Allah says "Be," and it becomes. Such is His power.'},
- {q:'Allah created the sky and the earth with a special command. What was it?',a:['"Be"','"Stop"','"Go"'],why:'He said "Be," and they were created.'},
- {q:'When we make something, the bigger it is, the ... people we need.',a:['more','fewer'],why:'A house or a playground needs many helpers.'},
- {q:'What can happen if we use too much salt when cooking?',a:['The food tastes bad','The food gets better','Nothing at all'],why:'We need proper measurements when we make things.'},
- {q:'Everything we use needs proper ...',a:['measurement','noise','colors'],why:'Things must be measured right, or they won\'t work.'},
- {q:'Which one is a pair?',a:['Rooster and hen','Rooster and fish','Rooster and car'],ic:null,why:'A rooster and a hen are a pair, like a cow and a bull.'},
- {q:'Which one is small for a reason?',a:['Mosquito','Elephant'],ic:['mosquito','elephant'],why:'Allah made mosquitoes small and elephants big, each for a reason.'},
- {q:'Which one is also a pair?',a:['Day and night','Car and pen','Shoe and cup'],why:'Day and night, rain and snow, sun and moon are pairs too.'},
- {q:'Are any two people exactly the same?',a:['No','Yes'],why:'No two human beings are exactly the same.'},
- {q:'Unscramble the letters P R A I. What word is it?',a:['PAIR','RIPA','APRI'],why:'P-A-I-R spells pair!'}
+{
+"q": "What is the meaning of the word Khaliq?",
+"a": [
+"Protector",
+"Provider",
+"Creator"
+],
+"c": 2,
+"why": "Al-Khaliq means the Creator.",
+"tag": "Homework"
+},
+{
+"q": "Which choice is correct about Allah (swt)'s creations?",
+"a": [
+"He creates in varieties.",
+"He creates with the help of partners.",
+"He waits for someone to make the basic materials."
+],
+"c": 0,
+"why": "Allah creates many kinds of everything, all on His own.",
+"tag": "Homework"
+},
+{
+"t": "write",
+"q": "What can happen if proper measurements and proportions are not used when we make something?",
+"trace": [
+"It will not come out",
+"right."
+],
+"hints": [
+"Think of too much salt in food. How would it taste?",
+"Think of a pair of sneakers that are too odd to wear."
+],
+"tag": "Homework",
+"ans": "It will not come out right, like salty food or odd sneakers."
+},
+{
+"t": "scramble",
+"q": "Unscramble the letters to make a meaningful word: S A B C I",
+"letters": "SABCI",
+"ans": "BASIC",
+"why": "B-A-S-I-C spells basic, like basic materials.",
+"tag": "Homework"
+},
+{
+"t": "scramble",
+"q": "Unscramble the letters to make a meaningful word: P R A I",
+"letters": "PRAI",
+"ans": "PAIR",
+"why": "P-A-I-R spells pair.",
+"tag": "Homework"
+},
+{
+"t": "tf",
+"q": "Allah (swt) needs basic materials to create.",
+"ans": false,
+"why": "Allah creates out of nothing.",
+"tag": "Homework",
+"yn": true
+},
+{
+"t": "tf",
+"q": "Allah (swt) creates everything in large varieties.",
+"ans": true,
+"why": "Like 7,500 kinds of apples and 15,000 kinds of fish!",
+"tag": "Homework",
+"yn": true
+},
+{
+"t": "tf",
+"q": "After making many varieties of things, Allah (swt) needs some rest.",
+"ans": false,
+"why": "Allah never gets tired.",
+"tag": "Homework",
+"yn": true
+},
+{
+"t": "tf",
+"q": "Allah (swt) says \"be\" and nothing happens.",
+"ans": false,
+"why": "Allah says \"Be,\" and it becomes.",
+"tag": "Homework",
+"yn": true
+},
+{
+"t": "fill",
+"q": "Plants and animals have ___ in them.",
+"box": [
+"basic",
+"be",
+"measurement",
+"more",
+"pairs"
+],
+"ans": "pairs",
+"why": "Allah creates everything in pairs.",
+"tag": "Homework"
+},
+{
+"t": "fill",
+"q": "Allah (swt) created the sky and the earth with a special command ___.",
+"box": [
+"basic",
+"be",
+"measurement",
+"more",
+"pairs"
+],
+"ans": "be",
+"why": "He said \"Be,\" and they were created.",
+"tag": "Homework"
+},
+{
+"t": "fill",
+"q": "Everything we use in our lives needs proper ___.",
+"box": [
+"basic",
+"be",
+"measurement",
+"more",
+"pairs"
+],
+"ans": "measurement",
+"why": "Things must be measured right.",
+"tag": "Homework"
+},
+{
+"t": "fill",
+"q": "When we make something, the larger the item, the ___ people are required.",
+"box": [
+"basic",
+"be",
+"measurement",
+"more",
+"pairs"
+],
+"ans": "more",
+"why": "A big house needs many helpers.",
+"tag": "Homework"
+},
+{
+"t": "fill",
+"q": "We cannot make anything if the ___ materials are not available.",
+"box": [
+"basic",
+"be",
+"measurement",
+"more",
+"pairs"
+],
+"ans": "basic",
+"why": "Plastic, wood and metal are basic materials.",
+"tag": "Homework"
+}
 ];
-
 const main=document.getElementById('main');
 const tS=document.getElementById('tStory'),tQ=document.getElementById('tQuiz');
 let st=window.claude?.hot?.data??{};
@@ -239,23 +410,110 @@ function story(){
  document.getElementById('nx').onclick=()=>{hush();if(st.scene<scenes.length-1){st.scene++;story()}else setMode('quiz')};
 }
 
+const sayText=q=>{const s=q.q.replace(/___/g,'blank'),t=q.t||'mcq';
+ if(t==='mcq')return s+' '+q.a.join('. Or, ')+'?';
+ if(t==='tf')return s+(q.yn?' Yes, or no?':' True, or false?');
+ if(t==='fill')return s+' Choose from: '+q.box.join(', ')+'.';
+ if(t==='match')return s+' '+q.pairs.map(p=>p[0]).join('. ')+'.';
+ if(t==='multi')return s+' '+q.opts.join(', ')+'.';
+ if(t==='scramble')return s+' The letters are: '+q.letters.split('').join(', ')+'.';
+ if(t==='search')return s+' Find: '+q.words.join(', ')+'.';
+ return s};
+function makePad(el,o){
+ const c=document.createElement('canvas');el.appendChild(c);const ctx=c.getContext('2d');
+ let strokes=[],cur=null,tr=false,col=o.color||'#1d2a5a',W=0,H=0;const dpr=Math.min(2,window.devicePixelRatio||1);
+ const guides=()=>{if(!o.lines)return;const n=o.lines,rh=H/n;
+  for(let i=0;i<n;i++){const top=i*rh+rh*.2,base=i*rh+rh*.8,mid=(top+base)/2;
+   ctx.lineWidth=2;ctx.setLineDash([]);ctx.strokeStyle='#6c8ebf';ctx.beginPath();ctx.moveTo(10,top);ctx.lineTo(W-10,top);ctx.stroke();
+   ctx.strokeStyle='#e05d5d';ctx.beginPath();ctx.moveTo(10,base);ctx.lineTo(W-10,base);ctx.stroke();
+   ctx.lineWidth=1.5;ctx.setLineDash([8,8]);ctx.strokeStyle='#9fb3c8';ctx.beginPath();ctx.moveTo(10,mid);ctx.lineTo(W-10,mid);ctx.stroke();ctx.setLineDash([]);
+   const txt=(o.trace||[])[i];if(tr&&txt){let fs=(base-top)*.78;ctx.font=`600 ${fs}px "Baloo 2",sans-serif`;const mw=ctx.measureText(txt).width;if(mw>W-40){fs*=(W-40)/mw;ctx.font=`600 ${fs}px "Baloo 2",sans-serif`}
+    ctx.fillStyle='rgba(120,130,150,.35)';ctx.textBaseline='alphabetic';ctx.fillText(txt,20,base-2)}}};
+ const redraw=()=>{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);guides();ctx.lineCap='round';ctx.lineJoin='round';
+  for(const s of strokes){ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.beginPath();s.p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(s.p.length===1)ctx.lineTo(s.p[0][0]+.1,s.p[0][1]);ctx.stroke()}};
+ const size=()=>{const r=el.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';redraw()};
+ const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}cur={c:col,w:o.lines?4:7,p:[pos(e)]};strokes.push(cur);redraw()});
+ c.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pos(e));redraw()});
+ const end=()=>{cur=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ const ro=new ResizeObserver(size);ro.observe(el);size();
+ return{clear(){strokes=[];redraw()},undo(){strokes.pop();redraw()},trace(v){tr=v;redraw()},color(v){col=v},has(){return strokes.length>0}}}
+const RENDER={
+ mcq(q,w,h){const C=[].concat(q.c??0);
+  w.innerHTML=`<div class="opts">${q.a.map((a,k)=>`<div class="optw"><button class="opt" data-k="${k}">${q.ic?icon[q.ic[k]]:`<span class="l">${'ABCD'[k]}</span>`}<span>${a}</span></button><button class="spk" data-s="${k}" aria-label="Read this answer">${SPK}</button></div>`).join('')}</div>`;
+  w.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(q.a[+b.dataset.s]));
+  w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(h.isDone())return;const k=+b.dataset.k;if(C.includes(k)){b.classList.add('ok');h.win()}else{b.classList.add('no');b.disabled=true;h.miss()}})},
+ tf(q,w,h){RENDER.mcq({...q,a:q.yn?['Yes','No']:['True','False'],c:q.ans?0:1},w,h)},
+ fill(q,w,h){const ans=[].concat(q.ans);let i=0;const bl=main.querySelectorAll('.q .blank');
+  w.innerHTML=`<div class="wordbox">${q.box.map((b,k)=>`<button class="chip" data-k="${k}">${b}</button>`).join('')}</div>`;
+  w.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(h.isDone())return;const word=q.box[+b.dataset.k];
+   if(word===ans[i]){bl[i].textContent=word;bl[i].classList.add('filled');b.classList.add('used');i++;if(i===ans.length)h.win()}
+   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');h.miss()}})},
+ match(q,w,h){const n=q.pairs.length,pre=q.pre||0,R=shuffle(q.pairs.map((_,j)=>j).filter(j=>j>=pre));const cols=['#ffe08a','#bde8ff','#c8f0d0','#ffc9de','#e3d3f2','#ffd8b0'];let sel=null,got=pre;
+  w.innerHTML=`<p class="hint">Tap a box on the left, then the box on the right that finishes it.</p><div class="match"><div class="mcol">${q.pairs.map((p,i)=>`<button class="mi" data-i="${i}">${p[0]}</button>`).join('')}</div><div class="mcol">${q.pairs.slice(0,pre).map((p,j)=>`<button class="mr" data-j="${j}">${p[1]}</button>`).join('')}${R.map(j=>`<button class="mr" data-j="${j}">${q.pairs[j][1]}</button>`).join('')}</div></div>`;
+  const L=[...w.querySelectorAll('.mi')],Rb=[...w.querySelectorAll('.mr')];
+  const lock=(i)=>{const l=L[i],r=Rb.find(b=>+b.dataset.j===i);[l,r].forEach(b=>{b.classList.add('done');b.style.background=cols[i%cols.length];b.disabled=true})};
+  for(let i=0;i<pre;i++)lock(i);
+  L.forEach(b=>b.onclick=()=>{L.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i;speak(q.pairs[sel][0])});
+  Rb.forEach(b=>b.onclick=()=>{if(sel===null){h.soft('First tap a box on the left.');return}const j=+b.dataset.j;
+   if(j===sel){lock(j);sel=null;got++;if(got===n)h.win();else h.good()}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');h.miss()}})},
+ multi(q,w,h){const ok=new Set(q.ok);
+  w.innerHTML=`<div class="mgrid">${q.opts.map(o=>`<button class="chip mc" aria-pressed="false">${o}</button>`).join('')}</div><div class="tools"><button class="big" id="chk">Check</button></div>`;
+  const B=[...w.querySelectorAll('.mc')];B.forEach(b=>b.onclick=()=>{if(h.isDone())return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+  w.querySelector('#chk').onclick=()=>{if(h.isDone())return;const on=B.filter(b=>b.getAttribute('aria-pressed')==='true');const wrong=on.filter(b=>!ok.has(b.textContent));const missing=[...ok].filter(o=>!on.some(b=>b.textContent===o)).length;
+   if(!wrong.length&&!missing){on.forEach(b=>b.classList.add('ok'));h.win()}
+   else{wrong.forEach(b=>{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),900)});h.miss(wrong.length?'Not quite. The red ones are not right. Look again!':'Good so far! There are more to circle.')}}},
+ scramble(q,w,h){let got='';
+  w.innerHTML=`<div class="tiles">${q.letters.split('').map((l,k)=>`<button class="tile" data-k="${k}">${l}</button>`).join('')}</div><div class="slots">${q.ans.split('').map(()=>`<span class="slot"></span>`).join('')}</div><div class="tools"><button class="big ghost" id="clr">Start again</button></div>`;
+  const T_=[...w.querySelectorAll('.tile')],S=[...w.querySelectorAll('.slot')];
+  const reset=()=>{got='';T_.forEach(b=>b.disabled=false);S.forEach(s=>{s.textContent='';s.className='slot'})};
+  w.querySelector('#clr').onclick=()=>{if(!h.isDone())reset()};
+  T_.forEach(b=>b.onclick=()=>{if(h.isDone())return;S[got.length].textContent=b.textContent;got+=b.textContent;b.disabled=true;speak(b.textContent);
+   if(got.length===q.ans.length){if(got===q.ans){S.forEach(s=>s.classList.add('ok'));h.win()}else{S.forEach(s=>s.classList.add('no'));h.miss('Not quite. Try a different order!');setTimeout(reset,900)}}})},
+ search(q,w,h){const G=q.grid,N=G.length,M=G[0].length,found=new Set();let start=null;const cols=['#ffe08a','#bde8ff','#c8f0d0','#ffc9de','#e3d3f2','#ffd8b0','#d4f0f0'];
+  w.innerHTML=`<p class="hint">Tap the first letter of a word, then its last letter.</p><div class="ws"><div class="wsg" style="grid-template-columns:repeat(${M},1fr)">${G.map((r,i)=>r.split('').map((l,j)=>`<button class="wc" data-r="${i}" data-c="${j}">${l}</button>`).join('')).join('')}</div><div class="wsl">${q.words.map(x=>`<span class="chip" data-w="${x}">${x}</span>`).join('')}</div></div>`;
+  const cell=(r,c)=>w.querySelector(`.wc[data-r="${r}"][data-c="${c}"]`);
+  w.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{if(h.isDone())return;const r=+b.dataset.r,c=+b.dataset.c;
+   if(!start){start=[r,c];b.classList.add('sel');return}
+   const [r0,c0]=start;cell(r0,c0).classList.remove('sel');start=null;const dr=Math.sign(r-r0),dc=Math.sign(c-c0),len=Math.max(Math.abs(r-r0),Math.abs(c-c0))+1;
+   if(!(r===r0||c===c0||Math.abs(r-r0)===Math.abs(c-c0))||len<2){start=[r,c];b.classList.add('sel');return}
+   const cells=Array.from({length:len},(_,k)=>[r0+dr*k,c0+dc*k]);const word=cells.map(([a,d])=>G[a][d]).join('');const rev=[...word].reverse().join('');
+   const hit=q.words.find(x=>(x===word||x===rev)&&!found.has(x));
+   if(hit){found.add(hit);const col=cols[(found.size-1)%cols.length];cells.forEach(([a,d])=>{const e=cell(a,d);e.classList.add('found');e.style.background=col});const chip=w.querySelector(`.chip[data-w="${hit}"]`);chip.classList.add('used');chip.style.background=col;
+    if(found.size===q.words.length)h.win();else h.good('You found '+hit+'!')}
+   else h.soft('That is not one of the words. Try again!')})},
+ write(q,w,h){const hints=q.hints||[],trace=[].concat(q.trace||[]),lines=q.lines||trace.length||1;let k=0;
+  w.innerHTML=`<div class="tools"><button class="big say" id="hint">Hint</button><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><span style="flex:1"></span><button class="big" id="dn">I'm done</button></div><div class="hint" id="hb" hidden></div><div class="pad" style="height:${lines*140}px"></div>`;
+  const pad=makePad(w.querySelector('.pad'),{lines,trace}),hb=w.querySelector('#hb'),hb_=w.querySelector('#hint');
+  const addHint=t=>{hb.hidden=false;const p=document.createElement('p');p.textContent=t;hb.appendChild(p);speak(t)};
+  hb_.onclick=()=>{if(k<hints.length){addHint(hints[k]);k++}else if(trace.length&&k===hints.length){pad.trace(true);addHint('Trace the grey letters on the lines.');k++;hb_.disabled=true}else hb_.disabled=true;if(k>=hints.length+(trace.length?1:0))hb_.disabled=true};
+  w.querySelector('#undo').onclick=()=>pad.undo();w.querySelector('#clr').onclick=()=>pad.clear();
+  w.querySelector('#dn').onclick=()=>{if(h.isDone())return;if(!pad.has()){h.soft('Write your answer on the lines first.');return}h.win('Answer: '+(q.ans||trace.join(' '))+'. Ask a grown-up to check your writing.')}},
+ draw(q,w,h){const P=['#1d2a5a','#e63946','#ff8c42','#ffd166','#5fb336','#3a86d6','#9b5de5','#8a5a2b'];
+  w.innerHTML=`<div class="tools">${P.map((c,i)=>`<button class="sw${i?'':' on'}" data-c="${c}" style="background:${c}" aria-label="colour"></button>`).join('')}<span style="flex:1"></span><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><button class="big" id="dn">I'm done</button></div><div class="pad" style="height:320px"></div>`;
+  const pad=makePad(w.querySelector('.pad'),{lines:0});
+  w.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{w.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');pad.color(b.dataset.c)});
+  w.querySelector('#undo').onclick=()=>pad.undo();w.querySelector('#clr').onclick=()=>pad.clear();
+  w.querySelector('#dn').onclick=()=>{if(h.isDone())return;if(!pad.has()){h.soft('Draw your picture in the box first.');return}h.win('What a lovely picture! Allah (swt) created it.')}}
+};
 function quizView(){
  stop&&stop();stop=null;
- if(!st.order)st.order=quiz.map((q,i)=>({i,o:shuffle(q.a.map((_,k)=>k))}));
  if(st.qi>=quiz.length)return finish();
- const it=st.order[st.qi],q=quiz[it.i];st.tries=0;
- main.innerHTML=`<div class="qwrap"><div class="qtop"><span>Question ${st.qi+1} of ${quiz.length}</span><span class="stars" aria-label="${st.stars} stars">${'★'.repeat(st.stars)||'☆'}</span></div>
- <div style="display:grid;gap:14px;align-content:start"><p class="q">${q.q}</p><div class="opts">${it.o.map((k,n)=>`<div class="optw"><button class="opt" data-k="${k}">${q.ic?icon[q.ic[k]]:`<span class="l">${'ABC'[n]}</span>`}<span>${q.a[k]}</span></button><button class="spk" data-s="${k}" aria-label="Read this answer">${SPK}</button></div>`).join('')}</div><div class="fb" id="fb"></div></div>
- <div class="bar"><button class="big say" id="rd">Read question</button><button class="big ghost" id="auto">Auto read: ${st.auto?'On':'Off'}</button><span style="flex:1"></span><button class="big" id="nx" hidden>Next</button></div></div>`;
- const fb=document.getElementById('fb'),nx=document.getElementById('nx');
- const readQ=()=>speak(q.q.replace('...','blank')+' '+it.o.map(k=>q.a[k]).join('. Or, ')+'?');document.getElementById('rd').onclick=readQ;main.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(q.a[+b.dataset.s]));const au=document.getElementById('auto');au.onclick=()=>{st.auto=!st.auto;try{localStorage.setItem('autoRead',st.auto?'1':'0')}catch(e){}au.textContent='Auto read: '+(st.auto?'On':'Off');if(st.auto)readQ();else hush()};if(st.auto)setTimeout(readQ,250);
- main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-  if(!nx.hidden)return;const k=+b.dataset.k;
-  if(k===0){b.classList.add('ok');const first=st.tries===0;if(first)st.stars++;
-   fb.className='fb ok';fb.textContent=(first?'Great job! You got a star. ':'Yes, that\'s right! ')+q.why;speak((first?'Great job! ':'Yes! ')+q.why);
-   main.querySelector('.stars').textContent='★'.repeat(st.stars)||'☆';nx.hidden=false;nx.textContent=st.qi===quiz.length-1?'See my stars':'Next';nx.focus()}
-  else{st.tries++;b.classList.add('no');b.disabled=true;fb.className='fb no';fb.textContent='Nice try! Have another go.';speak('Nice try! Have another go.')}
- });
+ const q=quiz[st.qi],t=q.t||'mcq';st.tries=0;let done=false;
+ main.innerHTML=`<div class="qwrap"><div class="qtop"><span>${q.tag?`<b class="tag">${q.tag}</b> `:''}Question ${st.qi+1} of ${quiz.length}</span><span class="stars" aria-label="${st.stars} stars">${'★'.repeat(st.stars)||'☆'}</span></div>
+ <div class="qbody"><p class="q">${q.q.replace(/___/g,'<span class="blank">&nbsp;</span>')}</p><div id="w"></div><div class="fb" id="fb"></div></div>
+ <div class="bar"><button class="big say" id="rd">Read question</button><button class="big ghost" id="auto">Auto read: ${st.auto?'On':'Off'}</button><span style="flex:1"></span><button class="big" id="nx" hidden>${st.qi===quiz.length-1?'See my stars':'Next'}</button></div></div>`;
+ const w=document.getElementById('w'),fb=document.getElementById('fb'),nx=document.getElementById('nx');
+ const readQ=()=>speak(sayText(q));
+ const h={isDone:()=>done,
+  win(extra){if(done)return;done=true;const first=st.tries===0;if(first)st.stars++;fb.className='fb ok';const m=(first?'Great job! ':'Yes, that\'s right! ')+(extra||q.why||'');fb.textContent=m.replace('Great job! ','Great job! You got a star. ');speak(m);main.querySelector('.stars').textContent='★'.repeat(st.stars)||'☆';nx.hidden=false;nx.focus()},
+  miss(msg){st.tries++;fb.className='fb no';fb.textContent=msg||'Nice try! Have another go.';speak(fb.textContent)},
+  soft(msg){fb.className='fb no';fb.textContent=msg;speak(msg)},
+  good(msg){fb.className='fb ok';fb.textContent=msg||'Yes! Keep going.';speak(fb.textContent)}};
+ RENDER[t](q,w,h);
+ document.getElementById('rd').onclick=readQ;
+ const au=document.getElementById('auto');au.onclick=()=>{st.auto=!st.auto;try{localStorage.setItem('autoRead',st.auto?'1':'0')}catch(e){}au.textContent='Auto read: '+(st.auto?'On':'Off');if(st.auto)readQ();else hush()};
+ if(st.auto)setTimeout(readQ,250);
  nx.onclick=()=>{hush();st.qi++;quizView()};
 }
 
@@ -263,7 +521,7 @@ function finish(){
  const n=st.stars,tot=quiz.length,msg=n===tot?'MashaAllah! A perfect score!':n>=tot*.7?'MashaAllah! Super work!':'Good effort! Watch the story again and try once more.';
  main.innerHTML=`<div class="stage" style="aspect-ratio:auto;width:100%"><div class="done"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(tot-n)}</div><p class="q">${msg}</p><p style="margin:0;font-size:22px;font-weight:700">You got ${n} of ${tot} right on the first try.</p><div class="bar" style="justify-content:center"><button class="big ghost" id="story">Watch the story</button><button class="big" id="again">Play again</button></div></div></div>`;
  speak(msg+' You got '+n+' out of '+tot+'.');
- document.getElementById('again').onclick=()=>{hush();st.qi=0;st.stars=0;st.order=null;quizView()};
+ document.getElementById('again').onclick=()=>{hush();st.qi=0;st.stars=0;quizView()};
  document.getElementById('story').onclick=()=>{hush();st.scene=0;setMode('story')};
 }
 
