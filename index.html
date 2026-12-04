@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>IslamicStudies</title>
+</head><body>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, children 5-7, warm and calm
+   IDEA a mosque courtyard at dusk: lanterns hang over doors that open into each level
+   PICTURE a wide dusk skyline with domes, minarets, crescent and hanging lanterns
+   COLOUR deep teal sky, cream ground, sun-gold, rose and leaf as level colours
+   TYPE Baloo 2 rounded for everything, Amiri for Arabic
+   LAYOUT scene band on top with title, then big tap cards; phone stacks cards */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#0f2326);--ink:light-dark(#1f2a2c,#f3eee2);--muted:light-dark(#5b6b6d,#b8c4c2);--card:light-dark(#ffffff,#183337);--edge:light-dark(#eadfc9,#2b4a4e);--sky1:#0e5a63;--sky2:#2b8f8a;--gold:#f6b93b;--rose:#e85d75;--leaf:#3aa76d;--sea:#3b82c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-block:28px 150px}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.brand .ar{font-family:Amiri,serif;font-size:clamp(26px,4vw,36px);color:var(--gold)}
+.hero p{margin:6px 0 0;font-size:20px;max-width:30em;color:#e6f4f1}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.crumbs a{color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px;text-decoration:none;font-weight:700;font-size:16px}
+.crumbs a:hover{background:rgba(255,255,255,.3)}
+main .wrap{padding-block:28px 48px;margin-top:-110px;position:relative}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.tile{display:flex;flex-direction:column;gap:6px;background:var(--card);border:3px solid var(--edge);border-radius:28px;padding:22px;text-decoration:none;color:inherit;position:relative;min-height:220px;transition:transform .15s,border-color .15s;cursor:pointer}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:var(--c);outline:none}
+.tile:active{transform:translateY(0)}
+.tile .badge{width:84px;height:84px;border-radius:24px;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px;line-height:1}
+.tile h3{font-size:32px;margin:6px 0 0;line-height:1.1}
+.tile p{margin:0;color:var(--muted)}
+.tile .go{margin-top:auto;font-weight:800;color:var(--c)}
+.tile.soon .badge{filter:saturate(.6)}
+.tile.soon .go{color:var(--muted)}
+.white{background:var(--card);border:3px solid var(--edge);border-radius:28px;padding:22px}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.chapters a,.chapters .off{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:20px;border:3px solid var(--edge);background:var(--card);text-decoration:none;color:inherit}
+.chapters a:hover,.chapters a:focus-visible{border-color:var(--c);outline:none}
+.num{flex:none;width:56px;height:56px;border-radius:18px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px}
+.chapters b{display:block;font-size:22px;line-height:1.2}
+.chapters small{color:var(--muted);font-size:15px}
+.chapters .off{opacity:.7}
+.chapters .off .num{background:var(--edge);color:var(--muted)}
+.arrow{margin-left:auto;font-weight:800;color:var(--c);white-space:nowrap}
+.empty{text-align:center;padding:36px 20px}
+.empty svg{width:140px;height:140px}
+.empty h2{margin-top:8px}
+.back{display:inline-block;margin-bottom:16px;font-weight:800;color:var(--sky1);text-decoration:none;font-size:18px}
+:root[data-theme=dark] .back{color:#7fd1c7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:#7fd1c7}}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:0 16px 32px}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lantern{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.lantern{animation:none}.tile{transition:none}}
+@media(max-width:600px){.hero .wrap{padding-bottom:130px}.tile{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}.tile .badge{width:64px;height:64px;font-size:24px}.tile h3{font-size:28px;margin:0}.tile p{flex-basis:100%}}
+</style>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="star"><path d="M0-6L1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" fill="#fff"/></g>
+      <g id="lan"><line x1="0" y1="0" x2="0" y2="40" stroke="#f3d27a" stroke-width="2"/><path d="M-12 40h24l-4 8h-16z" fill="#c98a1a"/><rect x="-14" y="48" width="28" height="36" rx="8" fill="#f6b93b"/><rect x="-8" y="54" width="16" height="24" rx="5" fill="#fff3c4"/><path d="M-12 84h24l-6 8h-12z" fill="#c98a1a"/></g>
+    </defs>
+    <g opacity=".9" id="stars"></g>
+    <path d="M1010 70a38 38 0 1 0 30 62a30 30 0 1 1-30-62z" fill="#ffe7a3"/>
+    <g fill="#0b4950" opacity=".55">
+      <rect x="60" y="230" width="22" height="190"/><path d="M71 196l14 34H57z"/>
+      <path d="M150 420V300a70 70 0 0 1 140 0v120z"/>
+      <rect x="880" y="250" width="20" height="170"/><path d="M890 218l13 32h-26z"/>
+      <path d="M960 420V320a55 55 0 0 1 110 0v100z"/>
+    </g>
+    <g fill="#08393f">
+      <rect x="420" y="300" width="360" height="120"/>
+      <path d="M480 300a120 120 0 0 1 240 0z"/>
+      <path d="M600 160v20" stroke="#08393f" stroke-width="4"/>
+      <path d="M600 150a8 8 0 1 0 6 13a6 6 0 1 1-6-13z" fill="#f6b93b"/>
+      <rect x="360" y="200" width="26" height="220"/><path d="M373 160l17 40h-34z"/><rect x="354" y="236" width="38" height="8"/>
+      <rect x="814" y="200" width="26" height="220"/><path d="M827 160l17 40h-34z"/><rect x="808" y="236" width="38" height="8"/>
+      <path d="M560 420v-60a40 40 0 0 1 80 0v60z" fill="#f6b93b" opacity=".85"/>
+      <path d="M460 420v-40a22 22 0 0 1 44 0v40zM696 420v-40a22 22 0 0 1 44 0v40z" fill="#f6b93b" opacity=".55"/>
+    </g>
+    <use href="#lan" x="250" y="0" class="lantern"/>
+    <use href="#lan" x="1120" y="0" class="lantern" style="animation-delay:-1.5s"/>
+    <use href="#lan" x="700" y="-10" class="lantern" style="animation-delay:-2.6s"/>
+  </svg>
+  <div class="wrap">
+    <div class="brand"><h1>IslamicStudies</h1><span class="ar" lang="ar">بِسْمِ ٱللَّٰهِ</span></div>
+    <p id="tagline">Learn, watch and play. Pick your level to start.</p>
+    <nav class="crumbs" id="crumbs"></nav>
+  </div>
+</header>
+
+<main><div class="wrap" id="view"></div></main>
+<footer>Made with love for young learners</footer>
+
+<script>
+{
+/* To add a chapter: put its artifact link in url. Leave url empty to show it as coming soon. */
+const LEVELS = [
+  {id:'pre-l1', name:'Pre-L1', badge:'P', color:'var(--leaf)', blurb:'First steps for our youngest learners.'},
+  {id:'l1', name:'L1', badge:'1', color:'var(--sea)', blurb:'Level 1 lessons and quizzes.'},
+  {id:'l2', name:'L2', badge:'2', color:'var(--rose)', blurb:'Level 2 chapters and surahs.', open:true}
+];
+const L2_STUDY = [
+  {n:1, title:'Allah (swt): Our Creator', url:'chapters/chapter1.html'},
+  {n:2, title:'How Does Allah (swt) Create?', url:'chapters/chapter2.html'},
+  {n:3, title:'What Does Allah (swt) Do?', url:'chapters/chapter3.html'},
+  {n:4, title:'Allah (swt): What Does He Not Do?', url:'chapters/chapter4.html'},
+  {n:5, title:"The Qur'an", url:'chapters/chapter5.html'},
+  {n:6, title:'Hadith and Sunnah', url:'chapters/chapter6.html'}
+];
+const L2_SURAH = [];
+
+const view = document.getElementById('view');
+const crumbs = document.getElementById('crumbs');
+const tagline = document.getElementById('tagline');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const starBox = document.getElementById('stars');
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+starBox.innerHTML = Array.from({length:36}, () => `<use href="#star" transform="translate(${(rnd()*1200)|0} ${(rnd()*200)|0}) scale(${(.4+rnd()*.8).toFixed(2)})"/>`).join('');
+
+const moon = c => `<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="${c}" opacity=".15"/><path d="M78 30a40 40 0 1 0 32 64a32 32 0 1 1-32-64z" fill="var(--gold)"/><use href="#star" transform="translate(100 44) scale(1.4)" style="fill:var(--gold)"/></svg>`;
+
+const setCrumbs = list => { crumbs.innerHTML = list.map(([h,t]) => `<a href="#${h}">${esc(t)}</a>`).join(''); };
+
+function home(){
+  tagline.textContent = 'Learn, watch and play. Pick your level to start.';
+  setCrumbs([]);
+  view.innerHTML = `<div class="grid">${LEVELS.map(l => `
+    <a class="tile${l.open?'':' soon'}" href="#${l.id}" style="--c:${l.color}">
+      <span class="badge">${esc(l.badge)}</span>
+      <h3>${esc(l.name)}</h3>
+      <p>${esc(l.blurb)}</p>
+      <span class="go">${l.open ? 'Open level →' : 'Coming soon'}</span>
+    </a>`).join('')}</div>`;
+}
+
+function soon(level){
+  tagline.textContent = level.name + ' is on its way.';
+  setCrumbs([['','Home']]);
+  view.innerHTML = `<div class="white empty" style="--c:${level.color}">${moon(level.color)}<h2>${esc(level.name)} is coming soon</h2><p class="lead">New lessons are being made. Please check back, in shaa Allah!</p></div>`;
+}
+
+function l2(){
+  tagline.textContent = 'Level 2. What would you like to learn today?';
+  setCrumbs([['','Home']]);
+  const ready = L2_STUDY.filter(c => c.url).length;
+  view.innerHTML = `<div class="grid">
+    <a class="tile" href="#l2-study" style="--c:var(--sky1)"><span class="badge" lang="ar" style="font-family:Amiri,serif;font-size:34px">ٱللَّٰه</span><h3>Islamic Study</h3><p>Watch the story, then try the quiz.</p><span class="go">${ready} chapter${ready===1?'':'s'} ready →</span></a>
+    <a class="tile" href="#l2-surah" style="--c:#c98a1a"><span class="badge" lang="ar" style="font-family:Amiri,serif;font-size:30px">سُورَة</span><h3>Surah</h3><p>Listen, learn and remember.</p><span class="go">${L2_SURAH.length ? 'Open →' : 'Coming soon'}</span></a>
+  </div>`;
+}
+
+function chapterList(title, list, color, emptyText){
+  setCrumbs([['','Home'],['l2','Level 2']]);
+  tagline.textContent = 'Level 2 · ' + title;
+  const rows = list.map(c => c.url
+    ? `<li><a href="${esc(c.url)}" style="--c:${color}"><span class="num">${c.n}</span><span><b>${esc(c.title)}</b><small>Story and quiz</small></span><span class="arrow">Start →</span></a></li>`
+    : `<li><div class="off"><span class="num">${c.n}</span><span><b>${esc(c.title)}</b><small>Coming soon</small></span></div></li>`).join('');
+  view.innerHTML = `<div class="white" style="--c:${color}"><h2>${esc(title)}</h2>
+    ${list.length ? `<p class="lead">Tap a chapter to open it.</p><ul class="chapters">${rows}</ul>` : `<div class="empty">${moon(color)}<p class="lead">${esc(emptyText)}</p></div>`}</div>`;
+}
+
+function route(){
+  const h = location.hash.replace('#','');
+  const lvl = LEVELS.find(l => l.id === h);
+  if (h === 'l2') l2();
+  else if (h === 'l2-study') chapterList('Islamic Study', L2_STUDY, 'var(--sky1)', 'Chapters are coming soon.');
+  else if (h === 'l2-surah') chapterList('Surah', L2_SURAH, '#c98a1a', 'Surahs are coming soon, in shaa Allah.');
+  else if (lvl) soon(lvl);
+  else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+
+</body></html>
