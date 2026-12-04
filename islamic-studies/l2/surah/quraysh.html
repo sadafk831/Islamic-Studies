@@ -448,17 +448,24 @@ render();
 
 <script>
 /* Questions: one at a time, multiple choice, read aloud */
-var KQ = {"qs": [{"q": "Where did our Prophet (SAW) live?", "o": ["Makkah", "Egypt", "Yemen"], "a": "Makkah"}, {"q": "What is the tribal name (greater family name) of our Prophet?", "o": ["Quraysh", "Abraha", "Ababeel"], "a": "Quraysh"}, {"q": "Who is the Lord of the Kaaba?", "o": ["Allah", "The king", "The people of Makkah"], "a": "Allah"}, {"q": "Allah protected the people of Quraysh in 2 seasons. What are they?", "o": ["Summer and winter", "Spring and autumn", "Rain and snow"], "a": "Summer and winter"}, {"q": "Who fed the people of Quraysh when they were hungry, and gave them protection?", "o": ["Allah", "The king", "The elephants"], "a": "Allah"}], "lesson": "Like how Allah protected the people of Quraysh in summer and winter, He protects us in all 4 seasons. We should be thankful for the favors He gave us and continue to worship Him."};
+var KQ = {"qs": [{"q": "Where did our Prophet (SAW) live?", "o": ["Makkah", "Egypt", "Yemen"], "a": "Makkah", "order": [1, 0, 2], "audio": ["audio/quraysh-q1.mp3", "audio/quraysh-a1.mp3"]}, {"q": "What is the tribal name (greater family name) of our Prophet?", "o": ["Quraysh", "Abraha", "Ababeel"], "a": "Quraysh", "order": [1, 2, 0], "audio": ["audio/quraysh-q2.mp3", "audio/quraysh-a2.mp3"]}, {"q": "Who is the Lord of the Kaaba?", "o": ["Allah", "The king", "The people of Makkah"], "a": "Allah", "order": [0, 1, 2], "audio": ["audio/quraysh-q3.mp3", "audio/quraysh-a3.mp3"]}, {"q": "Allah protected the people of Quraysh in 2 seasons. What are they?", "o": ["Summer and winter", "Spring and autumn", "Rain and snow"], "a": "Summer and winter", "order": [1, 0, 2], "audio": ["audio/quraysh-q4.mp3", "audio/quraysh-a4.mp3"]}, {"q": "Who fed the people of Quraysh when they were hungry, and gave them protection?", "o": ["Allah", "The king", "The elephants"], "a": "Allah", "order": [1, 2, 0], "audio": ["audio/quraysh-q5.mp3", "audio/quraysh-a5.mp3"]}], "lesson": "Like how Allah protected the people of Quraysh in summer and winter, He protects us in all 4 seasons. We should be thankful for the favors He gave us and continue to worship Him.", "done": "audio/quraysh-done.mp3", "try": "audio/try-again.mp3"};
 (function(){
   var qi = 0, tries = 0, order = [];
   var syn = window.speechSynthesis, mute = false;
   try { mute = localStorage.getItem('kqMute') === '1'; } catch(e){}
-  function speak(t, force){ try { if (!syn || (mute && !force)) return; syn.cancel(); t = t.replace(/\(SAW\)/g, ', peace be upon him,'); var u = new SpeechSynthesisUtterance(t); u.rate = 0.9; u.lang = 'en-US'; syn.speak(u); } catch(e){} }
-  function hush(){ try { syn && syn.cancel(); } catch(e){} }
+  var au = new Audio();
+  function speakTTS(t){ try { if (!syn) return; syn.cancel(); t = t.replace(/\(SAW\)/g, ', peace be upon him,'); var u = new SpeechSynthesisUtterance(t); u.rate = 0.9; u.lang = 'en-US'; syn.speak(u); } catch(e){} }
+  function speak(t, force, src){
+    if (mute && !force) return;
+    hush();
+    if (src) { au.src = src; var p = au.play(); if (p && p.catch) p.catch(function(){ speakTTS(t); }); au.onerror = function(){ speakTTS(t); }; }
+    else speakTTS(t);
+  }
+  function hush(){ try { au.pause(); au.onerror = null; } catch(e){} try { syn && syn.cancel(); } catch(e){} }
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function shuffle(n){ var a = []; for (var k = 0; k < n; k++) a.push(k); for (var k = n - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function prog(){ var h = '<div class="prog">'; for (var k = 0; k < KQ.qs.length; k++) h += '<i class="' + (k < qi ? 'd' : k === qi ? 'on' : '') + '"></i>'; return h + '</div>'; }
-  function readQ(force){ var q = KQ.qs[qi], t = q.q + ' '; order.forEach(function(o, k){ t += 'ABC'[k] + '. ' + q.o[o] + '. '; }); speak(t, force); }
+  function readQ(force){ var q = KQ.qs[qi], t = q.q + ' '; order.forEach(function(o, k){ t += 'ABC'[k] + '. ' + q.o[o] + '. '; }); speak(t, force, q.audio && q.audio[0]); }
   function show(){
     var box = document.getElementById('kq'); if (!box) return;
     if (qi >= KQ.qs.length) {
@@ -466,10 +473,10 @@ var KQ = {"qs": [{"q": "Where did our Prophet (SAW) live?", "o": ["Makkah", "Egy
         (KQ.lesson ? '<div class="lesson"><b>Lesson learned</b><br>' + esc(KQ.lesson) + '</div>' : '') +
         '<button class="go" id="kqagain">Start again</button></div>';
       document.getElementById('kqagain').onclick = function(){ qi = 0; show(); };
-      speak('All done! Masha Allah. ' + (KQ.lesson ? 'Lesson learned. ' + KQ.lesson : ''));
+      speak('All done! Masha Allah. ' + (KQ.lesson ? 'Lesson learned. ' + KQ.lesson : ''), false, KQ.done);
       return;
     }
-    var q = KQ.qs[qi]; tries = 0; order = shuffle(q.o.length);
+    var q = KQ.qs[qi]; tries = 0; order = q.order || shuffle(q.o.length);
     var h = '<div class="kq"><div class="top"><span>Question ' + (qi + 1) + ' of ' + KQ.qs.length + '</span><span class="btns"><button class="say" id="kqmute"></button><button class="say" id="kqsay">&#8635; Read again</button></span></div>' +
       '<div class="qtext">' + esc(q.q) + '</div>';
     order.forEach(function(o, k){ h += '<button class="opt" data-o="' + o + '"><span class="l">' + 'ABC'[k] + '</span><span>' + esc(q.o[o]) + '</span></button>'; });
@@ -489,11 +496,11 @@ var KQ = {"qs": [{"q": "Where did our Prophet (SAW) live?", "o": ["Makkah", "Egy
       document.querySelectorAll('#kq .opt').forEach(function(x){ x.disabled = true; });
       fb.innerHTML = '<div class="fb ok"><b>Yes, well done!</b> ' + esc(q.a) + '</div><button class="go" id="kqnext">' + (qi + 1 < KQ.qs.length ? 'Next question &rarr;' : 'Finish') + '</button>';
       document.getElementById('kqnext').onclick = function(){ qi++; show(); };
-      speak('Yes, well done! ' + q.a);
+      speak('Yes, well done! ' + q.a, false, q.audio && q.audio[1]);
     } else {
       b.classList.add('bad'); b.disabled = true; tries++;
       fb.innerHTML = '<div class="fb try"><b>Not quite.</b> Try again!</div>';
-      speak('Not quite. Try again!');
+      speak('Not quite. Try again!', false, KQ.try);
     }
   }
   var r2 = render;
