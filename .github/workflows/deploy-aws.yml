@@ -2,7 +2,7 @@ name: Deploy to AWS Amplify
 
 # Every push to master publishes the site to AWS Amplify Hosting.
 # Uses the IAM role IslamicStudiesGitHubDeploy (GitHub OIDC, master branch only,
-# limited to deploying this one Amplify app). Repo variables of the same names override these.
+# limited to deploying the islamic-studies site). Repo variables of the same names override these.
 on:
   push:
     branches: [master]
@@ -21,14 +21,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
-      APP_ID: ${{ vars.AMPLIFY_APP_ID || 'd2jzz0b71811c9' }}
-      BRANCH: master
+      APP_ID: ${{ vars.AMPLIFY_APP_ID || 'dzpes5yw4slhv' }}
+      BRANCH: islamic-studies  # Amplify branch (site) name
     steps:
       - uses: actions/checkout@v4
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN || 'arn:aws:iam::613960536493:role/IslamicStudiesGitHubDeploy' }}
+          role-to-assume: ${{ vars.AWS_ROLE_ARN || 'arn:aws:iam::605493222892:role/IslamicStudiesGitHubDeploy' }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Zip the site
