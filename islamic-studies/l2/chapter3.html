@@ -434,6 +434,7 @@ const sayText=q=>{const s=q.q.replace(/___/g,'blank'),t=q.t||'mcq';
  if(t==='fill')return s+' Choose from: '+q.box.join(', ')+'.';
  if(t==='match')return s+' '+q.pairs.map(p=>p[0]).join('. ')+'.';
  if(t==='multi')return s+' '+q.opts.join(', ')+'.';
+ if(t==='write'&&q.opts)return s+' '+q.opts.join('. Or, ')+'?';
  if(t==='scramble')return s+' The letters are: '+q.letters.split('').join(', ')+'.';
  if(t==='search')return s+' Find: '+q.words.join(', ')+'.';
  return s};
@@ -500,13 +501,19 @@ const RENDER={
    if(hit){found.add(hit);const col=cols[(found.size-1)%cols.length];cells.forEach(([a,d])=>{const e=cell(a,d);e.classList.add('found');e.style.background=col});const chip=w.querySelector(`.chip[data-w="${hit}"]`);chip.classList.add('used');chip.style.background=col;
     if(found.size===q.words.length)h.win();else h.good('You found '+hit+'!')}
    else h.soft('That is not one of the words. Try again!')})},
- write(q,w,h){const hints=q.hints||[],trace=[].concat(q.trace||[]),lines=q.lines||trace.length||1;let k=0;
-  w.innerHTML=`<div class="tools"><button class="big say" id="hint">Hint</button><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><span style="flex:1"></span><button class="big" id="dn">I'm done</button></div><div class="hint" id="hb" hidden></div><div class="pad" style="height:${lines*140}px"></div>`;
-  const pad=makePad(w.querySelector('.pad'),{lines,trace}),hb=w.querySelector('#hb'),hb_=w.querySelector('#hint');
-  const addHint=t=>{hb.hidden=false;const p=document.createElement('p');p.textContent=t;hb.appendChild(p);speak(t)};
-  hb_.onclick=()=>{if(k<hints.length){addHint(hints[k]);k++}else if(trace.length&&k===hints.length){pad.trace(true);addHint('Trace the grey letters on the lines.');k++;hb_.disabled=true}else hb_.disabled=true;if(k>=hints.length+(trace.length?1:0))hb_.disabled=true};
-  w.querySelector('#undo').onclick=()=>pad.undo();w.querySelector('#clr').onclick=()=>pad.clear();
-  w.querySelector('#dn').onclick=()=>{if(h.isDone())return;if(!pad.has()){h.soft('Write your answer on the lines first.');return}h.win('Answer: '+(q.ans||trace.join(' '))+'. Ask a grown-up to check your writing.')}},
+ write(q,w,h){const trace=[].concat(q.trace||[]),lines=q.lines||trace.length||1,ans=q.ans||trace.join(' ');
+  const padHTML=`<div id="wr" hidden><p class="hint">Now write the answer on the lines.</p><div class="tools"><button class="big say" id="tr">Show letters to trace</button><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><span style="flex:1"></span><button class="big" id="dn">I'm done</button></div><div class="pad" style="height:${lines*140}px"></div></div>`;
+  if(q.opts){const C=q.c??0;
+   w.innerHTML=`<div class="opts" id="wo">${q.opts.map((a,k)=>`<div class="optw"><button class="opt" data-k="${k}"><span class="l">${'ABCD'[k]}</span><span>${a}</span></button><button class="spk" data-s="${k}" aria-label="Read this answer">${SPK}</button></div>`).join('')}</div>${padHTML}`;
+   w.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(q.opts[+b.dataset.s]));
+   w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(h.isDone()||!w.querySelector('#wr').hidden)return;const k=+b.dataset.k;
+    if(k===C){b.classList.add('ok');w.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.disabled=true});h.good('Yes! Now write it on the lines.');openPad()}else{b.classList.add('no');b.disabled=true;h.miss()}});
+  }else{w.innerHTML=padHTML;setTimeout(openPad,0)}
+  function openPad(){const wr=w.querySelector('#wr');wr.hidden=false;const pad=makePad(wr.querySelector('.pad'),{lines,trace});const tb=wr.querySelector('#tr');
+   tb.onclick=()=>{pad.trace(true);tb.disabled=true;speak('Trace the grey letters on the lines.')};if(!trace.length)tb.hidden=true;
+   wr.querySelector('#undo').onclick=()=>pad.undo();wr.querySelector('#clr').onclick=()=>pad.clear();
+   wr.querySelector('#dn').onclick=()=>{if(h.isDone())return;if(!pad.has()){h.soft('Write your answer on the lines first.');return}h.win('You wrote: '+ans+'.')};
+   wr.scrollIntoView({behavior:'smooth',block:'nearest'})}},
  draw(q,w,h){const P=['#1d2a5a','#e63946','#ff8c42','#ffd166','#5fb336','#3a86d6','#9b5de5','#8a5a2b'];
   w.innerHTML=`<div class="tools">${P.map((c,i)=>`<button class="sw${i?'':' on'}" data-c="${c}" style="background:${c}" aria-label="colour"></button>`).join('')}<span style="flex:1"></span><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><button class="big" id="dn">I'm done</button></div><div class="pad" style="height:320px"></div>`;
   const pad=makePad(w.querySelector('.pad'),{lines:0});
