@@ -120,7 +120,12 @@ const L2_STUDY = [
   {n:5, title:"The Qur'an", url:'islamic-studies/l2/chapter5.html'},
   {n:6, title:'Hadith and Sunnah', url:'islamic-studies/l2/chapter6.html'}
 ];
-const L2_SURAH = [];
+const L2_SURAH = [
+  {n:103, title:'Surah Al-Asr', url:'islamic-studies/l2/surah/al-asr.html', sub:'Ayah by ayah'},
+  {n:105, title:'Surah Al-Fil', url:'islamic-studies/l2/surah/al-fil.html', sub:'Ayah by ayah'},
+  {n:106, title:'Surah Quraysh', url:'islamic-studies/l2/surah/quraysh.html', sub:'Ayah by ayah'},
+  {n:107, title:"Surah Al-Ma'un", url:'islamic-studies/l2/surah/al-maun.html', sub:'Ayah by ayah'}
+];
 
 const view = document.getElementById('view');
 const crumbs = document.getElementById('crumbs');
@@ -167,10 +172,10 @@ function chapterList(title, list, color, emptyText){
   setCrumbs([['','Home'],['l2','Level 2']]);
   tagline.textContent = 'Level 2 · ' + title;
   const rows = list.map(c => c.url
-    ? `<li><a href="${esc(c.url)}" style="--c:${color}"><span class="num">${c.n}</span><span><b>${esc(c.title)}</b><small>Story and quiz</small></span><span class="arrow">Start →</span></a></li>`
+    ? `<li><a href="${esc(c.url)}" style="--c:${color}"><span class="num">${c.n}</span><span><b>${esc(c.title)}</b><small>${esc(c.sub || 'Story and quiz')}</small></span><span class="arrow">Start →</span></a></li>`
     : `<li><div class="off"><span class="num">${c.n}</span><span><b>${esc(c.title)}</b><small>Coming soon</small></span></div></li>`).join('');
   view.innerHTML = `<div class="white" style="--c:${color}"><h2>${esc(title)}</h2>
-    ${list.length ? `<p class="lead">Tap a chapter to open it.</p><ul class="chapters">${rows}</ul>` : `<div class="empty">${moon(color)}<p class="lead">${esc(emptyText)}</p></div>`}</div>`;
+    ${list.length ? `<p class="lead">Tap one to open it.</p><ul class="chapters">${rows}</ul>` : `<div class="empty">${moon(color)}<p class="lead">${esc(emptyText)}</p></div>`}</div>`;
 }
 
 function route(){
