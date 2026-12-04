@@ -1,10 +1,8 @@
 name: Deploy to AWS Amplify
 
 # Every push to main publishes the site to AWS Amplify Hosting.
-# Setup (once): in Settings > Secrets and variables > Actions > Variables, add
-#   AWS_ROLE_ARN    IAM role that trusts GitHub OIDC for this repo and may call amplify:CreateDeployment/StartDeployment
-#   AMPLIFY_APP_ID  the Amplify app id (a manual-deploy app with a "main" branch)
-#   AWS_REGION      optional, defaults to us-east-1
+# Uses the IAM role IslamicStudiesGitHubDeploy (GitHub OIDC, main branch only,
+# limited to deploying this one Amplify app). Repo variables of the same names override these.
 on:
   push:
     branches: [main]
@@ -21,17 +19,16 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: ${{ vars.AWS_ROLE_ARN != '' && vars.AMPLIFY_APP_ID != '' }}
     env:
       AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
-      APP_ID: ${{ vars.AMPLIFY_APP_ID }}
+      APP_ID: ${{ vars.AMPLIFY_APP_ID || 'd2jzz0b71811c9' }}
       BRANCH: main
     steps:
       - uses: actions/checkout@v4
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_ROLE_ARN || 'arn:aws:iam::613960536493:role/IslamicStudiesGitHubDeploy' }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Zip the site
@@ -51,5 +48,6 @@ jobs:
             case "$status" in SUCCEED) break ;; FAILED|CANCELLED) exit 1 ;; esac
             sleep 5
           done
+          [ "$status" = SUCCEED ] || { echo "Timed out waiting for deployment"; exit 1; }
           domain=$(aws amplify get-app --app-id "$APP_ID" --query app.defaultDomain --output text)
           echo "Live at https://$BRANCH.$domain" | tee -a "$GITHUB_STEP_SUMMARY"
