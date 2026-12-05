@@ -453,14 +453,13 @@ const sayText=q=>{const s=q.q.replace(/___/g,'blank'),t=q.t||'mcq';
  return s};
 function makePad(el,o){
  const c=document.createElement('canvas');el.appendChild(c);const ctx=c.getContext('2d');
- let strokes=[],cur=null,tr=false,col=o.color||'#1d2a5a',W=0,H=0;const dpr=Math.min(2,window.devicePixelRatio||1);
+ let strokes=[],cur=null,tr=!!(o.trace&&o.trace.length),col=o.color||'#1d2a5a',W=0,H=0;const dpr=Math.min(2,window.devicePixelRatio||1);
  const guides=()=>{if(!o.lines)return;const n=o.lines,rh=H/n;
   for(let i=0;i<n;i++){const top=i*rh+rh*.2,base=i*rh+rh*.8,mid=(top+base)/2;
-   ctx.lineWidth=2;ctx.setLineDash([]);ctx.strokeStyle='#6c8ebf';ctx.beginPath();ctx.moveTo(10,top);ctx.lineTo(W-10,top);ctx.stroke();
-   ctx.strokeStyle='#e05d5d';ctx.beginPath();ctx.moveTo(10,base);ctx.lineTo(W-10,base);ctx.stroke();
-   ctx.lineWidth=1.5;ctx.setLineDash([8,8]);ctx.strokeStyle='#9fb3c8';ctx.beginPath();ctx.moveTo(10,mid);ctx.lineTo(W-10,mid);ctx.stroke();ctx.setLineDash([]);
-   const txt=(o.trace||[])[i];if(tr&&txt){let fs=(base-top)*.78;ctx.font=`600 ${fs}px "Baloo 2",sans-serif`;const mw=ctx.measureText(txt).width;if(mw>W-40){fs*=(W-40)/mw;ctx.font=`600 ${fs}px "Baloo 2",sans-serif`}
-    ctx.fillStyle='rgba(120,130,150,.35)';ctx.textBaseline='alphabetic';ctx.fillText(txt,20,base-2)}}};
+   ctx.lineWidth=2.5;ctx.setLineDash([]);ctx.strokeStyle='#3f5f8f';ctx.beginPath();ctx.moveTo(10,top);ctx.lineTo(W-10,top);ctx.moveTo(10,base);ctx.lineTo(W-10,base);ctx.stroke();
+   ctx.lineWidth=2;ctx.setLineDash([12,9]);ctx.strokeStyle='#8aa4c8';ctx.beginPath();ctx.moveTo(10,mid);ctx.lineTo(W-10,mid);ctx.stroke();ctx.setLineDash([]);
+   const txt=(o.trace||[])[i];if(tr&&txt){let fs=(base-top);ctx.font=`600 ${fs}px "Baloo 2",sans-serif`;const ca=ctx.measureText('H').actualBoundingBoxAscent,xa=ctx.measureText('x').actualBoundingBoxAscent;if(ca>0&&xa>0){fs*=Math.min((base-top)/ca,(base-mid)/xa);ctx.font=`600 ${fs}px "Baloo 2",sans-serif`}const mw=ctx.measureText(txt).width;if(mw>W-40){fs*=(W-40)/mw;ctx.font=`600 ${fs}px "Baloo 2",sans-serif`}
+    ctx.fillStyle='rgba(110,120,140,.42)';ctx.textBaseline='alphabetic';ctx.fillText(txt,20,base)}}};
  const redraw=()=>{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);guides();ctx.lineCap='round';ctx.lineJoin='round';
   for(const s of strokes){ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.beginPath();s.p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(s.p.length===1)ctx.lineTo(s.p[0][0]+.1,s.p[0][1]);ctx.stroke()}};
  const size=()=>{const r=el.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';redraw()};
@@ -515,7 +514,7 @@ const RENDER={
     if(found.size===q.words.length)h.win();else h.good('You found '+hit+'!')}
    else h.soft('That is not one of the words. Try again!')})},
  write(q,w,h){const trace=[].concat(q.trace||[]),lines=q.lines||trace.length||1,ans=q.ans||trace.join(' ');
-  const padHTML=`<div id="wr" hidden><p class="hint">Now write the answer on the lines.</p><div class="tools"><button class="big say" id="tr">Show letters to trace</button><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><span style="flex:1"></span><button class="big" id="dn">I'm done</button></div><div class="pad" style="height:${lines*140}px"></div></div>`;
+  const padHTML=`<div id="wr" hidden><p class="hint">Trace the grey letters on the lines.</p><div class="tools"><button class="big say" id="tr">Hide letters</button><button class="big ghost" id="undo">Undo</button><button class="big ghost" id="clr">Clear</button><span style="flex:1"></span><button class="big" id="dn">I'm done</button></div><div class="pad" style="height:${lines*140}px"></div></div>`;
   if(q.opts){const C=q.c??0;
    w.innerHTML=`<div class="opts" id="wo">${q.opts.map((a,k)=>`<div class="optw"><button class="opt" data-k="${k}"><span class="l">${'ABCD'[k]}</span><span>${a}</span></button><button class="spk" data-s="${k}" aria-label="Read this answer">${SPK}</button></div>`).join('')}</div>${padHTML}`;
    w.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(q.opts[+b.dataset.s]));
@@ -523,7 +522,7 @@ const RENDER={
     if(k===C){b.classList.add('ok');w.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.disabled=true});h.good('Yes! Now write it on the lines.');openPad()}else{b.classList.add('no');b.disabled=true;h.miss()}});
   }else{w.innerHTML=padHTML;setTimeout(openPad,0)}
   function openPad(){const wr=w.querySelector('#wr');wr.hidden=false;const pad=makePad(wr.querySelector('.pad'),{lines,trace});const tb=wr.querySelector('#tr');
-   tb.onclick=()=>{pad.trace(true);tb.disabled=true;speak('Trace the grey letters on the lines.')};if(!trace.length)tb.hidden=true;
+   let on=true;tb.onclick=()=>{on=!on;pad.trace(on);tb.textContent=on?'Hide letters':'Show letters'};if(!trace.length){tb.hidden=true;wr.querySelector('.hint').textContent='Now write the answer on the lines.'}
    wr.querySelector('#undo').onclick=()=>pad.undo();wr.querySelector('#clr').onclick=()=>pad.clear();
    wr.querySelector('#dn').onclick=()=>{if(h.isDone())return;if(!pad.has()){h.soft('Write your answer on the lines first.');return}h.win('You wrote: '+ans+'.')};
    wr.scrollIntoView({behavior:'smooth',block:'nearest'})}},
