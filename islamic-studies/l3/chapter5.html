@@ -439,14 +439,14 @@ let stop=null;try{st.auto=localStorage.getItem('autoRead')!=='0'}catch(e){st.aut
 const SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const voice=()=>{try{const v=speechSynthesis.getVoices();return v.find(x=>/en[-_](GB|US)/i.test(x.lang)&&/female|samantha|google/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))}catch(e){}};
 const tts=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(swt\)/g,'subhanahu wa ta-ala'));u.rate=.85;u.pitch=1.1;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
-const VA={};
+const VA={"MashaAllah! A perfect score!": "3ab0936589d3", "Nice try! Have another go.": "d8ef46c8ab14", "MashaAllah! Super work!": "dfed0b6db305", "Good effort! Watch the story again and try once more.": "af06884a0fac", "Great job!": "a2d4f4d7785d", "Homework": "a264d337dcfe", "Yes!": "ee33f3746755"};
 let _pl=null;const _stop=()=>{if(_pl){_pl.dead=true;try{_pl.a.pause()}catch(e){}_pl=null}};
 const _segs=t=>{if(VA[t])return[t];for(const p of['Great job! ','Yes! '])if(t.startsWith(p)){const r=_segs(t.slice(p.length));return r&&[p.trim(),...r]}
 const m=t.match(/^(.*?) (You got \d+ out of \d+\.)$/);if(m&&VA[m[1]]&&VA[m[2]])return[m[1],m[2]];
 if(t.endsWith('?')&&t.includes('. Or, ')){const ps=t.slice(0,-1).split('. Or, '),f=ps[0];for(let i=f.lastIndexOf(' ');i>0;i=f.lastIndexOf(' ',i-1)){const q=f.slice(0,i),o=f.slice(i+1);if(VA[q]&&VA[o]){const out=[q,o];for(const p of ps.slice(1)){if(!VA[p])return null;out.push('Or,',p)}return out}}}return null};
 const speak=t=>{_stop();try{speechSynthesis.cancel()}catch(e){}const s=_segs(t);if(!s||typeof Audio==='undefined'){tts(t);return}
 const pl={dead:false,a:new Audio()};_pl=pl;let i=0;const fail=()=>{if(pl.dead)return;pl.dead=true;tts(s.slice(Math.max(0,i-1)).join(' '))};
-const next=()=>{if(pl.dead)return;if(i>=s.length){if(_pl===pl)_pl=null;return}pl.a.src='audio/'+VA[s[i++]]+'.mp3';const r=pl.a.play();if(r&&r.catch)r.catch(fail)};
+const next=()=>{if(pl.dead)return;if(i>=s.length){if(_pl===pl)_pl=null;return}pl.a.src='../l2/audio/'+VA[s[i++]]+'.mp3';const r=pl.a.play();if(r&&r.catch)r.catch(fail)};
 pl.a.onended=next;pl.a.onerror=fail;next()};
 const hush=()=>{_stop();try{speechSynthesis.cancel()}catch(e){}};
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
