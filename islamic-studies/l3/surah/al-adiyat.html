@@ -249,6 +249,20 @@ button:hover{background:var(--sky1)}
 @media (max-width:520px){.kq .qtext{font-size:21px}.kq .opt{font-size:17px}}
 @media (max-width:520px){.hero .in{padding-bottom:84px}.tabs button{padding:5px 12px;font-size:15px}.tabs .n{display:none}}
 </style>
+<style id="split-layout">
+/* Side by side: animation on the left, surah text + buttons on the right */
+.split .side{display:flex;flex-direction:column}
+@media (min-width:860px){
+ .hero .in,.wrap{max-width:1140px}
+ .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .split .stage{border-bottom:0;border-right:3px solid var(--edge);display:flex;align-items:center}
+ .split .stage svg{position:sticky;top:12px}
+ .split .side{justify-content:center;min-height:100%}
+ .split .body{padding:22px 26px 4px}
+ .split .ar{font-size:clamp(34px,3.6vw,46px)}
+ .split .dots{padding-bottom:20px}
+}
+</style>
 </head><body>
 <div class="hero"><div class="in">
  <nav class="crumbs"><a href="../../../index.html">Home</a><a href="../../../index.html#l3">Level 3</a><a href="../../../index.html#l3-surah">Surah</a></nav>
@@ -263,7 +277,8 @@ button:hover{background:var(--sky1)}
   <div><h1>Surah Al-Adiyat</h1><div class="sub">The Running Horses &bull; Surah 100 &bull; 11 ayahs</div></div>
   <div class="count" id="count"></div>
  </header>
- <div class="stage" id="stage"></div>
+ <div class="split"><div class="stage" id="stage"></div>
+ <div class="side">
  <div class="body">
   <div class="ar" id="ar"></div>
   <div class="tr" id="tr"></div>
@@ -279,6 +294,7 @@ button:hover{background:var(--sky1)}
  </div>
  <p class="hint" id="astat" style="margin:0 18px 10px"></p>
  <div class="dots" id="dots"></div>
+ </div></div>
 </div>
 <p class="hint">Tap the circles to jump to any ayah &bull; you can also use the left and right arrow keys</p>
 </div>
@@ -551,6 +567,109 @@ var KQ = {"qs": [{"q": "What does Al-Adiyat mean?", "o": ["The running horses", 
   var r1 = render;
   render = function(){ var res = r1.apply(this, arguments); for (var k in btns) { btns[k].className = (A[i].sec === k) ? 'on' : ''; } document.getElementById('count').style.display = (A[i].sec === 'surah') ? '' : 'none'; return res; };
   render();
+})();
+</script>
+<style id="play-tab">
+.pctl{display:none}
+.card.playmode .bar,.card.playmode .dots{display:none}
+.card.playmode .pctl{display:block;padding:4px 18px 18px;text-align:center}
+.pctl .prow{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 12px}
+.pctl .prow button{width:54px;height:54px;padding:0;font-size:22px;display:inline-flex;align-items:center;justify-content:center}
+.pctl #pplay{width:72px;height:72px;font-size:30px;background:var(--sky1);color:#fff}
+.pctl #pplay:hover{background:#0b474e}
+.pctl .plab{font-weight:800;color:var(--sur);font-size:15px;margin:0 0 6px}
+.pctl .pnums{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pctl .pnums button{width:44px;height:44px;padding:0;font-size:18px;font-weight:800;border-color:var(--edge);color:var(--ink)}
+.pctl .pnums button:hover{border-color:var(--sky1);background:#eef6f3;color:var(--ink)}
+.pctl .pnums button.on{background:var(--sur);border-color:var(--sur);color:#fff}
+.pctl .pnums button.done{background:#fdf1d8;border-color:var(--gold)}
+.pctl .pmsg{min-height:22px;color:var(--muted);font-size:15px;margin:10px 0 0}
+.tabs .play.on{background:var(--sky1);border-color:var(--sky1)}
+@media (max-width:520px){.card header{gap:8px}.card header>div:has(>h1){display:none}.tabs{gap:6px}.tabs button{padding:5px 10px;font-size:14px}.count{padding:5px 10px;font-size:13px}}
+</style>
+<script>
+/* Play tab: the whole surah, ayah after ayah, with recitation */
+(function(){
+  var box = document.querySelector('.tabs'), card = document.querySelector('.card');
+  if (!box || typeof au === 'undefined') { return; }
+  var AY = []; for (var x = 0; x < A.length; x++) { if (A[x].sec === 'surah' && A[x].ay > 0) { AY.push(x); } }
+  if (!AY.length) { return; }
+  var on = false, playing = false, cur = 0, inner = false, done = {};
+
+  /* tab button, first in the row; renumber the others */
+  var tb = document.createElement('button'); tb.className = 'play';
+  tb.innerHTML = '<span class="n">1</span>&#9654; Play';
+  box.insertBefore(tb, box.firstChild);
+  var ns = box.querySelectorAll('.n'); for (var k = 0; k < ns.length; k++) { ns[k].textContent = k + 1; }
+  /* any other tab leaves play mode before its own click runs */
+  box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b !== tb) { leave(); } }, true);
+  tb.onclick = function(){ if (on) { return; } enter(); go(cur < AY.length ? cur : 0, true); };
+
+  /* controls under the ayah text */
+  var c = document.createElement('div'); c.className = 'pctl';
+  var h = '<div class="prow"><button id="pfirst" title="Play from the beginning" aria-label="Play from the beginning">&#9198;</button>' +
+          '<button id="pplay" title="Play" aria-label="Play">&#9654;</button></div><div class="plab">Jump to ayah</div><div class="pnums">';
+  for (var k = 0; k < AY.length; k++) { h += '<button data-k="' + k + '" title="Ayah ' + (k + 1) + '">' + (k + 1) + '</button>'; }
+  c.innerHTML = h + '</div><p class="pmsg" id="pmsg"></p>';
+  var side = document.querySelector('.side') || card; side.appendChild(c);
+  var pp = document.getElementById('pplay'), msg = document.getElementById('pmsg'), nb = c.querySelectorAll('.pnums button');
+  document.getElementById('pfirst').onclick = function(){ done = {}; go(0, true); };
+  pp.onclick = function(){
+    if (playing) { au.pause(); playing = false; ui(); return; }
+    if (au.getAttribute('src') && au.currentTime > 0 && !au.ended) { playing = true; ui(); var p = au.play(); if (p && p.catch) { p.catch(blocked); } return; }
+    go(cur >= AY.length ? 0 : cur, true);
+  };
+  for (var k = 0; k < nb.length; k++) { nb[k].onclick = function(){ go(+this.getAttribute('data-k'), true); }; }
+
+  function ui(){
+    pp.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+    pp.title = playing ? 'Pause' : 'Play'; pp.setAttribute('aria-label', pp.title);
+    for (var k = 0; k < nb.length; k++) { nb[k].className = (k === cur && cur < AY.length) ? 'on' : (done[k] ? 'done' : ''); }
+    tb.className = 'play' + (on ? ' on' : '');
+  }
+  function blocked(err){ if (err && err.name === 'NotAllowedError') { playing = false; ui(); msg.innerHTML = 'Tap &#9654; to start.'; } }
+  function enter(){ on = true; card.classList.add('playmode'); }
+  function leave(){ if (!on) { return; } on = false; playing = false; card.classList.remove('playmode'); try { au.pause(); } catch(e){} ui(); }
+  /* show ayah k and (if asked) play its recitation */
+  function go(k, play){
+    cur = k; inner = true; i = AY[k]; render(); inner = false;
+    msg.innerHTML = '';
+    if (play) {
+      playing = true; stage = 0;
+      au.onerror = function(){ onAuError(); if (stage === 2) { playing = false; ui(); msg.innerHTML = 'Could not load the recitation. Check the internet connection.'; } };
+      tryPlayP();
+    } else { playing = false; }
+    ui();
+  }
+  function tryPlayP(){
+    var url = 'audio/' + audioName(); au.src = url;
+    var p = au.play(); if (p && p.catch) { p.catch(blocked); }
+  }
+  /* when an ayah ends, move on to the next one */
+  var ended0 = au.onended;
+  au.onended = function(){
+    if (on && playing) {
+      done[cur] = 1;
+      if (cur + 1 < AY.length) { go(cur + 1, true); }
+      else { playing = false; cur = AY.length; ui(); msg.innerHTML = 'Masha&rsquo;Allah! That is the whole surah. Tap &#9198; to play it again.'; }
+      return;
+    }
+    if (ended0) { return ended0.apply(this, arguments); }
+  };
+  au.addEventListener('playing', function(){ if (on) { msg.innerHTML = ''; } });
+  /* anything else that changes the slide (arrow keys) */
+  var r0 = render;
+  render = function(){
+    var res = r0.apply(this, arguments);
+    if (on && !inner) {
+      var k = AY.indexOf(i);
+      if (k < 0) { leave(); } else { cur = k; playing = false; ui(); }
+    }
+    if (on) { var t = box.querySelectorAll('button'); for (var x = 0; x < t.length; x++) { if (t[x] !== tb) { t[x].className = ''; } } document.getElementById('count').style.display = ''; }
+    return res;
+  };
+  /* open on the Play tab, ready to start */
+  enter(); go(0, false); msg.innerHTML = 'Tap &#9654; to hear the whole surah.';
 })();
 </script>
 </body></html>
