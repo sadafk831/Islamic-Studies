@@ -32,7 +32,7 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Zip the site
-        run: zip -qr site.zip . -x '.git/*' '.github/*' 'README.md'
+        run: zip -qr site.zip . -x '.git/*' '.github/*' 'README.md' 'analytics/*'
 
       - name: Upload and start the Amplify deployment
         run: |

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IslamicStudies · Usage report</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#0f2326);--ink:light-dark(#1f2a2c,#f3eee2);--muted:light-dark(#5b6b6d,#b8c4c2);--card:light-dark(#fff,#183337);--edge:light-dark(#eadfc9,#2b4a4e);--bar:light-dark(#2b8f8a,#5cc2bb);--track:light-dark(#f1e9da,#22403f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:0 0 2px}h2{font-size:19px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px;margin:0 0 16px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+select,input,button{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--edge);background:var(--card);color:var(--ink)}
+button{cursor:pointer;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.tile{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:28px;line-height:1.1}.tile span{color:var(--muted);font-size:14px}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:8px 12px;align-items:center}
+.bars .lab{font-weight:600}.bars .val{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:18px;background:var(--track);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:hover td{background:var(--track)}
+.muted{color:var(--muted)}.err{color:#c0392b;font-weight:600}
+#login{max-width:360px}#login input{width:100%;margin:0 0 10px}
+</style>
+</head><body><div class="wrap">
+<h1>Usage report</h1>
+<p class="sub">Who studied, which level, which page, and for how long. Times count only while the page was on screen.</p>
+
+<form id="login" class="card" autocomplete="off">
+  <h2>Passcode</h2>
+  <input id="key" type="password" placeholder="Report passcode" aria-label="Report passcode" required>
+  <button type="submit">Open report</button>
+  <p id="msg" class="err" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <div class="row">
+    <label>Period <select id="range">
+      <option value="1">Today</option><option value="7" selected>Last 7 days</option>
+      <option value="30">Last 30 days</option><option value="0">All time</option></select></label>
+    <label>Learner <select id="who"><option value="">Everyone</option></select></label>
+    <button id="reload" type="button">Refresh</button>
+    <span id="stamp" class="muted"></span>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><h2>Time by level</h2><div class="bars" id="levels"></div></div>
+  <div class="card"><h2>Learners</h2><table id="learners"></table></div>
+  <div class="card"><h2>Pages studied</h2><table id="pages"></table></div>
+  <div class="card"><h2>Visits</h2><p class="muted" style="margin-top:-6px">Most recent first. Location is the device's time zone.</p><table id="visits"></table></div>
+</div>
+
+<script>
+const ENDPOINT = 'https://hei5yvujzgpen23nxvfrmq7tam0ueixw.lambda-url.us-east-1.on.aws/';
+const $ = s => document.querySelector(s);
+let ROWS = [];
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dur(s){ s = Math.round(s||0); if (s < 60) return s + 's'; const m = Math.round(s/60); if (m < 60) return m + ' min'; return Math.floor(m/60) + 'h ' + (m%60) + 'm'; }
+function place(tz){ if (!tz) return '?'; const p = tz.split('/'); return p.length > 1 ? p[p.length-1].replace(/_/g,' ') + ' (' + p[0] + ')' : tz; }
+function when(t){ return new Date(t*1000).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); }
+const key = n => (n||'').trim().toLowerCase();
+const levelName = l => ({L2:'Level 2', L3:'Level 3', '-':'Home page'}[l] || l);
+function uniq(a){ return [...new Set(a.filter(Boolean))]; }
+
+async function load(pass){
+  if (!ENDPOINT) throw new Error('The analytics endpoint is not set up yet.');
+  const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({a:'report', key: pass})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error === 'wrong passcode' ? 'Wrong passcode.' : 'Could not load the report.');
+  ROWS = j.rows;
+  const names = {}; ROWS.forEach(r => { if (r.name) names[key(r.name)] = names[key(r.name)] || r.name; });
+  const who = $('#who'), cur = who.value;
+  who.innerHTML = '<option value="">Everyone</option>' + Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('');
+  who.value = cur;
+  $('#stamp').textContent = 'Updated ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+  render();
+}
+
+function render(){
+  const days = +$('#range').value, who = $('#who').value;
+  const since = days ? (days === 1 ? new Date().setHours(0,0,0,0)/1000 : Date.now()/1000 - days*86400) : 0;
+  const rows = ROWS.filter(r => (r.last_seen||r.started) >= since && (!who || key(r.name) === who));
+  const total = rows.reduce((a,r) => a + (r.secs||0), 0);
+  const learners = uniq(rows.map(r => key(r.name)));
+
+  const lv = {}; rows.forEach(r => { const l = r.level || '-'; lv[l] = (lv[l]||0) + (r.secs||0); });
+  const topLevel = Object.entries(lv).filter(([l]) => l !== '-').sort((a,b)=>b[1]-a[1])[0];
+  $('#tiles').innerHTML = [
+    [learners.length, 'learners'], [rows.length, 'page visits'], [dur(total), 'total time'],
+    [topLevel ? levelName(topLevel[0]) : '—', 'most studied level']
+  ].map(([b,s]) => `<div class="tile"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+
+  const lvE = Object.entries(lv).sort((a,b) => a[0] === '-' ? 1 : b[0] === '-' ? -1 : a[0].localeCompare(b[0]));
+  const max = Math.max(1, ...lvE.map(e => e[1]));
+  $('#levels').innerHTML = lvE.length ? lvE.map(([l,s]) => {
+    const n = rows.filter(r => (r.level||'-') === l).length;
+    return `<span class="lab">${esc(levelName(l))}</span><div class="track" title="${esc(levelName(l))}: ${dur(s)} over ${n} visits"><div class="fill" style="width:${(s/max*100).toFixed(1)}%"></div></div><span class="val">${dur(s)} · ${n} visit${n === 1 ? "" : "s"}</span>`;
+  }).join('') : '<span class="muted">No visits in this period.</span>';
+
+  const L = {};
+  rows.forEach(r => { const k = key(r.name); const o = L[k] = L[k] || {name:r.name, secs:0, n:0, lv:{}, last:0, dev:[], tz:[]};
+    o.secs += r.secs||0; o.n++; o.lv[r.level||'-'] = (o.lv[r.level||'-']||0) + (r.secs||0);
+    o.last = Math.max(o.last, r.last_seen||0); o.dev.push(r.devtype); o.tz.push(place(r.tz)); });
+  $('#learners').innerHTML = '<tr><th>Name</th><th>Total time</th><th>By level</th><th>Visits</th><th>Last seen</th><th>Devices</th><th>Location</th></tr>' +
+    Object.values(L).sort((a,b)=>b.secs-a.secs).map(o => `<tr><td><b>${esc(o.name)}</b></td><td class="n">${dur(o.secs)}</td><td>${
+      Object.entries(o.lv).filter(([l]) => l !== '-').sort().map(([l,s]) => `${esc(levelName(l))}: ${dur(s)}`).join('<br>') || '<span class="muted">home page only</span>'
+    }</td><td class="n">${o.n}</td><td class="n">${when(o.last)}</td><td>${esc(uniq(o.dev).join(', '))}</td><td>${esc(uniq(o.tz).join(', '))}</td></tr>`).join('');
+
+  const P = {};
+  rows.filter(r => r.kind !== 'Home').forEach(r => { const o = P[r.page] = P[r.page] || {title:r.title, page:r.page, level:r.level, kind:r.kind, secs:0, n:0, who:new Set()};
+    o.secs += r.secs||0; o.n++; o.who.add(r.name); });
+  const pr = Object.values(P).sort((a,b) => (a.level||'').localeCompare(b.level||'') || b.secs - a.secs);
+  $('#pages').innerHTML = pr.length ? '<tr><th>Level</th><th>Type</th><th>Page</th><th>Time</th><th>Visits</th><th>Who</th></tr>' +
+    pr.map(o => `<tr><td>${esc(levelName(o.level))}</td><td>${esc(o.kind)}</td><td>${esc(o.title || o.page)}</td><td class="n">${dur(o.secs)}</td><td class="n">${o.n}</td><td>${esc([...o.who].join(', '))}</td></tr>`).join('')
+    : '<tr><td class="muted">No chapter or surah pages opened in this period.</td></tr>';
+
+  const V = rows.slice().sort((a,b) => (b.started||0) - (a.started||0)).slice(0, 300);
+  $('#visits').innerHTML = '<tr><th>Started</th><th>Name</th><th>Level</th><th>Page</th><th>Time</th><th>Device</th><th>Location</th></tr>' +
+    V.map(r => `<tr><td class="n">${when(r.started)}</td><td>${esc(r.name)}</td><td>${esc(levelName(r.level||'-'))}</td><td>${esc(r.kind === 'Home' ? 'Home (' + (r.page.split('#')[1] || 'start') + ')' : (r.title || r.page))}</td><td class="n">${dur(r.secs)}</td><td>${esc(r.devtype)}</td><td>${esc(place(r.tz))}</td></tr>`).join('');
+}
+
+async function open(pass){
+  $('#msg').textContent = '';
+  try { await load(pass); sessionStorage.setItem('is.report', pass); $('#login').hidden = true; $('#app').hidden = false; }
+  catch (e) { $('#msg').textContent = e.message; sessionStorage.removeItem('is.report'); }
+}
+$('#login').addEventListener('submit', e => { e.preventDefault(); open($('#key').value); });
+$('#range').onchange = render; $('#who').onchange = render;
+$('#reload').onclick = () => load(sessionStorage.getItem('is.report')).catch(e => alert(e.message));
+const saved = sessionStorage.getItem('is.report'); if (saved) open(saved);
+</script>
+</div></body></html>
