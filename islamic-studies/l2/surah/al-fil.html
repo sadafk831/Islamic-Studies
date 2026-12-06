@@ -250,6 +250,20 @@ button:hover{background:var(--sky1)}
 @media (max-width:520px){.kq .qtext{font-size:21px}.kq .opt{font-size:17px}}
 @media (max-width:520px){.hero .in{padding-bottom:84px}.tabs button{padding:5px 12px;font-size:15px}.tabs .n{display:none}}
 </style>
+<style id="split-layout">
+/* Side by side: animation on the left, surah text + buttons on the right */
+.split .side{display:flex;flex-direction:column}
+@media (min-width:860px){
+ .hero .in,.wrap{max-width:1140px}
+ .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .split .stage{border-bottom:0;border-right:3px solid var(--edge);display:flex;align-items:center}
+ .split .stage svg{position:sticky;top:12px}
+ .split .side{justify-content:center;min-height:100%}
+ .split .body{padding:22px 26px 4px}
+ .split .ar{font-size:clamp(34px,3.6vw,46px)}
+ .split .dots{padding-bottom:20px}
+}
+</style>
 </head><body>
 <div class="hero"><div class="in">
  <nav class="crumbs"><a href="../../../index.html">Home</a><a href="../../../index.html#l2">Level 2</a><a href="../../../index.html#l2-surah">Surah</a></nav>
@@ -264,7 +278,8 @@ button:hover{background:var(--sky1)}
   <div><h1>Surah Al-Fil</h1><div class="sub">The Elephants &bull; Surah 105 &bull; 5 ayahs</div></div>
   <div class="count" id="count"></div>
  </header>
- <div class="stage" id="stage"></div>
+ <div class="split"><div class="stage" id="stage"></div>
+ <div class="side">
  <div class="body">
   <div class="ar" id="ar"></div>
   <div class="tr" id="tr"></div>
@@ -280,6 +295,7 @@ button:hover{background:var(--sky1)}
  </div>
  <p class="hint" id="astat" style="margin:0 18px 10px"></p>
  <div class="dots" id="dots"></div>
+ </div></div>
 </div>
 <p class="hint">Tap the circles to jump to any ayah &bull; you can also use the left and right arrow keys</p>
 </div>
